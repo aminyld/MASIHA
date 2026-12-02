@@ -7,15 +7,16 @@ per axis. Three quarters of the hidden weights are zero, and a membrane is clock
 | | baseline | this design |
 |---|---|---|
 | test R², mean of the three sessions | 0.7259 | 0.7383 (integer model, see "Numbers") |
-| average power | 5.99 µW (measured) | about 2.8 µW (our estimate, see below) |
+| average power | 5.99 µW (measured) | about 3.0 to 3.7 µW (our estimates, see below) |
 | hidden neurons | 256 | 288 |
 | nonzero hidden weights | 56 900 | 13 800 |
 
 **What we measured and what we did not.** We have no computer for the challenge's place-and-route flow. The accuracy
 is that of the integer model on the whole test blocks. The Verilog was simulated on the whole test blocks of two
 sessions and on the first 38 000 bins of the third, and equals the integer model on every bin. The power is an
-estimate from a synthesised netlist without layout, relative to the same estimate of the baseline. The organisers'
-evaluation gives the real numbers.
+estimate, relative to the same estimate of the baseline: from a layout of our own up to global routing (3.0 to
+3.7 µW), and before that from a synthesised netlist without layout (2.8 µW). The organisers' evaluation gives the
+real numbers.
 
 An earlier design of ours (two dense members, 8-bit weights, 0.7375, estimated at about 4.1 µW) is the commit
 `86ae159` of this repository.
@@ -136,6 +137,47 @@ it. Of the 1.44 µW of indy_20160630_01, 0.47 µW is leakage, 0.2 µW of it in t
 
 After synthesis this design has 123 500 cells where the baseline has 205 000 with the same script (the baseline's
 layout has 260 250). It has 27 665 flip-flops and 1 249 clock gates.
+
+## A layout of our own, up to global routing
+
+Not the challenge's flow: OpenROAD 2.0-17598 (a prebuilt binary of December 2024) with a script of our own, on the
+Yosys netlist above, at 20 % utilisation, with the challenge's constraints (`flow/neat_decoder.sdc`, 200 ns clock).
+We ran the baseline through the same script to compare.
+
+| | baseline | this design |
+|---|---|---|
+| die | 2.67 mm x 2.67 mm | 2.41 mm x 2.41 mm |
+| cells after placement and repair (without tap cells) | 236 719 | 143 416 |
+| clock gates that lost their clock in clock-tree synthesis | 0 of 472 | 0 of 1 249 |
+| hold buffers | 3 371 after the clock tree, 581 after global routing | 538 after the clock tree, 730 after global routing |
+| worst setup slack, typical corner | 118.6 ns | 118.6 ns |
+| worst hold slack, typical corner | 0.30 ns | 0.30 ns |
+
+The netlist after placement, clock-tree synthesis and repair gives the outputs of the Verilog on the first 500 test
+bins of indy_20160630_01. **Detailed routing did not finish**: the router ran out of memory (6.3 GB) near the end of
+its first pass. So there is no routed layout, no design-rule check and no timing at the other corners.
+
+Power of the globally routed designs, computed as `flow/power.sh` does (OpenSTA, activities of every pin, the
+root-clock correction), but with a zero-delay simulation of the first 500 test bins and the wire parasitics of the
+global routes:
+
+| session | baseline, our layout | this design, our layout | ratio | baseline, measured | ratio x measured |
+|---|---|---|---|---|---|
+| indy_20160622_01 | 3.92 µW | 2.43 µW | 0.62 | 7.15 µW | 4.4 µW |
+| indy_20160630_01 | 3.65 µW | 2.19 µW | 0.60 | 5.35 µW | 3.2 µW |
+| indy_20170131_02 | 3.47 µW | 2.15 µW | 0.62 | 5.47 µW | 3.4 µW |
+| **mean** | 3.68 µW | 2.26 µW | 0.61 | **5.99 µW** | **3.7 µW** |
+
+Our layout of the baseline reads 39 % below the organisers' measurement. One reason is known: our clock-tree
+synthesis gives the baseline's membranes 255 clock-tree cells that draw 0.03 µW, where the organisers' layout has
+3 700 that draw 0.72 µW. This design has 692 clock-tree cells that draw 0.19 µW in our layout, most of them between
+the core clock and the 288 clock gates of the neurons. If the baseline's trees are set to the organisers' 0.72 µW
+before the ratio is taken, the estimate of this design is 3.0 µW. The other reasons (no glitches in a zero-delay
+simulation, fewer buffers and hold cells than in the organisers' layout) are in the ratio. So we expect 3.0 to
+3.7 µW, where the netlist alone gave 2.8 µW.
+
+Of the 2.19 µW of indy_20160630_01, 0.62 µW is leakage (0.23 µW in the flip-flops, most of them the 23 000 of the
+configuration), 0.19 µW the clock trees and 0.25 µW the 14 400 buffers.
 
 ## Run it
 

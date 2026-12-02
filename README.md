@@ -12,8 +12,8 @@ per axis. Three quarters of the hidden weights are zero, and a membrane is clock
 | nonzero hidden weights | 56 900 | 13 800 |
 
 **What we measured and what we did not.** We have no computer for the challenge's place-and-route flow. The accuracy
-is that of the integer model on the whole test blocks. The Verilog was simulated on the first 5000 test bins of
-each session and equals the integer model on every bin. The power is an
+is that of the integer model on the whole test blocks. The Verilog was simulated on the whole test blocks of two
+sessions and on the first 38 000 bins of the third, and equals the integer model on every bin. The power is an
 estimate from a synthesised netlist without layout, relative to the same estimate of the baseline. The organisers'
 evaluation gives the real numbers.
 
@@ -66,7 +66,8 @@ Test R² of pairs of members with the seeds 5 and 12 (3000 steps, unquantised re
 | multiples of 16, 87.5 % zero | 0.6941 | 7 |
 | multiples of 16, 75 % zero, no bias row | 0.7096 | 10 |
 
-Narrower membranes do not work: with 12-bit membranes (weights to 31, threshold 64) the pair scores 0.714 and fires
+Holding the grid's largest value as 112 instead of 127 in the circuit (without training again) lowers the netlist
+power by 3 % and the score of this design to 0.7347, so we kept 127. Narrower membranes do not work: with 12-bit membranes (weights to 31, threshold 64) the pair scores 0.714 and fires
 twice as often, and with 10-bit membranes 0.664. A pool of 16 seeds of the chosen kind (75 % zero) gives:
 
 | members | mean test R² | best |
@@ -98,16 +99,18 @@ The test R² is that of the integer model (`pipeline/snn_m2.py`) over the whole 
 - **The pipeline gives the same weights on every run.** `run_pipeline.sh all` on the sandbox data gave the weights
   of the members that we had trained for the choice of the seeds. On the same computer (Intel Xeon, held to AVX2 as
   in the baseline's pipeline) the baseline's own pipeline gave the organisers' `model.pt` bit for bit.
-- **The Verilog equals the integer model.** `tb/run_rtl.sh` on `test_w5000.hex` of each session: 5000 of 5000 bins
-  in time, 0 bins differ from the integer model.
+- **The Verilog equals the integer model.** `tb/run_rtl.sh` on `test_full.hex`: indy_20160630_01 (107 444 bins,
+  R² 0.6653) and indy_20170131_02 (52 116 bins, R² 0.7701) in full, every bin in time, 0 bins differ from the
+  integer model. Of indy_20160622_01 the first 38 000 of 132 745 bins were simulated when we stopped: 0 bins differ.
+  On `test_w5000.hex` all three sessions pass (5000 of 5000 bins in time, 0 differ).
 - **The synthesised netlist equals the Verilog.** The design was synthesised with Yosys (OSS CAD Suite) to sky130
   cells, with `NEAT_SYNTH` defined. A simulation of that netlist with the cell models of the PDK gave the outputs of
   the Verilog on the first 500 test bins of each session.
 - **Empty stream.** The integer model on 5000 bins without events gives an R² of -0.002, -0.005 and -0.001.
 - `evaluate/subm.py --check` accepts the folder.
 
-Not done: the simulation of the whole test blocks in Verilog, the synthesis view with LibreLane's Yosys, the layout
-and the power measurement.
+Not done: the rest of indy_20160622_01 in Verilog, the synthesis view with LibreLane's Yosys, the layout and the
+power measurement.
 
 ## The power estimate
 

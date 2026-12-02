@@ -1,0 +1,55 @@
+{
+ "team": "MASIHA",
+ "design": "recurrent SNN 96-192-2, two hardwired members, 12-bit read-out weights",
+ "category": "one netlist: hardwired weights + flip-flops",
+ "rtl": [
+  "rtl/neat_decoder.v",
+  "rtl/neat_neuron.v",
+  "rtl/neat_clkgate.v"
+ ],
+ "clock_period_ns": 200,
+ "utilisation_pct": 20,
+ "pipeline": {
+  "train": "pipeline/run_pipeline.sh train {data_dir}",
+  "generate": "pipeline/run_pipeline.sh generate {session}"
+ },
+ "notes": "Built on the baseline of the organisers (Apache-2.0). Changes: two members of 96 neurons instead of two of 128, each trained in a run of its own for 3000 steps instead of 1500; read-out weights of 12 bits instead of 8; read-out fitted on the high-passed features with ridge penalty 0.3. Not placed and routed by us: the power in the README is an estimate.",
+ "sessions": {
+  "indy_20160622_01": {
+   "affine": {
+    "x": [
+     2.6299494e-05,
+     -5.886955e-06
+    ],
+    "y": [
+     1.0923465e-05,
+     -0.000103525603
+    ]
+   }
+  },
+  "indy_20160630_01": {
+   "affine": {
+    "x": [
+     0.000213447689,
+     -0.000150854266
+    ],
+    "y": [
+     0.000107233154,
+     -7.7303135e-05
+    ]
+   }
+  },
+  "indy_20170131_02": {
+   "affine": {
+    "x": [
+     7.9413946e-05,
+     -0.00028782326
+    ],
+    "y": [
+     5.3765628e-05,
+     0.000121570839
+    ]
+   }
+  }
+ }
+}

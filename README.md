@@ -7,13 +7,13 @@ baseline.
 
 | | baseline | this design |
 |---|---|---|
-| test R², mean of the three sessions | 0.7259 | 0.7375 (integer model) |
+| test R², mean of the three sessions | 0.7259 | 0.7375 (our simulation of the Verilog) |
 | average power | 5.99 µW (measured) | 4.2 to 4.4 µW (our estimate, see below) |
 | hidden neurons | 256 | 192 |
 
 **What we measured and what we did not.** We have no computer for the challenge's place-and-route flow. The accuracy
-is that of the integer model on the whole test blocks. The Verilog was simulated on the first 5000 test bins of
-each session and equals the integer model on every bin. The power is an estimate from a synthesised netlist without
+comes from our simulation of the Verilog on the whole test blocks (`tb/run_rtl.sh`, `tb/score.py`), with every bin
+in time and equal to the integer model. The power is an estimate from a synthesised netlist without
 layout, relative to the same estimate of the baseline. The organisers' evaluation gives the real numbers.
 
 ## What this design takes from the baseline, and what it changes
@@ -60,7 +60,8 @@ the read-out before it. We fit on the high-passed responses, which gained 0.0025
 
 ## Numbers
 
-Test R² of the integer model (`pipeline/snn_m2.py`) over the whole test blocks:
+Test R² from the simulation of the Verilog over the whole test blocks (132 745, 107 444 and 52 116 bins). The integer
+model (`pipeline/snn_m2.py`) gives the same outputs on every bin:
 
 | session | R² | hidden spikes per bin | clock cycles per bin (first 5000 bins) |
 |---|---|---|---|
@@ -74,8 +75,8 @@ Checks we ran:
 - **The pipeline gives the same weights on every run.** A second run of `run_pipeline.sh all` on the sandbox data
   gave member files identical to the first. On the same computer (Intel Xeon, held to AVX2 as in the baseline's
   pipeline) the baseline's own pipeline gave the organisers' `model.pt` bit for bit.
-- **The Verilog equals the integer model.** `tb/run_rtl.sh` on `test_w5000.hex` of each session: 5000 of 5000 bins
-  in time, 0 bins differ from the integer model.
+- **The Verilog equals the integer model.** `tb/run_rtl.sh` on `test_full.hex` of each session: every bin in time
+  (the latest result comes 0.04 ms after the start of its bin), 0 bins differ from the integer model.
 - **The synthesised netlist equals the Verilog.** The design was synthesised with Yosys (OSS CAD Suite) to sky130
   cells, with `NEAT_SYNTH` defined. A simulation of that netlist with the cell models of the PDK gave the outputs of
   the Verilog on the first 500 test bins of each session.
@@ -83,8 +84,7 @@ Checks we ran:
   image of zeros on the first 5000 test bins it gives 0.00 on every session.
 - `evaluate/subm.py --check` accepts the folder.
 
-Not done: the simulation of the whole test blocks in Verilog, the synthesis view with LibreLane's Yosys, the layout
-and the power measurement.
+Not done: the synthesis view with LibreLane's Yosys, the layout and the power measurement.
 
 ## The power estimate
 

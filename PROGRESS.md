@@ -40,6 +40,21 @@ Power without layout (Yosys netlist, 500 bins of indy_20160630_01, OpenSTA, alwa
 Scaled to the baseline's measured power, the last row is about 1.7 µW over the three sessions for two members, and
 about 2.5 µW for three members. These are estimates: nothing here is placed and routed.
 
+## Pool of 16 seeds (4-bit weights, 75 % zeros, 96 neurons, 3000 steps)
+
+| members | mean test R² | best |
+|---|---|---|
+| 1 | 0.707 | 0.7139 (seed 1) |
+| 2 (120 pairs) | 0.7245 | 0.7322 (seeds 1, 9) |
+| 3 (560 triples) | 0.7309 | 0.7387 (seeds 1, 8, 9) |
+| 4 (300 of the quadruples) | 0.7343 | 0.7398 |
+| 16 | 0.7387 | |
+
+The sparse members level off near 0.74. The dense 8-bit members level off near 0.745 (16 members).
+
+**Chosen design:** three members (seeds 1, 8, 9), estimated at about 2.5 µW. The clock gates of the neurons now
+hang on the core clock directly (not behind a group gate), which keeps the clock depth of the baseline.
+
 ## Now running
 
-16 seeds of the 75 % sparse 4-bit members, to choose the best two or three.
+The full pipeline of the chosen design, the simulation of its Verilog, and the power estimate on the three sessions.

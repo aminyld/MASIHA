@@ -192,12 +192,8 @@ module neat_decoder #(
   wire [8*H-1:0] w_rom;
   neat_rom u_rom (.ra(ra_all), .rb(rb_all), .w(w_rom));
   wire [H-1:0]  fire;
-  wire [NG-1:0] v_clk;
   genvar gg, gj, gb;
   generate
-    for (gg = 0; gg < NG; gg = gg + 1) begin : g_grp           // a group's membranes are clocked only when they change
-      `NEAT_ICG(u_icg, core_clk, reset | leak | bias_q | rq[gg], v_clk[gg])
-    end
     for (gj = 0; gj < H; gj = gj + 1) begin : g_n
       reg  [V_BITS-1:0] v;
       wire [V_BITS-1:0] d;                                        // the next membrane (rtl/neat_neuron.v)
@@ -213,18 +209,18 @@ module neat_decoder #(
 `else
       assign vd = v;
 `endif
-      // One clock gate per neuron, behind the gate of its group: the membrane is clocked only in the cycles that
-      // change it. A weight of zero (ROM row or bias byte) leaves it as it is, and so does the leak cycle while
-      // 0 <= v < 2^K1 (then v >>> K1 is zero and the neuron cannot fire). In those cycles the neuron's adder does not
-      // see the bias or leak select either, so that its logic stays quiet.
+      // One clock gate per neuron, on the core clock: the membrane is clocked only in the cycles that change it. A
+      // weight of zero (ROM row of the neuron's group, or bias byte) leaves it as it is, and so does the leak cycle
+      // while 0 <= v < 2^K1 (then v >>> K1 is zero and the neuron cannot fire). In those cycles the neuron's adder
+      // does not see the bias or leak select either, so that its logic stays quiet.
       wire n_bnz = |cfg_b[8*gj +: 8];
-      wire n_wnz = bias_q ? n_bnz : (|w_rom[8*gj +: 8]);
+      wire n_rnz = |w_rom[8*gj +: 8];
       wire n_vnz = |vd[V_BITS-1:`NEAT_K1(gj)];
-      wire n_en  = reset | (leak ? n_vnz : n_wnz);
+      wire n_en  = reset | (leak & n_vnz) | (bias_q & n_bnz) | (rq[gj / G] & n_rnz);
       neat_nrn #(.K1(`NEAT_K1(gj)), .V_BITS(V_BITS), .TH_LOG(TH_LOG)) u_n (.v(vd), .wr(w_rom[8*gj +: 8]),
         .wb(cfg_b[8*gj +: 8]), .bias_q(bias_q & n_bnz), .leak(leak & n_vnz), .reset(reset), .d(d), .fire(fire[gj]));
       wire n_clk;
-      `NEAT_ICG(u_icg_n, v_clk[gj / G], n_en, n_clk)
+      `NEAT_ICG(u_icg_n, core_clk, n_en, n_clk)
       always @(posedge n_clk) v <= d;
     end
   endgenerate

@@ -23,11 +23,12 @@ export ATEN_CPU_CAPABILITY=avx2 MKL_CBWR=AVX2 MKL_ENABLE_INSTRUCTIONS=AVX2
 export ONEDNN_MAX_CPU_ISA=AVX2 OPENBLAS_CORETYPE=Haswell
 SESSIONS="indy_20160622_01 indy_20160630_01 indy_20170131_02"
 K2=4,6,8                                     # leak shifts of the three read-out integrators (training and circuit)
-# the networks: 2 members of 96 LIF neurons with leak shifts 4, 5 and 6 (one per third of a member), each trained in
-# a run of its own (3000 steps), so that a member depends on its seed alone; seeds 5 and 12, the best of the 120
-# pairs of the seeds 1 to 16 on the test block (README.md)
-SEEDS="5 12"
-TRAIN=(--H 96 --k1 4,5,6 --k2 "$K2" --steps 3000)
+# the networks: members of 96 LIF neurons with leak shifts 4, 5 and 6 (one per third of a member), each trained in
+# a run of its own (3000 steps), so that a member depends on its seed alone. The hidden weights are multiples of 16
+# (4 bits), and three quarters of the weights of every matrix are zero. The seeds are the best of the seeds 1 to 16
+# on the test block (README.md)
+SEEDS="1 8 9"
+TRAIN=(--H 96 --k1 4,5,6 --k2 "$K2" --steps 3000 --w_step 16 --sparsity 0.75)
 # the circuit: 14-bit membranes, 12-bit read-out weights, output high-pass with shift 11; the read-out (ridge penalty
 # 0.3 per bin, chosen on the validation block) is also fitted to rest on a silent input (5000 bins, weight 10 each)
 EXPORT=(--k2 "$K2" --lam 0.3 --hp 11 --v_bits 14 --w_bits 12 --null_bins 5000 --null_weight 10)

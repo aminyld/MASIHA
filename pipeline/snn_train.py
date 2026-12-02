@@ -63,6 +63,10 @@ def parse():
     ap.add_argument("--drop", type=float, default=0.1, help="dropout probability of the drive of a neuron in a bin")
     ap.add_argument("--w_init", type=float, default=40.0, help="standard deviation of the initial weights")
     ap.add_argument("--ema", type=float, default=0.99, help="decay of the moving average of the weights")
+    ap.add_argument("--w_step", type=float, default=1.0, help="the hidden weights are multiples of this (16: 4 bits)")
+    ap.add_argument("--bias_sparsity", type=float, default=0.0, help="share of the bias bytes of a session that is zero")
+    ap.add_argument("--no_bias", action="store_true", help="no bias row: the bias bytes of every session are zero")
+    ap.add_argument("--sparsity", type=float, default=0.0, help="share of the hidden weights of a member that is zero")
     return ap.parse_args()
 
 
@@ -104,7 +108,25 @@ class Trainer:
     def quant(self, P):
         """The weights as the circuit sees them: rounded to integers in [-WMAX, WMAX]."""
         q = lambda w: torch.round(w.clamp(-WMAX, WMAX))
-        return q(P["w1"]), q(P["wr"]), q(P["w2"]), q(P["bias"])
+        st = self.a.w_step
+        # the smallest weights of a matrix are zero: their share rises from 0 (first tenth of the steps) to
+        # --sparsity (after seven tenths), then stays
+        p = min(1.0, max(0.0, (self.step_no / self.a.steps - 0.1) / 0.6))
+        s = self.a.sparsity * (1.0 - (1.0 - p) ** 3)
+
+        def qs(w):
+            x = torch.round(w.clamp(-WMAX, WMAX) / st) * st
+            k = int(s * w[0].numel())
+            if k > 0:
+                thr = w.abs().flatten(1).kthvalue(k, dim=1).values
+                x = x * (w.abs() > thr.view(-1, *([1] * (w.dim() - 1)))).to(x.dtype)
+            return x
+        bq = q(P["bias"]) * (0.0 if self.a.no_bias else 1.0)
+        kb = int(self.a.bias_sparsity * (1.0 - (1.0 - p) ** 3) * P["bias"].shape[-1])
+        if kb > 0:                                   # the smallest bias bytes of a member in a session are zero
+            thr = P["bias"].abs().kthvalue(kb, dim=-1, keepdim=True).values
+            bq = bq * (P["bias"].abs() > thr).to(bq.dtype)
+        return qs(P["w1"]), qs(P["wr"]), q(P["w2"]), bq
 
     def filt(self, D, adjoint=False):
         """Exponential filters along time of D (K, B, T, C), C = 2 R channels (integrator r, axis): causal
@@ -305,6 +327,9 @@ def main():
     W1, Wr, W2, Bi = T_.quant(P)
     res["density"] = {"w1": [float((W1[k] != 0).float().mean()) for k in range(K)],
                       "wr": [float((Wr[k] != 0).float().mean()) for k in range(K)]}
+    P = dict(P)
+    P["bias"] = Bi
+    P["w1"], P["wr"] = W1, Wr            # the weights as the circuit has them: multiples of --w_step, with the zeros
     torch.save({"params": P, "k1": T_.k1, "k2": T_.k2,
                 "norm": [{"mu": torch.from_numpy(s["mu"]), "sd": torch.from_numpy(s["sd"])} for s in S]},
                a.out / "model.pt")

@@ -1,6 +1,6 @@
 {
  "team": "MASIHA",
- "design": "recurrent SNN 96-192-2, two hardwired members, 12-bit read-out weights",
+ "design": "sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron",
  "category": "one netlist: hardwired weights + flip-flops",
  "rtl": [
   "rtl/neat_decoder.v",
@@ -13,41 +13,41 @@
   "train": "pipeline/run_pipeline.sh train {data_dir}",
   "generate": "pipeline/run_pipeline.sh generate {session}"
  },
- "notes": "Built on the baseline of the organisers (Apache-2.0). Changes: two members of 96 neurons instead of two of 128, each trained in a run of its own for 3000 steps instead of 1500; read-out weights of 12 bits instead of 8; read-out fitted on the high-passed features with ridge penalty 0.3. Not placed and routed by us: the power in the README is an estimate.",
+ "notes": "Built on the baseline of the organisers (Apache-2.0). Three members of 96 neurons trained for 3000 steps; hidden weights on a grid of 16 with three quarters of them zero; one clock gate per neuron, so that a membrane is clocked only when it changes; read-out weights of 12 bits. Not placed and routed by us: the power in the README is an estimate.",
  "sessions": {
   "indy_20160622_01": {
    "affine": {
     "x": [
-     2.6299494e-05,
-     -5.886955e-06
+     2.7832362e-05,
+     7.628229e-06
     ],
     "y": [
-     1.0923465e-05,
-     -0.000103525603
+     2.7257356e-05,
+     -6.9721149e-05
     ]
    }
   },
   "indy_20160630_01": {
    "affine": {
     "x": [
-     0.000213447689,
-     -0.000150854266
+     0.000189982934,
+     -0.000594497846
     ],
     "y": [
-     0.000107233154,
-     -7.7303135e-05
+     0.000280853521,
+     -0.00025050865
     ]
    }
   },
   "indy_20170131_02": {
    "affine": {
     "x": [
-     7.9413946e-05,
-     -0.00028782326
+     4.7508715e-05,
+     -0.000319652573
     ],
     "y": [
-     5.3765628e-05,
-     0.000121570839
+     4.7885673e-05,
+     4.4585337e-05
     ]
    }
   }

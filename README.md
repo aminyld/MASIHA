@@ -7,16 +7,16 @@ per axis. Three quarters of the hidden weights are zero, and a membrane is clock
 | | baseline | this design |
 |---|---|---|
 | test R², mean of the three sessions | 0.7259 | 0.7383 (integer model, see "Numbers") |
-| average power | 5.99 µW (measured) | about 3.0 to 3.7 µW (our estimates, see below) |
+| average power | 5.99 µW (measured) | 3.66 µW (our run of the challenge's flow, see "Layout and measured power") |
 | hidden neurons | 256 | 288 |
 | nonzero hidden weights | 56 900 | 13 800 |
 
-**What we measured and what we did not.** We have no computer for the challenge's place-and-route flow. The accuracy
-is that of the integer model on the whole test blocks. The Verilog was simulated on the whole test blocks of two
-sessions and on the first 38 000 bins of the third, and equals the integer model on every bin. The power is an
-estimate, relative to the same estimate of the baseline: from a layout of our own up to global routing (3.0 to
-3.7 µW), and before that from a synthesised netlist without layout (2.8 µW). The organisers' evaluation gives the
-real numbers.
+**What we measured and what we did not.** The accuracy is that of the integer model on the whole test blocks. The
+Verilog was simulated on the whole test blocks of two sessions and on the first 38 000 bins of the third, and equals
+the integer model on every bin. The layout and the power come from the challenge's own scripts (`flow/harden.sh`,
+`flow/measure.sh`), which we ran in a container whose tool versions are newer than the pinned ones: the layout
+routes without violations, meets timing at the nine corners, and draws 3.66 µW on average. The organisers'
+evaluation gives the official numbers.
 
 An earlier design of ours (two dense members, 8-bit weights, 0.7375, estimated at about 4.1 µW) is the commit
 `86ae159` of this repository.
@@ -110,10 +110,48 @@ The test R² is that of the integer model (`pipeline/snn_m2.py`) over the whole 
 - **Empty stream.** The integer model on 5000 bins without events gives an R² of -0.002, -0.005 and -0.001.
 - `evaluate/subm.py --check` accepts the folder.
 
-Not done: the rest of indy_20160622_01 in Verilog, the synthesis view with LibreLane's Yosys, the layout and the
-power measurement.
+Not done: the rest of indy_20160622_01 in Verilog, and the synthesis view with LibreLane's Yosys on the whole test
+blocks.
+
+## Layout and measured power
+
+The challenge's scripts, run on this circuit (the Verilog has not changed since commit `9b6ed46`) in the
+IIC-OSIC-TOOLS container: `flow/harden.sh` at the declared 20 % utilisation, then `flow/measure.sh` on the first
+5000 test bins of each session. The tools are not the pinned versions: LibreLane 3.1.0.dev3 (pinned: 3.0.16) with
+OpenROAD 26Q1, open_pdks `1689ac3` (pinned: `8afc834`) and a slightly older Icarus Verilog. So the organisers'
+numbers can differ from these.
+
+| layout | |
+|---|---|
+| die | 2.41 mm x 2.42 mm (5.82 mm²) |
+| standard cells, without tap and fill cells | 161 396 (limit 300 000) |
+| of them | 88 373 gates, 27 665 flip-flops, 31 584 timing-repair buffers, 6 044 clock buffers, 1 249 clock gates |
+| cell area | 1.58 mm² |
+| violations after detailed routing | 0 (22 passes) |
+| worst setup slack of the nine corners | 117.0 ns (max_ss_100C_1v60) |
+| worst hold slack of the nine corners | 0.29 ns (min_ff_n40C_1v95) |
+
+| session | input events in the window | power | of it leakage |
+|---|---|---|---|
+| indy_20160622_01 | 41 894 | 4.28 µW | 0.64 µW |
+| indy_20160630_01 | 26 317 | 3.31 µW | 0.64 µW |
+| indy_20170131_02 | 19 626 | 3.38 µW | 0.64 µW |
+| **mean** | | **3.66 µW** | |
+
+Real time is met in the three windows (no overrun, longest latency 13.2 µs), and the delay annotation has no errors.
+On the 5000 bins of indy_20160622_01 the routed netlist gives the outputs, latencies and output times of the Verilog.
+
+Three things differ from an official run besides the tool versions. `flow/harden.sh` ended with "rejected", for one
+reason: "the resolved configuration differs from the written one in DRT_THREADS". This LibreLane does not write
+that key into its resolved configuration; the router ran with the four threads the script asked for, and every
+other check of the script passed. We added `DRT_SAVE_SNAPSHOTS: true` through `EXTRA_CONFIG`, which saves the state
+of the router after each pass and does not change the result. And the simulations ran without the sandbox of
+`evaluate/sandbox.py`, which refuses files on the folder the container mounts.
 
 ## The power estimate
+
+This section and the next were written before the layout above existed. They are kept because they explain where
+the power goes; the measured power is the one above.
 
 We synthesised the baseline and this design in the same way (Yosys, sky130_fd_sc_hd, no layout), simulated both
 netlists on the first 500 test bins of each session with the challenge's testbench, counted the toggles of every

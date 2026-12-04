@@ -1,0 +1,55 @@
+{
+ "team": "MASIHA",
+ "design": "sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron",
+ "category": "one netlist: hardwired weights + flip-flops",
+ "rtl": [
+  "rtl/neat_decoder.v",
+  "rtl/neat_neuron.v",
+  "rtl/neat_clkgate.v"
+ ],
+ "clock_period_ns": 200,
+ "utilisation_pct": 20,
+ "pipeline": {
+  "train": "pipeline/run_pipeline.sh train {data_dir}",
+  "generate": "pipeline/run_pipeline.sh generate {session}"
+ },
+ "notes": "Built on the baseline of the organisers (Apache-2.0). Three members of 96 neurons trained for 3000 steps; hidden weights on a grid of 16 with three quarters of them zero; one clock gate per neuron, so that a membrane is clocked only when it changes; read-out weights of 12 bits. Placed and routed by us with the challenge's flow, but with newer tool versions than the pinned ones: 3.66 µW on average (README).",
+ "sessions": {
+  "indy_20160622_01": {
+   "affine": {
+    "x": [
+     2.7832362e-05,
+     7.628229e-06
+    ],
+    "y": [
+     2.7257356e-05,
+     -6.9721149e-05
+    ]
+   }
+  },
+  "indy_20160630_01": {
+   "affine": {
+    "x": [
+     0.000189982934,
+     -0.000594497846
+    ],
+    "y": [
+     0.000280853521,
+     -0.00025050865
+    ]
+   }
+  },
+  "indy_20170131_02": {
+   "affine": {
+    "x": [
+     4.7508715e-05,
+     -0.000319652573
+    ],
+    "y": [
+     4.7885673e-05,
+     4.4585337e-05
+    ]
+   }
+  }
+ }
+}

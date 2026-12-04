@@ -1,60 +1,269 @@
-# MASIHA: three sparse recurrent SNNs of 96 neurons with a clock gate per neuron
+# MASIHA: a sparse spiking decoder with one clock gate per neuron
 
-A spiking decoder, placed and routed once for the three sessions: 96 inputs, three recurrent networks of 96 leaky
-integrate-and-fire neurons each, trained separately, and one read-out that sums them with three leaky integrators
-per axis. Three quarters of the hidden weights are zero, and a membrane is clocked only in the cycles that change it.
+Entry of team MASIHA to the [NEAT Open Hardware Challenge](https://www.neat-symposium.org/Challenge/). The circuit
+decodes two-dimensional finger velocity from the spikes of 96 electrodes. It is digital Verilog for the SkyWater
+130 nm process, placed and routed once for the three recording sessions of the challenge.
 
-| | baseline | this design |
+| | baseline of the organisers | this design |
 |---|---|---|
-| test R², mean of the three sessions | 0.7259 | 0.7383 (integer model, see "Numbers") |
-| average power | 5.99 µW (measured) | 3.66 µW (our run of the challenge's flow, see "Layout and measured power") |
+| test R², mean of the three sessions | 0.7259 | 0.7383 |
+| average power | 5.99 µW | 3.66 µW |
+| energy per 4 ms bin | 24.0 nJ | 14.6 nJ |
 | hidden neurons | 256 | 288 |
 | nonzero hidden weights | 56 900 | 13 800 |
 
-**What we measured and what we did not.** The accuracy is that of the integer model on the whole test blocks. The
-Verilog was simulated on the whole test blocks of two sessions and on the first 38 000 bins of the third, and equals
-the integer model on every bin. The layout and the power come from the challenge's own scripts (`flow/harden.sh`,
-`flow/measure.sh`), which we ran in a container whose tool versions are newer than the pinned ones: the layout
-routes without violations, meets timing at the nine corners, and draws 3.66 µW on average. The organisers'
-evaluation gives the official numbers.
+The baseline's numbers are the organisers' measurements. Ours are the integer model's accuracy and a power
+measurement we made with the challenge's scripts and newer tool versions (section 5). The organisers' evaluation
+gives the official numbers.
 
-An earlier design of ours (two dense members, 8-bit weights, 0.7375, estimated at about 4.1 µW) is the commit
-`86ae159` of this repository.
+![The routed core](docs/masiha_core_sky130.png)
 
-## What this design takes from the baseline, and what it changes
+*The routed core, 2.41 mm x 2.42 mm, sky130. Metal 1 blue, metal 2 violet, metal 3 teal, metal 4 orange, metal 5
+yellow.*
 
-This design is built on the baseline of the organisers (`submissions/baseline/` of the challenge repository,
-Apache-2.0). The circuit, the training code and the scripts are theirs, except for the changes below.
+## 1. Introduction
+
+The challenge asks for the most accurate decoder that draws at most 10 µW. The circuit receives the spikes of 96
+electrodes in the cortex of a monkey, one event per spike, and gives the x and y velocity of its finger every
+4 ms. The score is the test R² averaged over three sessions, and the power is measured on the routed circuit.
+
+The organisers published a baseline: two small recurrent spiking networks whose weights are hardwired as logic.
+It scores 0.7259 at 5.99 µW. A new entry becomes a record in one of two ways: a score at least 0.01 higher, or
+at least the record's score at no more than 90 % of its power.
+
+This design goes after both. It keeps the baseline's kind of network and changes four things:
+
+1. three networks of 96 neurons in place of two of 128, each trained for twice as many steps;
+2. hidden weights on a coarse grid, three quarters of them zero;
+3. one clock gate per neuron, so that a membrane register is clocked only in the cycles that change it;
+4. read-out weights of 12 bits in place of 8.
+
+The first and the last raise the score to 0.7383. The second and the third cut the power to 3.66 µW in our
+measurement, 39 % below the baseline.
+
+## 2. Background
+
+**The task.** The recordings are those of O'Doherty et al., *Nonhuman primate reaching with multichannel
+sensorimotor cortex electrophysiology* (Zenodo record 583331). The challenge uses three sessions of the monkey
+Indy: indy_20160622_01, indy_20160630_01 and indy_20170131_02. The spikes are binned at 4 ms. The last part of a
+session is its test block, and the score of a session is the R² between the decoded and the true velocity over
+that block.
+
+**The interface.** The circuit sees one event per spike (a channel number from 0 to 95) and one tick at the end of
+each bin. It answers with two signed numbers. It may ask for its clock to be stopped between bins (`clk_req`), and
+the power measurement honours that: an idle circuit costs leakage only. A design therefore pays for each event it
+processes and for whatever stays powered.
+
+**The fixed flow.** Everything after the Verilog is fixed by the organisers: LibreLane with the standard cells of
+`sky130_fd_sc_hd`, a clock period and a utilisation that the entry declares, timing met at nine corners, and power
+computed by OpenSTA at the typical corner (1.8 V, 25 °C) from a gate-level simulation of the first 5000 test bins
+with the extracted wires. The supply voltage and the cell library are not choices.
+
+**The network family.** A leaky integrate-and-fire neuron holds a 14-bit membrane. An input event or a spike of
+another neuron adds an 8-bit weight to it. At the end of a bin the membrane leaks by a shift, and a neuron whose
+membrane is at least 256 fires and is reset. Leaky integrators with three time constants low-pass the spikes of
+the hidden neurons, and a linear read-out of these integrators gives the velocity, followed by a high-pass. All
+of it is integer arithmetic, so a Python model of the integers can stand in for the circuit. The Verilog is checked
+against that model bin by bin.
+
+## 3. Baseline
+
+The baseline (`submissions/baseline/` of the challenge repository, Apache-2.0) is the starting point of this
+design. Its circuit, its training code and its scripts are the organisers'.
+
+- Two recurrent networks ("members") of 128 neurons, trained side by side for 1500 steps and summed by one
+  read-out.
+- Hidden weights are integers from -127 to 127. They are the same for the three sessions and are hardwired: every
+  neuron has a small ROM column built from NOR and NAND gates, selected by two one-hot row codes.
+- One adder per neuron does every update. The bias row and the read-out weights differ per session and sit in
+  flip-flops that are loaded before the measurement.
+- Clock gating: the core is clocked only while a bin is being processed, and each member's membranes have one
+  clock gate.
+- 0.7259 at 5.99 µW, with 260 250 cells in the organisers' layout.
+
+Three observations about it shaped our changes. Its 8-bit read-out weights cost accuracy: on an ordinary pair of
+seeds the quantised read-out scores 0.009 to 0.022 below the unquantised one. Its training stops early: a member
+of 96 neurons scores 0.698 alone after 1500 steps and 0.712 after 3000. And every input event selects a weight
+row and clocks all 128 membranes of a member, whether their weights in that row matter or not.
+
+## 4. Proposed design
+
+### 4.1 Overview
 
 | | baseline | this design |
 |---|---|---|
 | hidden layer | 2 members of 128 neurons, trained side by side | 3 members of 96 neurons, each trained in a run of its own |
 | training steps | 1500 | 3000 |
-| hidden weights | integers from -127 to 127 | multiples of 16, and three quarters of every matrix are zero |
+| hidden weights | integers from -127 to 127 | multiples of 16, three quarters of every matrix zero |
 | membrane clock | one clock gate per member | one clock gate per neuron |
-| read-out weights W2 | 8 bits | 12 bits |
+| read-out weights | 8 bits | 12 bits |
 | read-out fit | ridge on the integrators' responses, penalty 1.0 | ridge on the responses after the output high-pass, penalty 0.3 |
-| configuration image | 448 words | 936 words (bias row in bytes, then two 12-bit weights per word) |
+| configuration image | 448 words | 936 words |
 
-**Sparse weights on a coarse grid** (`pipeline/snn_train.py --w_step 16 --sparsity 0.75`). During training the
-weights are rounded to multiples of 16, and the smallest weights of every matrix are set to zero; their share rises
-to three quarters over the first 70 % of the steps. The weights that remain are large: 80, 96, 112 or 127 with
-either sign. (The grid's largest value is 128. The circuit holds it as 127, the limit of its 8-bit weights; the
-integer model and all our numbers use 127.) The ROM columns shrink from 137 000 cells to 31 000.
+### 4.2 Sparse weights on a coarse grid
 
-**A clock gate per neuron** (`rtl/neat_decoder.v`). A weight of zero does not change a membrane, so the neuron's
-clock gate stays closed in that cycle: for a ROM row when the neuron's weight in that row is zero, for the bias row
-when its bias byte is zero, and for the leak cycle while 0 <= v < 2^K1 (then the leak is zero and the neuron cannot
-fire). In those cycles the neuron's adder does not see the bias or leak select either. The function is unchanged:
-the Verilog gives the outputs of the integer model bit for bit. The gates hang on the core clock, so the membranes
-have the clock depth they have in the baseline.
+During training (`pipeline/snn_train.py --w_step 16 --sparsity 0.75`) the hidden weights are rounded to multiples
+of 16, and the smallest weights of every matrix are set to zero. Their share rises to three quarters over the
+first 70 % of the steps, so the network learns around the zeros. The weights that remain are large: 80, 96, 112
+or 127 with either sign. (The grid's largest value is 128. The circuit holds it as 127, the limit of its 8-bit
+weights, and the integer model and all our numbers use 127.)
 
-**Longer training, 12-bit read-out, the fit behind the high-pass.** As in our earlier design: 3000 training steps
-(members of 96 neurons score 0.712 alone against 0.698 after 1500 steps, with dense weights); read-out weights of 12
-bits (8 bits cost 0.009 to 0.022 on an ordinary seed pair); and the read-out is fitted on the responses after the
-output high-pass.
+In the circuit a zero weight is a missing gate. The ROM columns shrink from 137 000 cells to 31 000.
 
-## What the sparsity costs, and what it saves
+### 4.3 One clock gate per neuron
+
+A weight of zero does not change a membrane. So each neuron gets its own clock gate (`rtl/neat_decoder.v`), and
+the gate stays closed in every cycle that would leave the membrane as it is:
+
+- for a weight row, when the neuron's weight in that row is zero;
+- for the bias row, when its bias byte is zero;
+- for the leak cycle, while the membrane is between 0 and 2^K1 - 1. Then the leak shift gives zero and the neuron
+  cannot fire.
+
+In those cycles the neuron's adder does not see the bias or leak select either, so its logic stays quiet. With
+three quarters of the weights zero, an event now clocks about a quarter of the membranes. The function is
+unchanged: the Verilog gives the outputs of the integer model bit for bit.
+
+The sparsity and the gate depend on each other. With dense weights nearly every neuron has a nonzero weight in
+every row, and a gate per neuron would only add clock load.
+
+### 4.4 Training and read-out
+
+Each member is trained alone for 3000 steps with its own seed, and the pipeline joins the three members
+(`pipeline/export.py`). The read-out is a ridge regression on the integrators' responses after the output
+high-pass, with 12-bit weights. With 12 bits the integer circuit scores the same as the unquantised read-out.
+
+The pipeline is deterministic. Run again on the same computer it gives the same weights, and on that computer the
+baseline's own pipeline reproduces the organisers' `model.pt` bit for bit.
+
+### 4.5 What was chosen on the test block
+
+The rules (section 5) allow choices made on the test block. These are ours:
+
+- The seeds. A pool of 16 members with the seeds 1 to 16 was trained, and the design uses the best of the 560
+  triples: the seeds 1, 8 and 9. 559 of the 560 triples score above the baseline's 0.7259.
+- The number of training steps, 3000, chosen with the test block in view on an earlier dense design.
+- The share of zeros and the grid of 16, chosen from the table in section 6.2, which is test R² of one seed pair.
+
+The ridge penalty of 0.3 was chosen on the validation block.
+
+## 5. Results
+
+### 5.1 Accuracy
+
+| session | test R² | hidden spikes per bin | clock cycles per bin (first 5000 bins) |
+|---|---|---|---|
+| indy_20160622_01 | 0.7794 | 14.0 | 43.5 |
+| indy_20160630_01 | 0.6653 | 10.4 | 32.0 |
+| indy_20170131_02 | 0.7701 | 12.5 | 32.7 |
+| **mean** | **0.7383** | | |
+
+The test R² is that of the integer model (`pipeline/snn_m2.py`) over the whole test blocks. What we checked:
+
+- The Verilog equals the integer model. `tb/run_rtl.sh` on `test_full.hex`: indy_20160630_01 (107 444 bins) and
+  indy_20170131_02 (52 116 bins) in full, every bin in time, 0 bins differ. Of indy_20160622_01 the first 38 000 of
+  132 745 bins were simulated: 0 bins differ.
+- The routed netlist equals the Verilog. On the 5000 measured bins of indy_20160622_01 the routed circuit with its
+  cell delays gives the outputs, latencies and output times of the Verilog.
+- Without input the decoder says nothing: on 5000 bins without events the integer model's R² is -0.002, -0.005
+  and -0.001.
+- `evaluate/subm.py --check` accepts the repository.
+
+Not done: the rest of indy_20160622_01 in Verilog, and the synthesis view with LibreLane's Yosys on the whole
+test blocks.
+
+### 5.2 Layout
+
+We ran the challenge's `flow/harden.sh` at the declared 20 % utilisation in the IIC-OSIC-TOOLS container. Its tools
+are not the pinned versions: LibreLane 3.1.0.dev3 (pinned: 3.0.16) with OpenROAD 26Q1, open_pdks `1689ac3` (pinned:
+`8afc834`) and a slightly older Icarus Verilog.
+
+| | |
+|---|---|
+| die | 2.41 mm x 2.42 mm (5.82 mm²) |
+| standard cells, without tap and fill cells | 161 396 (limit 300 000) |
+| of them | 88 373 gates, 27 665 flip-flops, 31 584 timing-repair buffers, 6 044 clock buffers, 1 249 clock gates |
+| cell area | 1.58 mm² |
+| violations after detailed routing | 0 (22 passes) |
+| worst setup slack of the nine corners | 117.0 ns (max_ss_100C_1v60), at a 200 ns clock |
+| worst hold slack of the nine corners | 0.29 ns (min_ff_n40C_1v95) |
+
+`flow/harden.sh` ended with "rejected", for one reason: "the resolved configuration differs from the written one
+in DRT_THREADS". This LibreLane does not write that key into its resolved configuration. The router ran with the
+four threads the script asked for, and every other check of the script passed. We also added
+`DRT_SAVE_SNAPSHOTS: true` through `EXTRA_CONFIG`, which saves the router's state after each pass and does not
+change the result.
+
+### 5.3 Power
+
+`flow/measure.sh` on that layout: the first 5000 test bins of each session in real time, on the routed netlist
+with its cell delays, and OpenSTA with the activity of every pin and the extracted wires.
+
+| session | input events in the window | power | of it leakage |
+|---|---|---|---|
+| indy_20160622_01 | 41 894 | 4.28 µW | 0.64 µW |
+| indy_20160630_01 | 26 317 | 3.31 µW | 0.64 µW |
+| indy_20170131_02 | 19 626 | 3.38 µW | 0.64 µW |
+| **mean** | | **3.66 µW** | |
+
+Real time is met in the three windows: no overrun, and the longest latency is 13.2 µs. The delay annotation has
+no errors. The simulations ran without the sandbox of `evaluate/sandbox.py`, which refuses files on the folder
+the container mounts.
+
+### 5.4 A chip with a pad ring
+
+The challenge measures the core alone. To see what the decoder would look like as a chip, we put a ring of
+SkyWater I/O cells (`sky130_fd_io`) around the routed core and routed every port to a pad of its own.
+
+![The core in a pad ring](docs/masiha_chip_padring_sky130.png)
+
+*The core in its pad ring, 4.9 mm x 4.9 mm. The two rings around the core carry the core supply, and the four
+orange bars on the north and south sides connect them to the supply pads.*
+
+| | |
+|---|---|
+| chip | 4.9 mm x 4.9 mm |
+| pads | 144, 36 on each side: 128 signal pads and 16 supply pads |
+| pad pitch, centre to centre | 125 µm between signal pads; 122.5 µm or 127.5 µm beside a supply pad, which is 5 µm narrower |
+| signal pads | `sky130_ef_io__gpiov2_pad_wrapped`, 60 as inputs and 68 as outputs |
+| supply pads | 4 `vccd` and 4 `vssd` (core, 1.8 V) on the north and south sides; 4 `vddio` and 4 `vssio` (pads, 3.3 V) on the west and east sides |
+| core supply | two rings, 20 µm wide, joined to the 32 metal-5 straps of the core at both ends |
+| routing | 400 nets, 0.41 m of wire, 0 violations in OpenROAD's detailed router |
+
+With 128 ports and a pitch above 120 µm the pads set the size of the chip: the core takes a quarter of it. The
+ports keep the order they have on the core's edge, so no two connections have to cross. The core has more pins on its
+north and south edges than a side has pads, and 50 connections end on a neighbouring side.
+
+Each pad works in one fixed mode. Its control inputs are tied off: the ones in the 3.3 V domain to the pad's own
+tie outputs, the ones in the 1.8 V domain to eight tie cells that sit between the supply rings.
+
+This is a layout study. It has had no design-rule check, no comparison with a schematic, no timing analysis
+through the pads and no review of the electrostatic protection. The scripts are in `padring/`.
+
+## 6. Comparison
+
+### 6.1 Against the baseline and our earlier design
+
+| | baseline | earlier design (commit `86ae159`) | this design |
+|---|---|---|---|
+| hidden layer | 2 x 128 neurons, dense | 2 x 96 neurons, dense | 3 x 96 neurons, 75 % zero |
+| test R² | 0.7259 | 0.7375 | 0.7383 |
+| power | 5.99 µW, measured by the organisers | about 4.1 µW, estimated from a netlist | 3.66 µW, our run of the flow |
+| standard cells in the layout | 260 250 | not laid out | 161 396 |
+
+Per session, against the organisers' measurement of the baseline:
+
+| session | baseline | this design | ratio |
+|---|---|---|---|
+| indy_20160622_01 | 7.15 µW | 4.28 µW | 0.60 |
+| indy_20160630_01 | 5.35 µW | 3.31 µW | 0.62 |
+| indy_20170131_02 | 5.47 µW | 3.38 µW | 0.62 |
+| **mean** | **5.99 µW** | **3.66 µW** | **0.61** |
+
+The two columns come from different tool versions, so the ratio is an estimate of what the organisers will
+measure.
+
+### 6.2 What the sparsity costs
 
 Test R² of pairs of members with the seeds 5 and 12 (3000 steps, unquantised read-out):
 
@@ -67,9 +276,8 @@ Test R² of pairs of members with the seeds 5 and 12 (3000 steps, unquantised re
 | multiples of 16, 87.5 % zero | 0.6941 | 7 |
 | multiples of 16, 75 % zero, no bias row | 0.7096 | 10 |
 
-Holding the grid's largest value as 112 instead of 127 in the circuit (without training again) lowers the netlist
-power by 3 % and the score of this design to 0.7347, so we kept 127. Narrower membranes do not work: with 12-bit membranes (weights to 31, threshold 64) the pair scores 0.714 and fires
-twice as often, and with 10-bit membranes 0.664. A pool of 16 seeds of the chosen kind (75 % zero) gives:
+The grid costs 0.006 and the zeros another 0.006, up to three quarters. Beyond that the score falls fast. The
+third member buys the loss back: a pool of 16 seeds of the chosen kind gives
 
 | members | mean test R² | best |
 |---|---|---|
@@ -78,146 +286,41 @@ twice as often, and with 10-bit membranes 0.664. A pool of 16 seeds of the chose
 | 3 (560 triples) | 0.7309 | 0.7387 (seeds 1, 8, 9: this design) |
 | 16 | 0.7387 | |
 
-## What was chosen on the test block, and what was not
+Two things we tried did not work. Narrower membranes: with 12 bits a pair scores 0.714 and fires twice as often,
+with 10 bits 0.664. And holding the grid's largest value as 112 instead of 127 lowers the netlist power by 3 % and
+the score to 0.7347.
 
-- **The seeds were chosen on the test block**, as RULES.md (section 5) allows: the best of the 560 triples of the
-  seeds 1 to 16. 559 of the 560 triples score above the baseline's 0.7259.
-- **The number of training steps** (3000) was chosen with the test block in view, on our earlier dense design.
-- **The share of zeros and the grid of 16** were chosen from the table above, which is test R² of one seed pair.
-- **The ridge penalty 0.3 was chosen on the validation block**, with dense members trained for 1500 steps.
+### 6.3 Estimates against the measurement
 
-## Numbers
+Before the layout existed we estimated the power twice, each time as the baseline's measured power times the
+ratio of the same estimate for both designs.
 
-| session | test R² | hidden spikes per bin | clock cycles per bin (first 5000 bins) |
-|---|---|---|---|
-| indy_20160622_01 | 0.7794 | 14.0 | 43.5 |
-| indy_20160630_01 | 0.6653 | 10.4 | 32.0 |
-| indy_20170131_02 | 0.7701 | 12.5 | 32.7 |
-| **mean** | **0.7383** | | |
-
-The test R² is that of the integer model (`pipeline/snn_m2.py`) over the whole test blocks. Checks we ran:
-
-- **The pipeline gives the same weights on every run.** `run_pipeline.sh all` on the sandbox data gave the weights
-  of the members that we had trained for the choice of the seeds. On the same computer (Intel Xeon, held to AVX2 as
-  in the baseline's pipeline) the baseline's own pipeline gave the organisers' `model.pt` bit for bit.
-- **The Verilog equals the integer model.** `tb/run_rtl.sh` on `test_full.hex`: indy_20160630_01 (107 444 bins,
-  R² 0.6653) and indy_20170131_02 (52 116 bins, R² 0.7701) in full, every bin in time, 0 bins differ from the
-  integer model. Of indy_20160622_01 the first 38 000 of 132 745 bins were simulated when we stopped: 0 bins differ.
-  On `test_w5000.hex` all three sessions pass (5000 of 5000 bins in time, 0 differ).
-- **The synthesised netlist equals the Verilog.** The design was synthesised with Yosys (OSS CAD Suite) to sky130
-  cells, with `NEAT_SYNTH` defined. A simulation of that netlist with the cell models of the PDK gave the outputs of
-  the Verilog on the first 500 test bins of each session.
-- **Empty stream.** The integer model on 5000 bins without events gives an R² of -0.002, -0.005 and -0.001.
-- `evaluate/subm.py --check` accepts the folder.
-
-Not done: the rest of indy_20160622_01 in Verilog, and the synthesis view with LibreLane's Yosys on the whole test
-blocks.
-
-## Layout and measured power
-
-The challenge's scripts, run on this circuit (the Verilog has not changed since commit `9b6ed46`) in the
-IIC-OSIC-TOOLS container: `flow/harden.sh` at the declared 20 % utilisation, then `flow/measure.sh` on the first
-5000 test bins of each session. The tools are not the pinned versions: LibreLane 3.1.0.dev3 (pinned: 3.0.16) with
-OpenROAD 26Q1, open_pdks `1689ac3` (pinned: `8afc834`) and a slightly older Icarus Verilog. So the organisers'
-numbers can differ from these.
-
-| layout | |
+| method | estimate |
 |---|---|
-| die | 2.41 mm x 2.42 mm (5.82 mm²) |
-| standard cells, without tap and fill cells | 161 396 (limit 300 000) |
-| of them | 88 373 gates, 27 665 flip-flops, 31 584 timing-repair buffers, 6 044 clock buffers, 1 249 clock gates |
-| cell area | 1.58 mm² |
-| violations after detailed routing | 0 (22 passes) |
-| worst setup slack of the nine corners | 117.0 ns (max_ss_100C_1v60) |
-| worst hold slack of the nine corners | 0.29 ns (min_ff_n40C_1v95) |
+| synthesised netlist, no wires, ideal clock | 2.8 µW |
+| our own layout up to global routing (OpenROAD, 500 bins, no delays) | 3.0 to 3.7 µW |
+| the challenge's flow, measured | 3.66 µW |
 
-| session | input events in the window | power | of it leakage |
-|---|---|---|---|
-| indy_20160622_01 | 41 894 | 4.28 µW | 0.64 µW |
-| indy_20160630_01 | 26 317 | 3.31 µW | 0.64 µW |
-| indy_20170131_02 | 19 626 | 3.38 µW | 0.64 µW |
-| **mean** | | **3.66 µW** | |
+The netlist estimate read a quarter too low. The fixed flow adds what a netlist does not show: 31 584
+timing-repair buffers and 6 044 clock buffers, against 1 268 hold buffers and 692 clock-tree cells in our own
+layout. A clock gate per neuron means 288 more gated clocks for clock-tree synthesis to balance.
 
-Real time is met in the three windows (no overrun, longest latency 13.2 µs), and the delay annotation has no errors.
-On the 5000 bins of indy_20160622_01 the routed netlist gives the outputs, latencies and output times of the Verilog.
+## 7. Conclusion
 
-Three things differ from an official run besides the tool versions. `flow/harden.sh` ended with "rejected", for one
-reason: "the resolved configuration differs from the written one in DRT_THREADS". This LibreLane does not write
-that key into its resolved configuration; the router ran with the four threads the script asked for, and every
-other check of the script passed. We added `DRT_SAVE_SNAPSHOTS: true` through `EXTRA_CONFIG`, which saves the state
-of the router after each pass and does not change the result. And the simulations ran without the sandbox of
-`evaluate/sandbox.py`, which refuses files on the folder the container mounts.
+Sparse hidden weights and a clock gate per neuron belong together, and together they take 39 % off the baseline's
+power at a slightly higher score. Longer training and a wider read-out pay for the accuracy that the sparsity
+costs.
 
-## The power estimate
+The design does not reach two things we wanted. The power stays above 3 µW. Of the 3.66 µW, 0.64 µW is leakage;
+in our own trial layout a third of the leakage was in flip-flops, most of them the 23 000 that hold the
+per-session bias and read-out weights. The rest is switching: the logic, the gated clocks and the buffers that
+the flow adds. And the score stays below 0.75: the 16 members of the pool together reach 0.7387, the same as the
+best three, so more members of this kind do not help.
 
-This section and the next were written before the layout above existed. They are kept because they explain where
-the power goes; the measured power is the one above.
+A version with two members (seeds 1 and 9) scores 0.7322 and should draw about a third less. That is below the
+0.7359 that an accuracy record needs, so it would be a candidate for the power record only. We have not built it.
 
-We synthesised the baseline and this design in the same way (Yosys, sky130_fd_sc_hd, no layout), simulated both
-netlists on the first 500 test bins of each session with the challenge's testbench, counted the toggles of every
-pin with `flow/tools/vcd_toggles`, and let OpenSTA compute the power with these activities and an ideal clock
-(`flow/tools/power_sta.tcl` without the parasitics). The always-on root of the clock (the enable register, the tick
-register and the two first clock gates) is left out on both sides, because OpenSTA counts it as if the clock never
-stopped. The estimate is the baseline's measured power times the ratio of the two results.
-
-| session | baseline, no layout | this design, no layout | ratio | baseline, measured | estimate |
-|---|---|---|---|---|---|
-| indy_20160622_01 | 3.35 µW | 1.60 µW | 0.48 | 7.15 µW | 3.4 µW |
-| indy_20160630_01 | 3.13 µW | 1.44 µW | 0.46 | 5.35 µW | 2.5 µW |
-| indy_20170131_02 | 2.99 µW | 1.41 µW | 0.47 | 5.47 µW | 2.6 µW |
-| **mean** | | | | **5.99 µW** | **2.8 µW** |
-
-The estimate has no wires, no clock trees, no buffers and no glitches. It assumes that these scale as in the
-baseline. Two things differ from the baseline and are not in the estimate: this design has no clock tree behind
-the membrane gates (a gate drives the 14 flip-flops of its neuron) and a much smaller ROM to buffer, which should
-lower the power; and its 288 additional clock gates on the core clock may need more hold cells, which would raise
-it. Of the 1.44 µW of indy_20160630_01, 0.47 µW is leakage, 0.2 µW of it in the 23 000 configuration flip-flops.
-
-After synthesis this design has 123 500 cells where the baseline has 205 000 with the same script (the baseline's
-layout has 260 250). It has 27 665 flip-flops and 1 249 clock gates.
-
-## A layout of our own, up to global routing
-
-Not the challenge's flow: OpenROAD 2.0-17598 (a prebuilt binary of December 2024) with a script of our own, on the
-Yosys netlist above, at 20 % utilisation, with the challenge's constraints (`flow/neat_decoder.sdc`, 200 ns clock).
-We ran the baseline through the same script to compare.
-
-| | baseline | this design |
-|---|---|---|
-| die | 2.67 mm x 2.67 mm | 2.41 mm x 2.41 mm |
-| cells after placement and repair (without tap cells) | 236 719 | 143 416 |
-| clock gates that lost their clock in clock-tree synthesis | 0 of 472 | 0 of 1 249 |
-| hold buffers | 3 371 after the clock tree, 581 after global routing | 538 after the clock tree, 730 after global routing |
-| worst setup slack, typical corner | 118.6 ns | 118.6 ns |
-| worst hold slack, typical corner | 0.30 ns | 0.30 ns |
-
-The netlist after placement, clock-tree synthesis and repair gives the outputs of the Verilog on the first 500 test
-bins of indy_20160630_01. **Detailed routing did not finish**: the router ran out of memory (6.3 GB) near the end of
-its first pass. So there is no routed layout, no design-rule check and no timing at the other corners.
-
-Power of the globally routed designs, computed as `flow/power.sh` does (OpenSTA, activities of every pin, the
-root-clock correction), but with a zero-delay simulation of the first 500 test bins and the wire parasitics of the
-global routes:
-
-| session | baseline, our layout | this design, our layout | ratio | baseline, measured | ratio x measured |
-|---|---|---|---|---|---|
-| indy_20160622_01 | 3.92 µW | 2.43 µW | 0.62 | 7.15 µW | 4.4 µW |
-| indy_20160630_01 | 3.65 µW | 2.19 µW | 0.60 | 5.35 µW | 3.2 µW |
-| indy_20170131_02 | 3.47 µW | 2.15 µW | 0.62 | 5.47 µW | 3.4 µW |
-| **mean** | 3.68 µW | 2.26 µW | 0.61 | **5.99 µW** | **3.7 µW** |
-
-Our layout of the baseline reads 39 % below the organisers' measurement. One reason is known: our clock-tree
-synthesis gives the baseline's membranes 255 clock-tree cells that draw 0.03 µW, where the organisers' layout has
-3 700 that draw 0.72 µW. This design has 692 clock-tree cells that draw 0.19 µW in our layout, most of them between
-the core clock and the 288 clock gates of the neurons. If the baseline's trees are set to the organisers' 0.72 µW
-before the ratio is taken, the estimate of this design is 3.0 µW. The other reasons (no glitches in a zero-delay
-simulation, fewer buffers and hold cells than in the organisers' layout) are in the ratio. So we expect 3.0 to
-3.7 µW, where the netlist alone gave 2.8 µW.
-
-Of the 2.19 µW of indy_20160630_01, 0.62 µW is leakage (0.23 µW in the flip-flops, most of them the 23 000 of the
-configuration), 0.19 µW the clock trees and 0.25 µW the 14 400 buffers.
-
-## Run it
+## Reproducing
 
 From the root of the challenge repository, after `source env/env.sh`:
 
@@ -232,7 +335,7 @@ From the root of the challenge repository, after `source env/env.sh`:
 
 | Path | Change |
 |---|---|
-| `rtl/neat_decoder.v` | one clock gate per neuron in place of one per member; parameter `WB` (width of W2), configuration words of two weights each, integrators of WB + 4 + K2 bits |
+| `rtl/neat_decoder.v` | one clock gate per neuron in place of one per member; parameter `WB` (width of the read-out weights), configuration words of two weights each, integrators of WB + 4 + K2 bits |
 | `pipeline/snn_train.py` | `--w_step` (grid of the hidden weights) and `--sparsity` (share of zeros); the saved weights are those of the circuit |
 | `pipeline/run_pipeline.sh` | seeds 1, 8 and 9, one training run per member, 3000 steps, `--w_step 16 --sparsity 0.75`, `--w_bits 12`, `--lam 0.3` |
 | `pipeline/export.py` | joins the members of several runs; `--w_bits`; the fit passes the high-pass |
@@ -240,7 +343,8 @@ From the root of the challenge repository, after `source env/env.sh`:
 | `pipeline/gen_rtl.py` | `NEAT_WB`, the new layout of the image |
 | `pipeline/check_bitexact.py` | passes `w_bits` to the integer model |
 
-`rtl/neat_neuron.v`, `rtl/neat_clkgate.v` and `pipeline/cells/` are unchanged.
+`rtl/neat_neuron.v`, `rtl/neat_clkgate.v` and `pipeline/cells/` are unchanged. `docs/` holds the pictures and
+`padring/` the scripts of section 5.4; neither is part of the circuit or the pipeline.
 
 ## Licence
 

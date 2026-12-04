@@ -13,7 +13,7 @@
   "train": "pipeline/run_pipeline.sh train {data_dir}",
   "generate": "pipeline/run_pipeline.sh generate {session}"
  },
- "notes": "Built on the baseline of the organisers (Apache-2.0). Three members of 96 neurons trained for 3000 steps; hidden weights on a grid of 16 with three quarters of them zero; one clock gate per neuron, so that a membrane is clocked only when it changes; read-out weights of 12 bits. Not placed and routed by us: the power in the README is an estimate.",
+ "notes": "Built on the baseline of the organisers (Apache-2.0). Three members of 96 neurons trained for 3000 steps; hidden weights on a grid of 16 with three quarters of them zero; one clock gate per neuron, so that a membrane is clocked only when it changes; read-out weights of 12 bits. Placed and routed by us with the challenge's flow, but with newer tool versions than the pinned ones: 3.66 µW on average (README).",
  "sessions": {
   "indy_20160622_01": {
    "affine": {

@@ -16,7 +16,7 @@
   "train": "pipeline/run_pipeline.sh train {data_dir}",
   "generate": "pipeline/run_pipeline.sh generate {session}"
  },
- "notes": "Two decoders of different kinds see the same events and add their outputs: rtl/neat_fb.v is the decoder of J.d'Arc's entry GamAM-MLP (Apache-2.0; changes listed at the top of the file), rtl/neat_snn.v the decoder of our first entry with two of its three networks. One read-out is fitted over both parts (pipeline/hybrid_export.py); recent data count more in the fit. In the filter-bank part the input projection is stored with 4 bits per weight and every neuron has its own clock gate. An earlier version of this hybrid (6-bit input weights, no neuron clock gates; README) has 277 802 cells and no routing violations in our own layout; this version is not placed and routed yet.",
+ "notes": "Two decoders of different kinds see the same events and add their outputs: rtl/neat_fb.v is the decoder of J.d'Arc's entry GamAM-MLP (Apache-2.0; changes listed at the top of the file), rtl/neat_snn.v the decoder of our first entry with two of its three networks. One read-out is fitted over both parts (pipeline/hybrid_export.py); recent data count more in the fit. In the filter-bank part the input projection is stored with 4 bits per weight and every neuron has its own clock gate. Delay cells behind the registers on the ungated clock keep the hold time (rtl/neat_hold.v). Our own layout with the challenge's flow (newer tool versions than the pinned ones): 264 639 cells, no routing violations, setup and hold met at all nine corners (worst hold slack 0.16 ns); the power was still being measured when we submitted (README, section 5.3).",
  "sessions": {
   "indy_20160622_01": {
    "affine": {

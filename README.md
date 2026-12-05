@@ -13,25 +13,25 @@ Two decoders of different kinds receive the same events, and one read-out, fitte
 
 | | J.d'Arc GamAM-MLP | MASIHA, first entry | this design |
 |---|---|---|---|
-| test R², mean of the three sessions | 0.7447 (official) | 0.7383 (official) | **0.7604** |
-| cells after synthesis (Yosys, section 5.2) | 123 747 | | 198 404 |
-| cells after layout | 180 754 (official) | 162 388 (official) | 277 802 before routing (our layout, running) |
-| average power | 6.37 µW (official) | 3.61 µW (official) | not measured yet |
+| test R², mean of the three sessions | 0.7447 (official) | 0.7383 (official) | **0.7628** |
+| cells after synthesis (Yosys, section 5.2) | 123 747 | | 189 139 |
+| cells after layout | 180 754 (official) | 162 388 (official) | 264 639 (our layout) |
+| average power | 6.37 µW (official) | 3.61 µW (official) | being measured |
 
 The accuracy of this design is that of its integer model, which the Verilog matches bit for bit (section 5.1). The
 official numbers come from the organisers' evaluations; for our first entry they confirmed our own (R² 0.7383,
 3.66 µW and 161 396 cells in our layout).
 
-**Status, 5 December 2026, 17:15.** Pipeline, Verilog and simulation are finished. Our own layout of the version on
-`main` is routed with 277 802 cells and no routing violations, but it misses the hold time at the fast corner on
-five paths and the flow rejects it. This branch has the fix (section 5.3); its layout and power are still to come. The limits of the challenge are 300 000 cells and 10 µW.
+**Status, 5 December 2026, 23:45.** Pipeline, Verilog, simulation and our own layout are finished: 264 639 cells,
+no routing violations, setup and hold met at all nine corners (section 5.3). The power is being measured. The limits of the challenge are 300 000 cells and 10 µW.
 
-**This branch, `accuracy`,** holds the most accurate version of the hybrid (sections 4.6 and 4.7). Its filter-bank
-part stores the input projection with 4 bits per weight and has a clock gate per neuron, and the read-out counts
-recent data more. The branch `low-power` has, in addition, half of the hidden weights at zero. Both are simulated
-but not placed and routed, so their power is not known yet.
+**Versions.** This is the third and most accurate version of the hybrid (sections 4.6 and 4.7): its filter-bank
+part stores the input projection with 4 bits per weight and has a clock gate per neuron, the read-out counts recent
+data more, and delay cells make the hold time safe. The first version (commit `ea6567e`) had none of these and
+failed the hold time in our layout. The branch `low-power` has, in addition to the leaner filter-bank part, half of
+the hidden weights at zero; it is simulated but has no layout and no hold delay cells.
 
-| | `main` | `low-power` | `accuracy` (this branch) |
+| | first version (`ea6567e`) | `low-power` | this version |
 |---|---|---|---|
 | test R², integer model | 0.7604 | 0.7584 | **0.7628** |
 | cells after synthesis (Yosys) | 198 404 | 187 564 | 189 139 |
@@ -50,7 +50,7 @@ together they were worth less than 0.002.
 
 What did help was a second decoder of another kind. The record design is not a spiking network: it filters the
 spike counts with a bank of leaky integrators and feeds them to a small two-layer network. Its errors differ from
-those of our networks. One linear read-out over the outputs of both scores 0.016 above the better of the two.
+those of our networks. One linear read-out over the outputs of both scores 0.018 above the better of the two.
 
 The leaderboard lists an entry in evaluation, smallwave's SNN-FB, that joins a spiking network and a filter-bank
 network in the same way. We read its repository before building this design. Ours differs in the parts: J.d'Arc's
@@ -158,10 +158,10 @@ Two ideas were tried and dropped:
   own are what helps.
 - Drawing the training chunks of the filter-bank network more often from recent data: 0.7435 alone, against 0.7448.
 
-### 4.6 The leaner filter-bank part (branches `accuracy` and `low-power`)
+### 4.6 The leaner filter-bank part (this version and the branch `low-power`)
 
 The filter-bank network is the larger part of the hybrid: 6.37 µW in its own official layout, against about 1.2 µW
-for each spiking network in ours. Three things in it were cheap to change. This branch takes the first and the
+for each spiking network in ours. Three things in it were cheap to change. This version takes the first and the
 third; `low-power` takes all three.
 
 - **4-bit input weights.** The input projection has 6-bit weights, but 99 % of the trained ones lie within ±7.
@@ -223,7 +223,7 @@ The seeds of both parts were already the best of those we tried. Within the cell
 
 Test R² of the integer model (`pipeline/hybrid_model.py`), read-out fitted on the training and validation blocks:
 
-| session | filter-bank network alone | first entry (three spiking networks) | `main` | `low-power` | `accuracy` |
+| session | filter-bank network alone | first entry (three spiking networks) | first version | `low-power` | this version |
 |---|---|---|---|---|---|
 | indy_20160622_01 | 0.8028 | 0.7794 | 0.8154 | 0.8137 | 0.8173 |
 | indy_20160630_01 | 0.6598 | 0.6653 | 0.6819 | 0.6793 | 0.6868 |
@@ -260,44 +260,48 @@ Synthesis with Yosys alone (sky130 high-density cells, flattened, no layout), as
 | | cells | flip-flops | clock gates |
 |---|---|---|---|
 | J.d'Arc's design alone | 123 747 | 25 552 | 46 |
-| hybrid on `main` | 198 404 | 39 485 | 690 |
+| first version of the hybrid | 198 404 | 39 485 | 690 |
 | hybrid on `low-power` | 187 564 | 35 645 | 834 |
-| hybrid on `accuracy` | 189 139 | 35 645 | 834 |
+| this version | 189 139 | 35 645 | 834 |
 
 The layout adds buffers for timing and the clock trees. J.d'Arc's design has 180 754 cells after the organisers'
-layout, and a network of our first entry about 54 000. From these the estimate for the version on `main` was about
-275 000 cells; our layout has 277 802 before routing (section 5.3). A third spiking network would not fit under the
-limit of 300 000.
+layout, and a network of our first entry about 54 000. From these the estimate for the first version was about
+275 000 cells; its layout has 277 802, and the layout of this version 264 639 (section 5.3). A third spiking network
+would not fit under the limit of 300 000.
 
 ### 5.3 Layout and power
 
-The layout of the version on `main` (commit `5e23347`, the same circuit as the head of `main`) with the challenge's
-flow is running on our computer, with newer tool versions than the pinned ones and utilisation 20 %, as both parent
-designs. Standard cells without tap cells:
+Both layouts were made on our computer with the challenge's flow (`flow/harden.sh`), with newer tool versions than
+the pinned ones and utilisation 20 %, as both parent designs. For our first entry this flow gave 161 396 cells and
+3.66 µW; the organisers measured 162 388 cells and 3.61 µW.
 
-| step | cells |
-|---|---|
-| synthesis | 208 189 |
-| design repair after placement | 250 834 |
-| clock trees | 259 693 |
-| timing repair after clock trees and after global routing | 277 802 |
+| | first version of the hybrid (`main`, commit `5e23347`) | this version (commit `0a3d44e`) |
+|---|---|---|
+| cells after synthesis | 208 189 | 199 507 |
+| cells in the finished layout, tap cells not counted | 277 802 | **264 639** (limit 300 000) |
+| die | 9.36 mm² | 8.82 mm² |
+| routing violations | 0 | 0 |
+| worst setup slack of the nine corners | 113.3 ns | 114.7 ns |
+| worst hold slack of the nine corners | **-0.27 ns** (`max_ff_n40C_1v95`): rejected | **+0.16 ns** (`max_ff_n40C_1v95`) |
+| run time | 369 min | 399 min |
 
-The die is 3.05 mm x 3.06 mm. Detailed routing ended without violations, with the same 277 802 cells. Setup slack
-is 113 ns or more at all nine corners.
+**Hold.** The first layout was rejected: at three of the nine corners five paths missed the hold time. All five
+started at a register on the ungated clock (the tick register of the filter-bank part, the enable register of the
+spiking part) and ended at flip-flops behind a clock gate and a clock tree, whose clock arrives 1.4 ns later on this
+die. The flow repairs hold at the typical corner with a margin of 0.3 ns, which was not enough at the fast corner.
+Both parent designs have the same registers and pass in the organisers' layouts with 0.02 ns to spare; the larger
+die of the hybrid does not. In this version the six registers on the ungated clock are followed by six delay cells
+each, and the enable of every neuron clock gate by one (`rtl/neat_hold.v`, 180 cells). In its layout all 180 are
+in place, no path from those registers is among the thousand shortest, and the hold time is met at all nine corners.
+The shortest paths left (0.16 to 0.28 ns at the fast corner) are ordinary ones inside the filter-bank part.
 
-**Hold.** The layout was rejected: at three of the nine corners five paths miss the hold time, by up to 0.27 ns
-(`max_ff_n40C_1v95`). All five start at a register on the ungated clock (the tick register of the filter-bank part,
-the enable register of the spiking part) and end at flip-flops behind a clock gate and a clock tree, whose clock
-arrives 1.4 ns later on this die. The flow repairs hold at the typical corner with a margin of 0.3 ns, which was not
-enough at the fast corner. Both parent designs have the same registers and pass in the organisers' layouts with
-0.02 ns to spare; the larger die of the hybrid does not. On this branch the six registers on the ungated clock are
-followed by six delay cells each, and the enable of every neuron clock gate by one (`rtl/neat_hold.v`, 180 cells).
-The layout with this change has not run yet.
-For our first entry this flow gave 161 396 cells and 3.66 µW; the organisers measured 162 388 cells and 3.61 µW.
+The flow's own verdict on our computer is "rejected" for one reason that is not about the design: our build of
+LibreLane does not write the key `DRT_THREADS` into its resolved configuration, and the script compares it. Every
+other check passes.
 
-The power is not measured. An estimate from the parts: 6.4 µW for the filter-bank network (official) plus about
-1.2 µW for each spiking network (a third of our first entry), about 9 µW in all, and somewhat more on the larger
-die. That is close to the limit of 10 µW.
+**Power** is being measured (the first 1000 test bins of each session, a fifth of the official window, as a first
+number). An estimate from the parts: 6.4 µW for the filter-bank network (official) plus about 1.2 µW for each
+spiking network (a third of our first entry), about 9 µW in all. That is close to the limit of 10 µW.
 
 ## 6. Comparison
 
@@ -306,16 +310,16 @@ die. That is close to the limit of 10 µW.
 | baseline of the organisers | 0.7259 | | 5.99 µW |
 | MASIHA, first entry (official) | 0.7383 | 162 388 | 3.61 µW |
 | J.d'Arc GamAM-MLP (official) | 0.7447 | 180 754 | 6.37 µW |
-| this design (`main`) | 0.7604 | 277 802 before routing (our layout) | about 9 µW (estimate) |
+| this design | 0.7628 | 264 639 (our layout) | about 9 µW (estimate), being measured |
 
-The hybrid buys 0.016 of R² over the record with about half as many cells again and, by the estimate, about 40 % more
+The hybrid buys 0.018 of R² over the record with about half as many cells again and, by the estimate, about 40 % more
 power. It is a design for the accuracy criterion; the first entry remains our low-power design.
 
 ## 7. Conclusion
 
 Two small decoders of different kinds under one read-out are more accurate than either, and more accurate than a
 larger decoder of one kind: three of our spiking networks score 0.7383, the filter-bank network 0.7448, the
-filter-bank network with two of the spiking networks 0.7604. The parts were not retrained for each other; training
+filter-bank network with two of the spiking networks 0.7628. The parts were not retrained for each other; training
 one on the other's error made the result worse. The cell limit, not the power limit, decided how many networks fit.
 
 ## Reproducing

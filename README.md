@@ -22,6 +22,11 @@ The accuracy of this design is that of its integer model, which the Verilog matc
 official numbers come from the organisers' evaluations; for our first entry they confirmed our own (R² 0.7383,
 3.66 µW and 161 396 cells in our layout).
 
+![The routed core](docs/masiha_v2_core_sky130.png)
+
+*The routed core, 2.96 mm x 2.98 mm, sky130. Metal 1 blue, metal 2 violet, metal 3 teal, metal 4 orange, metal 5
+yellow. The two spiking networks are on the left, the filter-bank network on the right and at the bottom.*
+
 **Status, 5 December 2026, 23:45.** Pipeline, Verilog, simulation and our own layout are finished: 264 639 cells,
 no routing violations, setup and hold met at all nine corners (section 5.3). The power is being measured. The limits of the challenge are 300 000 cells and 10 µW.
 
@@ -299,6 +304,11 @@ The flow's own verdict on our computer is "rejected" for one reason that is not 
 LibreLane does not write the key `DRT_THREADS` into its resolved configuration, and the script compares it. Every
 other check passes.
 
+**Picture.** The picture at the top of this page is this layout, drawn from the routed DEF with `padring/def2gds.py`
+and `padring/render.py` of the first entry's repository. Of the 264 639 cells, 135 838 carry the name of their
+module in the netlist: the 50 673 of the spiking part lie on the left (x below 1.5 mm), the 85 165 of the
+filter-bank part on the right and at the bottom.
+
 **Power** is being measured (the first 1000 test bins of each session, a fifth of the official window, as a first
 number). An estimate from the parts: 6.4 µW for the filter-bank network (official) plus about 1.2 µW for each
 spiking network (a third of our first entry), about 9 µW in all. That is close to the limit of 10 µW.
@@ -348,6 +358,7 @@ The first command needs Python with PyTorch and NumPy. The second compares a sim
 | `pipeline/hybrid_gen.py` | joins the generated files of both parts |
 | `pipeline/hybrid_model.py` | the integer reference of the whole decoder and the comparison with a simulation |
 | `models/` | the trained networks and integer models of this repository's `rtl/gen/` |
+| `docs/masiha_v2_core_sky130.png` | picture of the routed core (section 5.3); not part of the circuit or the pipeline |
 
 ## Licence and credit
 

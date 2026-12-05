@@ -2,10 +2,15 @@
 """Training of the filter-bank network of the hybrid decoder.
 
 This file is pipeline/train.py of J.d'Arc's GamAM-MLP entry to the NEAT Open Hardware Challenge
-(submissions/jdarc_1 of the challenge repository, Apache-2.0), with one change: after the quantisation-aware
-training it saves the network (the per-session input projections and the two shared layers) as models/fb_net.npz
-and stops. The read-out of the hybrid is fitted over both parts in pipeline/hybrid_export.py, which also uses the
-integer functions of this file.
+(submissions/jdarc_1 of the challenge repository, Apache-2.0), with three changes:
+  * after the quantisation-aware training it saves the network (the per-session input projections and the two
+    shared layers) as models/fb_net.npz and stops. The read-out of the hybrid is fitted over both parts in
+    pipeline/hybrid_export.py, which also uses the integer functions of this file;
+  * the input projection is trained for 4 bits: integers -7..7 in units of 1/16 (WIN_QMAX; it was -31..31). The
+    circuit stores 4 bits per weight;
+  * half of the weights of each hidden matrix are held at zero (SPARS): in the quantiser the smallest weights of a
+    matrix are zero, a share that grows from 0 to SPARS over the first half of the training. A neuron of the circuit
+    is clocked only for a nonzero weight.
 
 Original description: deterministic offline CPU training pipeline for GamAM-MLP. Trains the shared 3-bit
 power-of-two MLP trunk and per-session projections from <data_dir> using NumPy and PyTorch.
@@ -49,6 +54,9 @@ KHP = 11
 STEPS = 2400
 DROP = 0.12
 SEED = 2
+WIN_QMAX = 7.0       # input projection: integers -WIN_QMAX..WIN_QMAX in units of 1/16 (4 bits)
+SPARS = 0.5          # share of the weights of each hidden matrix held at zero
+SPARS_NOW = [0.0]    # the share in force at this training step
 
 
 # ------------------------------------------------------------------ Pure-PyTorch JIT Bit-Exact Scanners
@@ -187,6 +195,9 @@ class PoT3GridQuant(torch.autograd.Function):
         q = torch.where(au >= 0.5, torch.ones_like(au), q)
         q = torch.where(au >= 1.5, torch.full_like(au, 2.0), q)
         q = torch.where(au >= 3.0, torch.full_like(au, 4.0), q)
+        if SPARS_NOW[0] > 0.0:                               # the smallest weights of the matrix are zero
+            thr = torch.quantile(au.detach().flatten(), SPARS_NOW[0])
+            q = torch.where(au < thr, torch.zeros_like(au), q)
         return sgn * q * unit
 
     @staticmethod
@@ -233,7 +244,7 @@ class GamAMPoT3(nn.Module):
         self.register_buffer("M_k5", make_toeplitz(L, k5), persistent=False)
 
     def forward_seq(self, X_scales, s_idx):
-        Win = FixedGridQuant.apply(self.W_in[s_idx], 31.0, 1.0 / 16.0)
+        Win = FixedGridQuant.apply(self.W_in[s_idx], WIN_QMAX, 1.0 / 16.0)
         f = torch.cat([Xj @ Win for Xj in X_scales], dim=-1)
         f = torch.clamp(f, -8.0, 127.0 / 16.0)
         f_d = F.dropout(f, p=self.drop * 0.4, training=self.training) if self.drop > 0 else f
@@ -401,6 +412,7 @@ def main():
     ema = {k: v.detach().clone() for k, v in model.state_dict().items()}
 
     for st in range(STEPS):
+        SPARS_NOW[0] = SPARS * min(1.0, st / (0.5 * STEPS))  # the sparsity grows over the first half of the training
         opt.zero_grad()
         tot_loss = 0.0
         for si in range(nS):
@@ -420,7 +432,8 @@ def main():
 
     model.load_state_dict(ema)
     with torch.no_grad():
-        Win_int = torch.round((model.W_in * 16.0).clamp(-31.0, 31.0)).numpy().astype(np.int32)
+        SPARS_NOW[0] = SPARS
+        Win_int = torch.round((model.W_in * 16.0).clamp(-WIN_QMAX, WIN_QMAX)).numpy().astype(np.int32)
         W1_int = (PoT3GridQuant.apply(model.W1, 1.0 / 16.0) * 16.0).round().numpy().astype(np.int32)
         W2_int = (PoT3GridQuant.apply(model.W2, 1.0 / 16.0) * 16.0).round().numpy().astype(np.int32)
 
@@ -429,7 +442,8 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     np.savez(out_dir / "fb_net.npz", Win=Win_int, W1=W1_int, W2=W2_int, sessions=np.array(sessions),
              meta_json=np.array(json.dumps({"P": P, "H1": H1, "H2": H2, "ks": list(KS), "qs": list(QS), "rk3": RK3,
-                                            "rk5": RK5, "khp": KHP, "seed": SEED, "steps": STEPS})))
+                                            "rk5": RK5, "khp": KHP, "seed": SEED, "steps": STEPS,
+                                            "win_qmax": WIN_QMAX, "sparsity": SPARS})))
     print(f"Saved {out_dir / 'fb_net.npz'}", flush=True)
     return                                           # the hybrid fits its read-out in hybrid_export.py
     save_dict = {

@@ -13,6 +13,13 @@
 //     the timing tool of our build of the flow does not read "signed" on a port of the synthesised netlist. The bits
 //     are the same: snap_ev is only used inside a concatenation, df0..df3 are only assigned, and the nets connected
 //     outside have the ports' widths.
+//   * low-power version (branch low-power), three more changes:
+//       - the input projection is stored with 4 bits per weight (it was 6): 24 banks of 320 flip-flops, 7 680 in
+//         all (11 520 before). The image keeps its 6-bit fields; only the low 4 bits of a field are stored and they
+//         are sign-extended in the adders. pipeline/fb_train.py trains the weights for -7..7;
+//       - each neuron's accumulator (neat_pot3_nrn) has its own clock gate behind the layer's clock, open only in a
+//         cycle that adds a nonzero weight. Before, a zero weight held the value but the flip-flops were clocked;
+//       - half of the hidden weights are zero (training, pipeline/fb_train.py), so half of those cycles are skipped.
 // Nothing else is changed. The original description follows.
 //
 // NEAT Open Hardware Challenge: Lossless Temporal Delta-Event PoT3 GamAM-MLP Decoder.
@@ -80,9 +87,13 @@ module neat_pot3_nrn (
   wire [10:0] term11 = {1'b0, mag10} ^ {11{eff_sign}};
   wire        acc_ce = mac_en & nz_w;
 
-  always @(posedge mac_clk) begin
-    if (reset)       acc <= 16'sd0;
-    else if (acc_ce) acc <= acc + $signed({{5{term11[10]}}, term11}) + $signed({15'd0, eff_sign});
+  // The accumulator has its own clock gate: it is clocked only in a cycle that adds a nonzero weight (and in reset).
+  // code_r and mac_en change after a clock edge and are stable while mac_clk is low, when the gate samples them.
+  wire        acc_clk;
+  `NEAT_ICG(u_icg_acc, mac_clk, reset | acc_ce, acc_clk)
+  always @(posedge acc_clk) begin
+    if (reset) acc <= 16'sd0;
+    else       acc <= acc + $signed({{5{term11[10]}}, term11}) + $signed({15'd0, eff_sign});
   end
 endmodule
 
@@ -407,14 +418,16 @@ module neat_fb (
     end
   end
 
-  wire [479:0] stage_win480;
+  wire [319:0] stage_win320;     // 16 words x 5 weights x 4 bits: the low 4 bits of each 6-bit field of the image
   wire [511:0] stage_full512;
   wire [255:0] stage_half256;
 
-  genvar gb, gw;
+  genvar gb, gw, gf;
   generate
     for (gw = 0; gw < 16; gw = gw + 1) begin : g_stpack
-      assign stage_win480[30 * gw +: 30]  = stage[gw][29:0];
+      for (gf = 0; gf < 5; gf = gf + 1) begin : g_f
+        assign stage_win320[20 * gw + 4 * gf +: 4] = stage[gw][6 * gf +: 4];
+      end
       assign stage_full512[32 * gw +: 32] = stage[gw];
     end
     for (gw = 0; gw < 8; gw = gw + 1) begin : g_stpack_h
@@ -422,18 +435,18 @@ module neat_fb (
     end
   endgenerate
 
-  wire [29:0] win_mem [0:383];
+  wire [19:0] win_mem [0:383];   // 5 weights of 4 bits per word
   wire [31:0] ro_mem  [0:RO_WORDS-1];
   wire [31:0] sk_mem  [0:39];
 
   generate
     for (gb = 0; gb < 24; gb = gb + 1) begin : g_win_b
       wire b_gclk;
-      reg [479:0] ffb;
+      reg [319:0] ffb;
       `NEAT_ICG(u_icg_wb, clk, win_we_q2[gb], b_gclk)
-      always @(posedge b_gclk) ffb <= stage_win480;
+      always @(posedge b_gclk) ffb <= stage_win320;
       for (gw = 0; gw < 16; gw = gw + 1) begin : g_w
-        assign win_mem[gb * 16 + gw] = ffb[30 * gw +: 30];
+        assign win_mem[gb * 16 + gw] = ffb[20 * gw +: 20];
       end
     end
 
@@ -583,10 +596,10 @@ module neat_fb (
   reg [6:0] ev_ch_last;
   wire [6:0] ev_c   = (ev_take && (ev_ch < 7'd96)) ? ev_ch : ev_ch_last;
   wire [8:0] w_base = {ev_c, 2'b00};
-  wire [29:0] win_g0 = win_mem[w_base + 9'd0];
-  wire [29:0] win_g1 = win_mem[w_base + 9'd1];
-  wire [29:0] win_g2 = win_mem[w_base + 9'd2];
-  wire [29:0] win_g3 = win_mem[w_base + 9'd3];
+  wire [19:0] win_g0 = win_mem[w_base + 9'd0];
+  wire [19:0] win_g1 = win_mem[w_base + 9'd1];
+  wire [19:0] win_g2 = win_mem[w_base + 9'd2];
+  wire [19:0] win_g3 = win_mem[w_base + 9'd3];
 
   reg signed [17:0] acc_ev  [0:P-1];
   reg signed [17:0] snap_ev [0:P-1];
@@ -606,10 +619,10 @@ module neat_fb (
     end else if (ev_take) begin
       if (ev_ch < 7'd96) ev_ch_last <= ev_ch;
       for (ip = 0; ip < 5; ip = ip + 1) begin
-        acc_ev[ip]      <= sat18_from19({acc_ev[ip][17],      acc_ev[ip]}      + $signed({{13{win_g0[6*ip+5]}}, win_g0[6*ip +: 6]}));
-        acc_ev[5  + ip] <= sat18_from19({acc_ev[5  + ip][17], acc_ev[5  + ip]} + $signed({{13{win_g1[6*ip+5]}}, win_g1[6*ip +: 6]}));
-        acc_ev[10 + ip] <= sat18_from19({acc_ev[10 + ip][17], acc_ev[10 + ip]} + $signed({{13{win_g2[6*ip+5]}}, win_g2[6*ip +: 6]}));
-        acc_ev[15 + ip] <= sat18_from19({acc_ev[15 + ip][17], acc_ev[15 + ip]} + $signed({{13{win_g3[6*ip+5]}}, win_g3[6*ip +: 6]}));
+        acc_ev[ip]      <= sat18_from19({acc_ev[ip][17],      acc_ev[ip]}      + $signed({{15{win_g0[4*ip+3]}}, win_g0[4*ip +: 4]}));
+        acc_ev[5  + ip] <= sat18_from19({acc_ev[5  + ip][17], acc_ev[5  + ip]} + $signed({{15{win_g1[4*ip+3]}}, win_g1[4*ip +: 4]}));
+        acc_ev[10 + ip] <= sat18_from19({acc_ev[10 + ip][17], acc_ev[10 + ip]} + $signed({{15{win_g2[4*ip+3]}}, win_g2[4*ip +: 4]}));
+        acc_ev[15 + ip] <= sat18_from19({acc_ev[15 + ip][17], acc_ev[15 + ip]} + $signed({{15{win_g3[4*ip+3]}}, win_g3[4*ip +: 4]}));
       end
     end
   end

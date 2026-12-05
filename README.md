@@ -21,8 +21,20 @@ Two decoders of different kinds receive the same events, and one read-out, fitte
 Our accuracies are those of the integer models, which the Verilog matches bit for bit (section 5.1). The official
 numbers come from the organisers' evaluation.
 
-**Status, 5 December 2026.** Pipeline, Verilog and simulation are finished. The layout is running; cell count after
-layout and power are added here when it is done. The limits of the challenge are 300 000 cells and 10 µW.
+**Status, 5 December 2026.** Pipeline, Verilog and simulation are finished. The layout of the version on `main` is
+running; cell count after layout and power are added when it is done. The limits of the challenge are 300 000 cells
+and 10 µW.
+
+**This branch, `low-power`,** holds a second version of the hybrid with a leaner filter-bank part (section 4.6):
+its input projection is stored with 4 bits per weight, half of its hidden weights are zero, and every neuron has
+its own clock gate. It is simulated but not placed and routed, so its power is not known yet.
+
+| | hybrid on `main` | hybrid on `low-power` |
+|---|---|---|
+| test R², integer model | 0.7604 | **0.7584** |
+| cells after synthesis (Yosys) | 198 404 | 187 564 |
+| flip-flops | 39 485 | 35 645 |
+| neuron updates of the filter-bank network per bin | about 2 200 | about 1 100 |
 
 ## 1. Introduction
 
@@ -121,7 +133,8 @@ part, 0.42 to 0.51 for the spiking part); the sum scores 0.68 to 0.82.
   generated constants now describe two networks (seeds 1 and 8 of the first entry, the same weights) and two read-out
   integrators per axis, with leak shifts 4 and 8.
 - `pipeline/fb_train.py` is J.d'Arc's `pipeline/train.py`; it stops after training the network and saves it, because
-  the read-out is fitted over both parts. `pipeline/fb_int.py` is their `pipeline/gam_pot3_int.py`.
+  the read-out is fitted over both parts. On this branch it also trains for 4-bit input weights and for half of the
+  hidden weights at zero (section 4.6). `pipeline/fb_int.py` is their `pipeline/gam_pot3_int.py`.
 - In both, the ports of the modules that keep their hierarchy are declared without `signed` (the same bits): the
   timing tool of our build of the flow does not read `signed` on a port of the synthesised netlist.
 
@@ -143,18 +156,55 @@ Two ideas were tried and dropped:
   own are what helps.
 - Drawing the training chunks of the filter-bank network more often from recent data: 0.7435 alone, against 0.7448.
 
+### 4.6 The low-power version of the filter-bank part (this branch)
+
+The filter-bank network is the larger part of the hybrid: 6.37 µW in its own official layout, against about 1.2 µW
+for each spiking network in ours. Three things in it were cheap to change.
+
+- **4-bit input weights.** The input projection has 6-bit weights, but 99 % of the trained ones lie within ±7.
+  Trained for -7..7 the network scores the same (table below). The circuit now stores 4 bits per weight: 7 680
+  flip-flops for the projection, 11 520 before. The image keeps its 6-bit fields; only their low 4 bits are stored.
+- **Half of the hidden weights zero.** Per bin 13 to 16 of the 80 features and 14 to 20 of the 96 hidden units
+  change, and each change is added to every neuron of the next layer with a nonzero weight. In the published
+  network 17 % and 15 % of the weights of the two matrices are zero. The training now holds the smallest half of
+  each matrix at zero.
+- **A clock gate per neuron.** In the published circuit a zero weight keeps the accumulator's value, but its 16
+  flip-flops are still clocked. Each accumulator now has its own clock gate (`neat_pot3_nrn` in `rtl/neat_fb.v`),
+  open only in a cycle that adds a nonzero weight: about 1 100 of about 2 200 neuron updates per bin remain.
+
+How the variants scored (test R², float read-out, one training each, so differences below about 0.003 are noise;
+the float read-out reads about 0.0015 above the integer circuit; "updates" are the neuron updates per bin that a
+circuit with a clock gate per neuron has to make):
+
+| filter-bank network | alone | in the hybrid | updates |
+|---|---|---|---|
+| as published | 0.7448 | 0.7619 | 1 852 (2 207 clocked) |
+| 4-bit input weights | 0.7469 | 0.7632 | 1 862 |
+| 3-bit input weights | 0.7338 | 0.7569 | 1 583 |
+| 50 % zeros | 0.7441 | 0.7613 | 1 117 |
+| **50 % zeros and 4-bit input weights (this branch)** | **0.7419** | **0.7600** | **1 113** |
+| 62.5 % zeros and 4-bit input weights | 0.7419 | 0.7595 | 858 |
+| 75 % zeros | 0.7381 | 0.7591 | 585 |
+| 75 % zeros and 4-bit input weights | 0.7354 | 0.7568 | 581 |
+| hidden weights 0 and ±1 only | 0.7219 | 0.7508 | 1 687 |
+| features one bit coarser | 0.7352 | 0.7569 | 1 143 |
+
+What this buys in power is not measured: it needs a layout. The cycles per bin do not change, because a skipped
+neuron does not shorten the schedule; what is saved is the clocking and the adder activity of the skipped neurons,
+and the leakage of 3 840 flip-flops.
+
 ## 5. Results
 
 ### 5.1 Accuracy
 
 Test R² of the integer model (`pipeline/hybrid_model.py`), read-out fitted on the training and validation blocks:
 
-| session | filter-bank network alone | first entry (three spiking networks) | this design |
-|---|---|---|---|
-| indy_20160622_01 | 0.8028 | 0.7794 | 0.8154 |
-| indy_20160630_01 | 0.6598 | 0.6653 | 0.6819 |
-| indy_20170131_02 | 0.7717 | 0.7701 | 0.7839 |
-| mean | 0.7448 | 0.7383 | **0.7604** |
+| session | filter-bank network alone | first entry (three spiking networks) | hybrid on `main` | hybrid on `low-power` |
+|---|---|---|---|---|
+| indy_20160622_01 | 0.8028 | 0.7794 | 0.8154 | 0.8137 |
+| indy_20160630_01 | 0.6598 | 0.6653 | 0.6819 | 0.6793 |
+| indy_20170131_02 | 0.7717 | 0.7701 | 0.7839 | 0.7823 |
+| mean | 0.7448 | 0.7383 | **0.7604** | **0.7584** |
 
 The first column is J.d'Arc's network trained by their pipeline on our computer, with a float read-out of its own;
 their official mean is 0.7447.
@@ -167,6 +217,9 @@ What we checked:
 - Without input the decoder says nothing: on 5000 bins without events the integer model's R² is -0.002, -0.001
   and -0.001.
 - `evaluate/subm.py --check` accepts the repository.
+- The version of this branch was checked in the same way: 0 of 5000 bins differ in each session, every bin in time,
+  90, 72 and 71 cycles per bin, the output 23 µs after the tick at most; R² on an empty input -0.002, -0.002 and
+  -0.001; the pipeline run again gives the filter-bank network of the test in section 4.6 bit for bit.
 
 Not done: the Verilog on the whole test blocks (the scores above are the integer model's) and the synthesis view
 with LibreLane's Yosys.
@@ -183,7 +236,8 @@ Synthesis with Yosys alone (sky130 high-density cells, flattened, no layout), as
 | | cells | flip-flops | clock gates |
 |---|---|---|---|
 | J.d'Arc's design alone | 123 747 | 25 552 | 46 |
-| this design | 198 404 | 39 485 | 690 |
+| hybrid on `main` | 198 404 | 39 485 | 690 |
+| hybrid on `low-power` | 187 564 | 35 645 | 834 |
 
 The layout adds buffers for timing and the clock trees. J.d'Arc's design has 180 754 cells after the organisers'
 layout, and a network of our first entry about 54 000 after ours. From these the estimate for this design is about

@@ -50,16 +50,18 @@ def fb_out(h2, f, Wd0, Wd3, Wd5, Wb, rk3, rk5, khp):
     return np.array(FB.readout_int_scan_jit(D[0], D[1], D[2], D[3], int(rk3), int(rk5), int(khp)), dtype=np.int64)
 
 
-def fit_joint(raster, M, labels, k2, lam, null_raster, null_weight, hp):
+def fit_joint(raster, M, labels, k2, lam, null_raster, null_weight, hp, recency=0.0):
     """Ridge regression on the features of both parts, scaled to unit variance, penalty lam x bins. The bins of the
-    silent input (null_raster; the filter-bank part is zero there) pull the output to rest. Returns the weights of
-    the spiking part (R, H, 2) and of the filter-bank part (D, 2)."""
+    silent input (null_raster; the filter-bank part is zero there) pull the output to rest. With recency > 0 a bin
+    counts 1 at the start of the data and 1 + recency at its end (the test block follows the end). Returns the
+    weights of the spiking part (R, H, 2) and of the filter-bank part (D, 2)."""
     n, H = raster.shape; Ps = H * len(k2); P = Ps + M.shape[1]
     s1, s2, sy = np.zeros(P), np.zeros((P, P)), np.zeros((P, 2))
+    wt = 1.0 + recency * np.arange(n) / float(n)
     for lo, F in feature_blocks(raster, k2, hp=hp):
-        Z = np.concatenate([F, M[lo:lo + len(F)]], axis=1)
-        s1 += Z.sum(0); s2 += Z.T @ Z; sy += Z.T @ labels[lo:lo + len(F)]
-    ym = labels.mean(0); wsum, ysum = float(n), labels.sum(0)
+        Z = np.concatenate([F, M[lo:lo + len(F)]], axis=1); w = wt[lo:lo + len(F), None]; Zw = Z * w
+        s1 += Zw.sum(0); s2 += Zw.T @ Z; sy += Zw.T @ labels[lo:lo + len(F)]
+    wsum = float(wt.sum()); ysum = (labels * wt[:, None]).sum(0); ym = ysum / wsum; n = wsum
     if null_raster is not None and null_weight > 0:
         for lo, F in feature_blocks(null_raster, k2, hp=hp):
             s1[:Ps] += null_weight * F.sum(0); s2[:Ps, :Ps] += null_weight * (F.T @ F); sy[:Ps] += null_weight * np.outer(F.sum(0), ym)
@@ -77,6 +79,7 @@ def main():
     ap.add_argument("--k2", default="4,6,8"); ap.add_argument("--lam", type=float, default=0.3); ap.add_argument("--hp", type=int, default=11)
     ap.add_argument("--v_bits", type=int, default=14); ap.add_argument("--w_bits", type=int, default=12)
     ap.add_argument("--null_bins", type=int, default=5000); ap.add_argument("--null_weight", type=float, default=10.0)
+    ap.add_argument("--recency", type=float, default=0.0, help="a bin at the end of the data counts 1 + this, one at the start 1")
     ap.add_argument("--cache", type=Path, default=None, help="keep the hidden spikes and filter-bank outputs here (for repeated fits)")
     a = ap.parse_args()
     cks = [torch.load(p, map_location="cpu", weights_only=True) for p in a.members.split(",")]
@@ -104,7 +107,7 @@ def main():
                 a.cache.mkdir(parents=True, exist_ok=True)
                 np.savez(cf, raster=np.packbits(np.asarray(raster, dtype=bool), axis=1), null=np.packbits(np.asarray(null, dtype=bool), axis=1),
                          h2=np.asarray(h2).astype(np.int16), f=np.asarray(f).astype(np.int16))
-        ws, cf = fit_joint(raster, fb_basis(h2, f, rk3, rk5, khp), lab, k2, a.lam, null, a.null_weight, a.hp)
+        ws, cf = fit_joint(raster, fb_basis(h2, f, rk3, rk5, khp), lab, k2, a.lam, null, a.null_weight, a.hp, a.recency)
         keep.append((raster, h2, f, lab, ws, cf))
         print(f"{s}: {hi - lo} bins, {n_spk.mean():.2f} hidden spikes per bin", flush=True)
     s2 = output_shifts([k[4] for k in keep], k2)

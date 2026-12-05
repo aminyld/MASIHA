@@ -47,6 +47,7 @@ def main():
     fb_int.write_neat_config_vh(parts / "fb" / "neat_config.vh", meta["H1"], meta["H2"], meta["ks"], meta["qs"],
                                 rk3=meta["rk3"], rk5=meta["rk5"], khp=meta["khp"])
     fb_int.write_neat_weights_vh(parts / "fb" / "neat_weights.vh", fb["W1"], fb["W2"])
+    assert np.abs(fb[f"{s}__Win"]).max() <= 7, "the circuit stores 4 bits per weight of the input projection"
     fb_int.write_neat_weights_hex(parts / "fb" / "neat_weights.hex", fb[f"{s}__Win"], fb[f"{s}__Wd0"], fb[f"{s}__Wd3"],
                                   fb[f"{s}__Wd5"], fb[f"{s}__Wb"])
     # ---- joined

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-# From J.d'Arc's GamAM-MLP entry (submissions/jdarc_1 of the challenge repository, Apache-2.0), unchanged:
-# the integer reference model and the generators of the filter-bank network's Verilog and image.
+# From J.d'Arc's GamAM-MLP entry (submissions/jdarc_1 of the challenge repository, Apache-2.0): the integer reference
+# model and the generators of the filter-bank network's Verilog and image. One change: the generated neuron modules
+# (neat_l1_nrn_k, neat_l2_nrn_k), which keep their hierarchy, declare their output acc without "signed" (the same 16
+# bits, passed through unchanged), because the timing tool of our build of the flow does not read "signed" on a port
+# of the synthesised netlist.
 """Bit-exact integer reference model, lossless delta-event PoT3 ROM+MAC generator,
 and configuration hex packer for GamAM-MLP (matching rtl/neat_decoder.v).
 
@@ -45,7 +48,7 @@ def emit_l1_nrn(k, W1_int):
         "  input  wire [6:0]         rom_addr,",
         "  input  wire               d_sign,",
         "  input  wire [7:0]         d_mag,",
-        "  output wire signed [15:0] acc",
+        "  output wire [15:0]        acc",
         ");",
         "  reg [2:0] rom_code;",
         "  always @* begin",
@@ -81,7 +84,7 @@ def emit_l2_nrn(k, W2_int):
         "  input  wire [6:0]         rom_addr,",
         "  input  wire               d_sign,",
         "  input  wire [7:0]         d_mag,",
-        "  output wire signed [15:0] acc",
+        "  output wire [15:0]        acc",
         ");",
         "  reg [2:0] rom_code;",
         "  always @* begin",

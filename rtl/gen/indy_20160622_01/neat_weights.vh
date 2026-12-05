@@ -24367,7 +24367,7 @@ module neat_l1_nrn_0 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -24459,7 +24459,7 @@ module neat_l1_nrn_1 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -24549,7 +24549,7 @@ module neat_l1_nrn_2 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -24635,7 +24635,7 @@ module neat_l1_nrn_3 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -24720,7 +24720,7 @@ module neat_l1_nrn_4 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -24810,7 +24810,7 @@ module neat_l1_nrn_5 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -24900,7 +24900,7 @@ module neat_l1_nrn_6 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -24989,7 +24989,7 @@ module neat_l1_nrn_7 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25084,7 +25084,7 @@ module neat_l1_nrn_8 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25173,7 +25173,7 @@ module neat_l1_nrn_9 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25267,7 +25267,7 @@ module neat_l1_nrn_10 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25357,7 +25357,7 @@ module neat_l1_nrn_11 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25444,7 +25444,7 @@ module neat_l1_nrn_12 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25530,7 +25530,7 @@ module neat_l1_nrn_13 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25620,7 +25620,7 @@ module neat_l1_nrn_14 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25707,7 +25707,7 @@ module neat_l1_nrn_15 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25795,7 +25795,7 @@ module neat_l1_nrn_16 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25888,7 +25888,7 @@ module neat_l1_nrn_17 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -25981,7 +25981,7 @@ module neat_l1_nrn_18 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26070,7 +26070,7 @@ module neat_l1_nrn_19 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26162,7 +26162,7 @@ module neat_l1_nrn_20 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26252,7 +26252,7 @@ module neat_l1_nrn_21 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26339,7 +26339,7 @@ module neat_l1_nrn_22 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26426,7 +26426,7 @@ module neat_l1_nrn_23 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26518,7 +26518,7 @@ module neat_l1_nrn_24 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26604,7 +26604,7 @@ module neat_l1_nrn_25 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26688,7 +26688,7 @@ module neat_l1_nrn_26 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26775,7 +26775,7 @@ module neat_l1_nrn_27 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26864,7 +26864,7 @@ module neat_l1_nrn_28 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -26955,7 +26955,7 @@ module neat_l1_nrn_29 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27043,7 +27043,7 @@ module neat_l1_nrn_30 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27131,7 +27131,7 @@ module neat_l1_nrn_31 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27219,7 +27219,7 @@ module neat_l1_nrn_32 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27311,7 +27311,7 @@ module neat_l1_nrn_33 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27402,7 +27402,7 @@ module neat_l1_nrn_34 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27487,7 +27487,7 @@ module neat_l1_nrn_35 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27582,7 +27582,7 @@ module neat_l1_nrn_36 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27677,7 +27677,7 @@ module neat_l1_nrn_37 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27766,7 +27766,7 @@ module neat_l1_nrn_38 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27854,7 +27854,7 @@ module neat_l1_nrn_39 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -27943,7 +27943,7 @@ module neat_l1_nrn_40 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28032,7 +28032,7 @@ module neat_l1_nrn_41 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28126,7 +28126,7 @@ module neat_l1_nrn_42 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28219,7 +28219,7 @@ module neat_l1_nrn_43 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28309,7 +28309,7 @@ module neat_l1_nrn_44 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28404,7 +28404,7 @@ module neat_l1_nrn_45 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28493,7 +28493,7 @@ module neat_l1_nrn_46 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28579,7 +28579,7 @@ module neat_l1_nrn_47 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28670,7 +28670,7 @@ module neat_l1_nrn_48 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28759,7 +28759,7 @@ module neat_l1_nrn_49 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28841,7 +28841,7 @@ module neat_l1_nrn_50 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -28923,7 +28923,7 @@ module neat_l1_nrn_51 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29011,7 +29011,7 @@ module neat_l1_nrn_52 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29102,7 +29102,7 @@ module neat_l1_nrn_53 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29187,7 +29187,7 @@ module neat_l1_nrn_54 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29278,7 +29278,7 @@ module neat_l1_nrn_55 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29366,7 +29366,7 @@ module neat_l1_nrn_56 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29451,7 +29451,7 @@ module neat_l1_nrn_57 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29539,7 +29539,7 @@ module neat_l1_nrn_58 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29628,7 +29628,7 @@ module neat_l1_nrn_59 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29714,7 +29714,7 @@ module neat_l1_nrn_60 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29802,7 +29802,7 @@ module neat_l1_nrn_61 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29899,7 +29899,7 @@ module neat_l1_nrn_62 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -29995,7 +29995,7 @@ module neat_l1_nrn_63 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30086,7 +30086,7 @@ module neat_l1_nrn_64 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30171,7 +30171,7 @@ module neat_l1_nrn_65 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30262,7 +30262,7 @@ module neat_l1_nrn_66 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30354,7 +30354,7 @@ module neat_l1_nrn_67 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30443,7 +30443,7 @@ module neat_l1_nrn_68 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30527,7 +30527,7 @@ module neat_l1_nrn_69 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30619,7 +30619,7 @@ module neat_l1_nrn_70 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30709,7 +30709,7 @@ module neat_l1_nrn_71 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30801,7 +30801,7 @@ module neat_l1_nrn_72 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30893,7 +30893,7 @@ module neat_l1_nrn_73 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -30978,7 +30978,7 @@ module neat_l1_nrn_74 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31065,7 +31065,7 @@ module neat_l1_nrn_75 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31159,7 +31159,7 @@ module neat_l1_nrn_76 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31244,7 +31244,7 @@ module neat_l1_nrn_77 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31333,7 +31333,7 @@ module neat_l1_nrn_78 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31425,7 +31425,7 @@ module neat_l1_nrn_79 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31515,7 +31515,7 @@ module neat_l1_nrn_80 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31603,7 +31603,7 @@ module neat_l1_nrn_81 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31694,7 +31694,7 @@ module neat_l1_nrn_82 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31785,7 +31785,7 @@ module neat_l1_nrn_83 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31871,7 +31871,7 @@ module neat_l1_nrn_84 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -31958,7 +31958,7 @@ module neat_l1_nrn_85 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32044,7 +32044,7 @@ module neat_l1_nrn_86 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32132,7 +32132,7 @@ module neat_l1_nrn_87 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32221,7 +32221,7 @@ module neat_l1_nrn_88 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32309,7 +32309,7 @@ module neat_l1_nrn_89 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32399,7 +32399,7 @@ module neat_l1_nrn_90 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32487,7 +32487,7 @@ module neat_l1_nrn_91 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32574,7 +32574,7 @@ module neat_l1_nrn_92 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32657,7 +32657,7 @@ module neat_l1_nrn_93 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32747,7 +32747,7 @@ module neat_l1_nrn_94 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32830,7 +32830,7 @@ module neat_l1_nrn_95 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -32912,7 +32912,7 @@ module neat_l2_nrn_0 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33008,7 +33008,7 @@ module neat_l2_nrn_1 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33114,7 +33114,7 @@ module neat_l2_nrn_2 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33217,7 +33217,7 @@ module neat_l2_nrn_3 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33323,7 +33323,7 @@ module neat_l2_nrn_4 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33425,7 +33425,7 @@ module neat_l2_nrn_5 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33531,7 +33531,7 @@ module neat_l2_nrn_6 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33631,7 +33631,7 @@ module neat_l2_nrn_7 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33733,7 +33733,7 @@ module neat_l2_nrn_8 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33834,7 +33834,7 @@ module neat_l2_nrn_9 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -33941,7 +33941,7 @@ module neat_l2_nrn_10 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34043,7 +34043,7 @@ module neat_l2_nrn_11 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34147,7 +34147,7 @@ module neat_l2_nrn_12 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34248,7 +34248,7 @@ module neat_l2_nrn_13 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34345,7 +34345,7 @@ module neat_l2_nrn_14 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34457,7 +34457,7 @@ module neat_l2_nrn_15 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34559,7 +34559,7 @@ module neat_l2_nrn_16 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34664,7 +34664,7 @@ module neat_l2_nrn_17 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34774,7 +34774,7 @@ module neat_l2_nrn_18 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34875,7 +34875,7 @@ module neat_l2_nrn_19 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -34978,7 +34978,7 @@ module neat_l2_nrn_20 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -35088,7 +35088,7 @@ module neat_l2_nrn_21 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -35189,7 +35189,7 @@ module neat_l2_nrn_22 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -35298,7 +35298,7 @@ module neat_l2_nrn_23 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -35402,7 +35402,7 @@ module neat_l2_nrn_24 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -35514,7 +35514,7 @@ module neat_l2_nrn_25 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -35616,7 +35616,7 @@ module neat_l2_nrn_26 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -35719,7 +35719,7 @@ module neat_l2_nrn_27 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -35821,7 +35821,7 @@ module neat_l2_nrn_28 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -35921,7 +35921,7 @@ module neat_l2_nrn_29 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36023,7 +36023,7 @@ module neat_l2_nrn_30 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36133,7 +36133,7 @@ module neat_l2_nrn_31 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36237,7 +36237,7 @@ module neat_l2_nrn_32 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36344,7 +36344,7 @@ module neat_l2_nrn_33 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36448,7 +36448,7 @@ module neat_l2_nrn_34 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36553,7 +36553,7 @@ module neat_l2_nrn_35 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36657,7 +36657,7 @@ module neat_l2_nrn_36 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36767,7 +36767,7 @@ module neat_l2_nrn_37 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36873,7 +36873,7 @@ module neat_l2_nrn_38 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -36976,7 +36976,7 @@ module neat_l2_nrn_39 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -37081,7 +37081,7 @@ module neat_l2_nrn_40 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -37181,7 +37181,7 @@ module neat_l2_nrn_41 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -37283,7 +37283,7 @@ module neat_l2_nrn_42 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -37391,7 +37391,7 @@ module neat_l2_nrn_43 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -37494,7 +37494,7 @@ module neat_l2_nrn_44 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -37604,7 +37604,7 @@ module neat_l2_nrn_45 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -37711,7 +37711,7 @@ module neat_l2_nrn_46 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin
@@ -37816,7 +37816,7 @@ module neat_l2_nrn_47 (
   input  wire [6:0]         rom_addr,
   input  wire               d_sign,
   input  wire [7:0]         d_mag,
-  output wire signed [15:0] acc
+  output wire [15:0]        acc
 );
   reg [2:0] rom_code;
   always @* begin

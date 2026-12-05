@@ -8,7 +8,11 @@
 //   * the module is named neat_fb (it was the top level, neat_decoder);
 //   * the macros of the generated configuration are named NEAT_FB_... (they were NEAT_...);
 //   * the generated weights (neat_weights.vh) are included by rtl/neat_decoder.v, not here;
-//   * the input ev_ok: an event is taken only in a cycle in which the other part takes it too.
+//   * the input ev_ok: an event is taken only in a cycle in which the other part takes it too;
+//   * the ports snap_ev and df0..df3 of neat_fch are declared without "signed". The module keeps its hierarchy, and
+//     the timing tool of our build of the flow does not read "signed" on a port of the synthesised netlist. The bits
+//     are the same: snap_ev is only used inside a concatenation, df0..df3 are only assigned, and the nets connected
+//     outside have the ports' widths.
 // Nothing else is changed. The original description follows.
 //
 // NEAT Open Hardware Challenge: Lossless Temporal Delta-Event PoT3 GamAM-MLP Decoder.
@@ -98,11 +102,11 @@ module neat_fch #(
 ) (
   input  wire [4:0]        fclk,
   input  wire              reset,
-  input  wire signed [17:0] snap_ev,
-  output reg  signed [8:0] df0,
-  output reg  signed [8:0] df1,
-  output reg  signed [8:0] df2,
-  output reg  signed [8:0] df3,
+  input  wire [17:0]       snap_ev,
+  output reg  [8:0]        df0,
+  output reg  [8:0]        df1,
+  output reg  [8:0]        df2,
+  output reg  [8:0]        df3,
   output reg               dnz0,
   output reg               dnz1,
   output reg               dnz2,

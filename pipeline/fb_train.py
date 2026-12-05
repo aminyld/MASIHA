@@ -55,7 +55,7 @@ STEPS = 2400
 DROP = 0.12
 SEED = 2
 WIN_QMAX = 7.0       # input projection: integers -WIN_QMAX..WIN_QMAX in units of 1/16 (4 bits)
-SPARS = 0.5          # share of the weights of each hidden matrix held at zero
+SPARS = 0.0          # share of the weights of each hidden matrix held at zero (0.5 on the branch low-power)
 SPARS_NOW = [0.0]    # the share in force at this training step
 
 

@@ -22,8 +22,9 @@ The accuracy of this design is that of its integer model, which the Verilog matc
 official numbers come from the organisers' evaluations; for our first entry they confirmed our own (R² 0.7383,
 3.66 µW and 161 396 cells in our layout).
 
-**Status, 5 December 2026, 16:45.** Pipeline, Verilog and simulation are finished. Our own layout of the version on
-`main` is routed: 277 802 cells, no routing violations; its power is not measured yet (section 5.3). The limits of the challenge are 300 000 cells and 10 µW.
+**Status, 5 December 2026, 17:15.** Pipeline, Verilog and simulation are finished. Our own layout of the version on
+`main` is routed with 277 802 cells and no routing violations, but it misses the hold time at the fast corner on
+five paths and the flow rejects it. This branch has the fix (section 5.3); its layout and power are still to come. The limits of the challenge are 300 000 cells and 10 µW.
 
 **This branch, `accuracy`,** holds the most accurate version of the hybrid (sections 4.6 and 4.7). Its filter-bank
 part stores the input projection with 4 bits per weight and has a clock gate per neuron, and the read-out counts
@@ -33,7 +34,7 @@ but not placed and routed, so their power is not known yet.
 | | `main` | `low-power` | `accuracy` (this branch) |
 |---|---|---|---|
 | test R², integer model | 0.7604 | 0.7584 | **0.7628** |
-| cells after synthesis (Yosys) | 198 404 | 187 564 | 188 929 |
+| cells after synthesis (Yosys) | 198 404 | 187 564 | 189 139 |
 | flip-flops | 39 485 | 35 645 | 35 645 |
 | neuron updates of the filter-bank network per bin | about 2 200 | about 1 100 | about 1 850 |
 
@@ -261,7 +262,7 @@ Synthesis with Yosys alone (sky130 high-density cells, flattened, no layout), as
 | J.d'Arc's design alone | 123 747 | 25 552 | 46 |
 | hybrid on `main` | 198 404 | 39 485 | 690 |
 | hybrid on `low-power` | 187 564 | 35 645 | 834 |
-| hybrid on `accuracy` | 188 929 | 35 645 | 834 |
+| hybrid on `accuracy` | 189 139 | 35 645 | 834 |
 
 The layout adds buffers for timing and the clock trees. J.d'Arc's design has 180 754 cells after the organisers'
 layout, and a network of our first entry about 54 000. From these the estimate for the version on `main` was about
@@ -281,8 +282,17 @@ designs. Standard cells without tap cells:
 | clock trees | 259 693 |
 | timing repair after clock trees and after global routing | 277 802 |
 
-The die is 3.05 mm x 3.06 mm. Detailed routing ended without violations, with the same 277 802 cells; timing over
-the corners and the measured power follow here.
+The die is 3.05 mm x 3.06 mm. Detailed routing ended without violations, with the same 277 802 cells. Setup slack
+is 113 ns or more at all nine corners.
+
+**Hold.** The layout was rejected: at three of the nine corners five paths miss the hold time, by up to 0.27 ns
+(`max_ff_n40C_1v95`). All five start at a register on the ungated clock (the tick register of the filter-bank part,
+the enable register of the spiking part) and end at flip-flops behind a clock gate and a clock tree, whose clock
+arrives 1.4 ns later on this die. The flow repairs hold at the typical corner with a margin of 0.3 ns, which was not
+enough at the fast corner. Both parent designs have the same registers and pass in the organisers' layouts with
+0.02 ns to spare; the larger die of the hybrid does not. On this branch the six registers on the ungated clock are
+followed by six delay cells each, and the enable of every neuron clock gate by one (`rtl/neat_hold.v`, 180 cells).
+The layout with this change has not run yet.
 For our first entry this flow gave 161 396 cells and 3.66 µW; the organisers measured 162 388 cells and 3.61 µW.
 
 The power is not measured. An estimate from the parts: 6.4 µW for the filter-bank network (official) plus about
@@ -326,6 +336,7 @@ The first command needs Python with PyTorch and NumPy. The second compares a sim
 | `rtl/neat_fb.v` | the filter-bank part (J.d'Arc's decoder, changes listed in the file) |
 | `rtl/neat_snn.v`, `rtl/neat_neuron.v` | the spiking part (our first entry's decoder and neuron) |
 | `rtl/neat_clkgate.v` | the clock gate model for simulation |
+| `rtl/neat_hold.v` | delay cells for hold time behind the registers on the ungated clock |
 | `rtl/gen/<session>/` | generated constants and weights (identical for the sessions), the session's image and affine read-out |
 | `pipeline/snn_train.py`, `pipeline/snn_m2.py`, `pipeline/gen_rtl.py`, `pipeline/export.py`, `pipeline/cells/` | training, integer model and generator of the spiking part (first entry) |
 | `pipeline/fb_train.py`, `pipeline/fb_int.py` | training, integer model and generator of the filter-bank part (J.d'Arc) |

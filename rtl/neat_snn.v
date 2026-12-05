@@ -4,7 +4,8 @@
 // The spiking part of the hybrid decoder (rtl/neat_decoder.v instantiates it beside the filter-bank part, rtl/neat_fb.v):
 // the decoder of our first entry as a module of its own. Its weights (module neat_rom, one ROM column per neuron) are
 // in the generated neat_weights.vh, which rtl/neat_decoder.v includes. Changes against the first entry: the module
-// name, and the input ev_ok: an event is taken only in a cycle in which the other part takes it too.
+// name, the input ev_ok (an event is taken only in a cycle in which the other part takes it too), and delay cells
+// behind the two registers on the ungated clock (rtl/neat_hold.v).
 //
 // Event-driven recurrent integer SNN, 96 inputs -> H LIF neurons -> R leaky integrators
 // per axis. Bit-exact with pipeline/snn_m2.py. Per bin, all adds saturating, in this order:
@@ -87,15 +88,18 @@ module neat_snn #(
   // ------------------------------------------------------------------ always-on domain (clk)
   reg  [2:0] state;                 // written on core_clk
   reg        row_q;                 // a weight row is selected in this cycle (written on core_clk)
-  reg        en_q, tick_q;
+  reg        en_r, tick_r;                                       // the two registers on the ungated clock
+  wire       en_q, tick_q;                                       // the same a few ns later (hold, rtl/neat_hold.v)
+  neat_hold u_h_en   (.a(en_r),   .y(en_q));
+  neat_hold u_h_tick (.a(tick_r), .y(tick_q));
   wire       tick_now  = tick | tick_q;
   wire       tick_take = (state == S_IDLE) & en_q & tick_now;     // the core takes the tick at this clock edge
   wire       en_d = reset | ev_valid | tick | tick_q | (state != S_IDLE) | row_q;
   always @(posedge clk) begin
-    en_q <= en_d;
-    if (reset) tick_q <= 1'b0;
-    else if (tick_take) tick_q <= 1'b0;
-    else if (tick) tick_q <= 1'b1;                                // the tick is latched until the core is clocked
+    en_r <= en_d;
+    if (reset) tick_r <= 1'b0;
+    else if (tick_take) tick_r <= 1'b0;
+    else if (tick) tick_r <= 1'b1;                                // the tick is latched until the core is clocked
   end
   assign clk_req = en_d | en_q;
   wire core_clk;

@@ -20,6 +20,9 @@
 //       - each neuron's accumulator (neat_pot3_nrn) has its own clock gate behind the layer's clock, open only in a
 //         cycle that adds a nonzero weight. Before, a zero weight held the value but the flip-flops were clocked;
 //       - half of the hidden weights are zero (training, pipeline/fb_train.py), so half of those cycles are skipped.
+//   * hold time: the four registers on the ungated clock (en, tick, wr_en, wr_en2) are followed by six delay cells
+//     each, and the enable of every neuron's clock gate by one (rtl/neat_hold.v). In our layout of the hybrid the
+//     flow's own repair left paths from these registers short at the fast corner.
 // Nothing else is changed. The original description follows.
 //
 // NEAT Open Hardware Challenge: Lossless Temporal Delta-Event PoT3 GamAM-MLP Decoder.
@@ -89,8 +92,9 @@ module neat_pot3_nrn (
 
   // The accumulator has its own clock gate: it is clocked only in a cycle that adds a nonzero weight (and in reset).
   // code_r and mac_en change after a clock edge and are stable while mac_clk is low, when the gate samples them.
-  wire        acc_clk;
-  `NEAT_ICG(u_icg_acc, mac_clk, reset | acc_ce, acc_clk)
+  wire        acc_clk, acc_en;
+  neat_hold #(.N(1)) u_h_ce (.a(reset | acc_ce), .y(acc_en));    // one delay cell: hold of the gate's enable
+  `NEAT_ICG(u_icg_acc, mac_clk, acc_en, acc_clk)
   always @(posedge acc_clk) begin
     if (reset) acc <= 16'sd0;
     else       acc <= acc + $signed({{5{term11[10]}}, term11}) + $signed({15'd0, eff_sign});
@@ -336,8 +340,13 @@ module neat_fb (
 
   // 0. Root clock domain (4 FFs)
   reg [3:0] state;
-  reg       en_q, tick_q;
-  reg       wr_en_q, wr_en_q2;
+  reg       en_r, tick_r;                    // the four registers on the ungated clock
+  reg       wr_en_r, wr_en_r2;
+  wire      en_q, tick_q, wr_en_q, wr_en_q2; // the same a few ns later (hold, rtl/neat_hold.v)
+  neat_hold u_h_en   (.a(en_r),     .y(en_q));
+  neat_hold u_h_tick (.a(tick_r),   .y(tick_q));
+  neat_hold u_h_wr   (.a(wr_en_r),  .y(wr_en_q));
+  neat_hold u_h_wr2  (.a(wr_en_r2), .y(wr_en_q2));
   reg       wr_v1, wr_v2, wr_v3;
 
   wire tick_take = (state == ST_IDLE) & tick_q;
@@ -345,12 +354,12 @@ module neat_fb (
   wire wr_busy   = wr_en_q | wr_en_q2 | wr_v1 | wr_v2 | wr_v3;
 
   always @(posedge clk) begin
-    en_q     <= en_d;
-    wr_en_q  <= cfg_valid & ~reset;
-    wr_en_q2 <= wr_en_q;
-    if (reset)          tick_q <= 1'b0;
-    else if (tick)      tick_q <= 1'b1;
-    else if (tick_take) tick_q <= 1'b0;
+    en_r     <= en_d;
+    wr_en_r  <= cfg_valid & ~reset;
+    wr_en_r2 <= wr_en_r;
+    if (reset)          tick_r <= 1'b0;
+    else if (tick)      tick_r <= 1'b1;
+    else if (tick_take) tick_r <= 1'b0;
   end
 
   assign cfg_ready = wr_en_q & (state == ST_IDLE);

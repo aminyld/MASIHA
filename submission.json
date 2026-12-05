@@ -7,6 +7,7 @@
   "rtl/neat_fb.v",
   "rtl/neat_snn.v",
   "rtl/neat_neuron.v",
+  "rtl/neat_hold.v",
   "rtl/neat_clkgate.v"
  ],
  "clock_period_ns": 200,

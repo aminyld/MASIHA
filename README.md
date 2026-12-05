@@ -1,8 +1,10 @@
 # MASIHA: a sparse spiking decoder with one clock gate per neuron
 
-> **MASIHA_v2, work in progress.** This repository starts as a copy of the submitted design
-> ([MASIHA](https://github.com/aminyld/MASIHA), commit `c5b35c0`). The text below still describes that design;
-> it changes as the second version takes shape.
+> **MASIHA_v2, work in progress.** The Verilog, the pipeline and the generated files of this repository are the
+> hybrid decoder: the filter-bank network of J.d'Arc's entry (`rtl/neat_fb.v`, Apache-2.0) beside two of the spiking
+> networks of our first entry (`rtl/neat_snn.v`), under one read-out (`rtl/neat_decoder.v`,
+> `pipeline/hybrid_export.py`). The text below still describes the first entry
+> ([MASIHA](https://github.com/aminyld/MASIHA), commit `c5b35c0`) and is being rewritten.
 
 Entry of team MASIHA to the [NEAT Open Hardware Challenge](https://www.neat-symposium.org/Challenge/). The circuit
 decodes two-dimensional finger velocity from the spikes of 96 electrodes. It is digital Verilog for the SkyWater

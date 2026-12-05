@@ -13,22 +13,24 @@ Two decoders of different kinds receive the same events, and one read-out, fitte
 
 | | J.d'Arc GamAM-MLP | MASIHA, first entry | this design |
 |---|---|---|---|
-| test R², mean of the three sessions | 0.7447 (official) | 0.7383 | **0.7604** |
+| test R², mean of the three sessions | 0.7447 (official) | 0.7383 (official) | **0.7604** |
 | cells after synthesis (Yosys, section 5.2) | 123 747 | | 198 404 |
-| cells after layout | 180 754 (official) | 161 396 (our layout) | being placed and routed |
-| average power | 6.37 µW (official) | 3.66 µW (our measurement) | not measured yet |
+| cells after layout | 180 754 (official) | 162 388 (official) | 277 802 before routing (our layout, running) |
+| average power | 6.37 µW (official) | 3.61 µW (official) | not measured yet |
 
-Our accuracies are those of the integer models, which the Verilog matches bit for bit (section 5.1). The official
-numbers come from the organisers' evaluation.
+The accuracy of this design is that of its integer model, which the Verilog matches bit for bit (section 5.1). The
+official numbers come from the organisers' evaluations; for our first entry they confirmed our own (R² 0.7383,
+3.66 µW and 161 396 cells in our layout).
 
-**Status, 5 December 2026.** Pipeline, Verilog and simulation are finished. The layout is running; cell count after
-layout and power are added here when it is done. The limits of the challenge are 300 000 cells and 10 µW.
+**Status, 5 December 2026, 14:00.** Pipeline, Verilog and simulation are finished. Our own layout has passed
+placement, clock trees and timing repair with 277 802 cells and is being routed; the power is not measured yet
+(section 5.3). The limits of the challenge are 300 000 cells and 10 µW.
 
 ## 1. Introduction
 
 The challenge ranks the entries by accuracy first: a new record needs a test R² that is 0.01 above the record, or the
-same R² at 90 % of its power or less. Our first entry aimed at low power (3.66 µW at R² 0.7383) and does not reach the
-record's accuracy.
+same R² at 90 % of its power or less. Our first entry aimed at low power (3.61 µW at R² 0.7383 in the organisers'
+evaluation) and does not reach the record's accuracy.
 
 Changing our spiking networks alone did not close that gap. We tested the read-out (other integrators, weighting
 recent data, an input path), the training (thinned and dropped spikes) and an output gain that follows the signal;
@@ -69,8 +71,8 @@ a high-pass. Official result: R² 0.7447 at 6.37 µW with 180 754 cells.
 **The spiking networks (MASIHA).** A network has 96 leaky integrate-and-fire neurons with recurrent connections.
 Its weights are multiples of 16, three quarters of them are zero, and they are hardwired as one small ROM column per
 neuron. Every neuron has its own clock gate, so a membrane is clocked only in the cycles that change it. A bias row
-and the read-out weights are loaded per session. The first entry had three such networks: R² 0.7383 at 3.66 µW in
-our own layout, 161 396 cells.
+and the read-out weights are loaded per session. The first entry had three such networks. Official result: R² 0.7383 at
+3.61 µW with 162 388 cells.
 
 ## 4. Proposed design
 
@@ -186,24 +188,38 @@ Synthesis with Yosys alone (sky130 high-density cells, flattened, no layout), as
 | this design | 198 404 | 39 485 | 690 |
 
 The layout adds buffers for timing and the clock trees. J.d'Arc's design has 180 754 cells after the organisers'
-layout, and a network of our first entry about 54 000 after ours. From these the estimate for this design is about
-275 000 cells, under the limit of 300 000. A third spiking network would not fit.
+layout, and a network of our first entry about 54 000. From these the estimate for the version on `main` was about
+275 000 cells; our layout has 277 802 before routing (section 5.3). A third spiking network would not fit under the
+limit of 300 000.
 
 ### 5.3 Layout and power
 
-The layout with the challenge's flow is running on our computer (utilisation 20 %, as both parent designs). Cell
-count, timing and the measured power follow here. An estimate from the parts: 6.4 µW for the filter-bank network
-(official) plus about 1.2 µW for each spiking network (a third of our first entry), about 9 µW in all, close to the
-limit of 10 µW.
+The layout of the version on `main` (commit `5e23347`, the same circuit as the head of `main`) with the challenge's
+flow is running on our computer, with newer tool versions than the pinned ones and utilisation 20 %, as both parent
+designs. Standard cells without tap cells:
+
+| step | cells |
+|---|---|
+| synthesis | 208 189 |
+| design repair after placement | 250 834 |
+| clock trees | 259 693 |
+| timing repair after clock trees and after global routing | 277 802 |
+
+The die is 3.05 mm x 3.06 mm. Detailed routing is running; final cell count, timing and measured power follow here.
+For our first entry this flow gave 161 396 cells and 3.66 µW; the organisers measured 162 388 cells and 3.61 µW.
+
+The power is not measured. An estimate from the parts: 6.4 µW for the filter-bank network (official) plus about
+1.2 µW for each spiking network (a third of our first entry), about 9 µW in all, and somewhat more on the larger
+die. That is close to the limit of 10 µW.
 
 ## 6. Comparison
 
 | | R² | cells after layout | power |
 |---|---|---|---|
 | baseline of the organisers | 0.7259 | | 5.99 µW |
-| MASIHA, first entry (our layout and measurement) | 0.7383 | 161 396 | 3.66 µW |
+| MASIHA, first entry (official) | 0.7383 | 162 388 | 3.61 µW |
 | J.d'Arc GamAM-MLP (official) | 0.7447 | 180 754 | 6.37 µW |
-| this design | 0.7604 | about 275 000 (estimate) | about 9 µW (estimate) |
+| this design (`main`) | 0.7604 | 277 802 before routing (our layout) | about 9 µW (estimate) |
 
 The hybrid buys 0.016 of R² over the record with about half as many cells again and, by the estimate, about 40 % more
 power. It is a design for the accuracy criterion; the first entry remains our low-power design.

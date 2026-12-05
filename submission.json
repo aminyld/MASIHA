@@ -15,7 +15,7 @@
   "train": "pipeline/run_pipeline.sh train {data_dir}",
   "generate": "pipeline/run_pipeline.sh generate {session}"
  },
- "notes": "Two decoders of different kinds see the same events and add their outputs: rtl/neat_fb.v is the decoder of J.d'Arc's entry GamAM-MLP (Apache-2.0; changes listed at the top of the file), rtl/neat_snn.v the decoder of our first entry with two of its three networks. One read-out is fitted over both parts (pipeline/hybrid_export.py). Work in progress: not yet placed and routed.",
+ "notes": "Two decoders of different kinds see the same events and add their outputs: rtl/neat_fb.v is the decoder of J.d'Arc's entry GamAM-MLP (Apache-2.0; changes listed at the top of the file), rtl/neat_snn.v the decoder of our first entry with two of its three networks. One read-out is fitted over both parts (pipeline/hybrid_export.py). Our own layout with the challenge's flow (newer tool versions than the pinned ones) has 277 802 cells before routing; routing was still running and the power was not measured when we submitted (README, section 5.3).",
  "sessions": {
   "indy_20160622_01": {
    "affine": {

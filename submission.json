@@ -1,6 +1,6 @@
 {
  "team": "MASIHA",
- "design": "hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out",
+ "design": "hybrid: our filter-bank network on a leaner circuit + 2 sparse spiking networks",
  "category": "one netlist: hardwired weights + flip-flops, no SRAM",
  "rtl": [
   "rtl/neat_decoder.v",
@@ -16,7 +16,7 @@
   "train": "pipeline/run_pipeline.sh train {data_dir}",
   "generate": "pipeline/run_pipeline.sh generate {session}"
  },
- "notes": "Two decoders of different kinds see the same events and add their outputs: rtl/neat_fb.v is the decoder of J.d'Arc's entry GamAM-MLP (Apache-2.0; changes listed at the top of the file), rtl/neat_snn.v the decoder of our first entry with two of its three networks. One read-out is fitted over both parts (pipeline/hybrid_export.py); recent data count more in the fit. In the filter-bank part the input projection is stored with 4 bits per weight and every neuron has its own clock gate. Delay cells behind the registers on the ungated clock keep the hold time (rtl/neat_hold.v). Our own layout with the challenge's flow (newer tool versions than the pinned ones): 264 639 cells, no routing violations, setup and hold met at all nine corners (worst hold slack 0.16 ns); average power 8.83 µW on the first 1000 test bins of each session, measured after we submitted (README, section 5.3).",
+ "notes": "Two decoders of different kinds see the same events and add their outputs under one jointly fitted read-out (pipeline/hybrid_export.py). rtl/neat_fb.v is built on the filter-bank circuit rtl/hyb_fb.v of smallwave's entry SNN-FB and uses the neuron adder of Akshobhya's entry 'SNN-FB, lower power' (both Apache-2.0; the header of the file lists what is whose). Ours in it: the input matrix loaded per session (4 bits per weight), the decoder-part interface with its own clock gating, and the registered high-passed output. The network that runs on it is the one of J.d'Arc's GamAM-MLP training (pipeline/fb_train.py, Apache-2.0), unchanged from our earlier submission: the two filter-bank circuits compute nearly the same arithmetic, and the read-out is fitted to the new one. rtl/neat_snn.v is the decoder of our first entry with two of its three networks. README.md says what was taken and what was changed. Own numbers: test R² 0.7626 from the integer model; the layout and the power measurement of this version were not finished when this was written (README, section 5.3).",
  "sessions": {
   "indy_20160622_01": {
    "affine": {

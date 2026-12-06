@@ -34,14 +34,21 @@ from snn_m2 import M2, feature_blocks, output_shifts, r2_neurobench, readout_onl
 QOFF = 2          # the circuit shifts the spiking part's output left by 2 before the session's right shift Q
 
 
+def leak(X, a, b=1.0):
+    """F[t] = a F[t-1] + b X[t] along the first axis, from rest (float64)."""
+    F = np.empty_like(X); st = np.zeros(X.shape[1])
+    for t in range(len(X)):
+        st = a * st + b * X[t]; F[t] = st
+    return F
+
+
 def fb_basis(h2, khp):
     """The read-out signals of the filter-bank part in floats: h2, and h2 behind the two leaky integrators in gain
     form (F[t] = (1 - 2^-k) F[t-1] + h2[t], as the circuit's Z3 and Z5 without the floors); all behind the high-pass."""
-    from scipy.signal import lfilter
     h = np.ascontiguousarray(h2, dtype=np.float64)
-    M = np.concatenate([h] + [lfilter([1.0], [1.0, -(1.0 - 2.0 ** -k)], h, axis=0) for k in FI.RK], axis=1)
+    M = np.concatenate([h] + [leak(h, 1.0 - 2.0 ** -k) for k in FI.RK], axis=1)
     if khp > 0:
-        M = M - lfilter([2.0 ** -khp], [1.0, -(1.0 - 2.0 ** -khp)], M, axis=0)
+        M = M - leak(M, 1.0 - 2.0 ** -khp, 2.0 ** -khp)
     return M
 
 

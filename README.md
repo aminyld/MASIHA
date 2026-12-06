@@ -1,4 +1,4 @@
-# MASIHA_v2: a hybrid decoder, a filter-bank network and two spiking networks under one read-out
+# MASIHA: a hybrid decoder, a filter-bank network and two spiking networks under one read-out
 
 Design of team MASIHA for the [NEAT Open Hardware Challenge](https://www.neat-symposium.org/Challenge/). The
 circuit decodes two-dimensional finger velocity from the spikes of 96 electrodes. It is digital Verilog for the
@@ -10,49 +10,63 @@ Two decoders of different kinds receive the same events, and one read-out, fitte
   session;
 - two of the three sparse spiking networks of our first entry, [MASIHA](https://github.com/aminyld/MASIHA).
 
-This is the third version. The second version is our submitted entry (commit `2c44744`, section "Versions"). The
-third keeps its two networks and its score and aims at less power: the filter-bank network now runs on the
-filter-bank circuit of smallwave's entry SNN-FB, with the neuron adder of Akshobhya's entry "SNN-FB, lower power",
-and with our own input stage, which loads the input matrix per session.
+This is the fourth version of the hybrid. The second is our second entry (commit `2c44744`, section "Versions"). The third and
+the fourth keep its two networks and its score and aim at less power. In the third, the filter-bank network runs on
+the filter-bank circuit of smallwave's entry SNN-FB, with the neuron adder of Akshobhya's entry "SNN-FB, lower
+power" and with our own input stage, which loads the input matrix per session. The fourth adds a dead-band: a
+feature of the two fast filter stages is sent to the network only when it has moved two steps. That removes two
+thirds of the first layer's updates and costs 0.0001 of R².
 
-| | smallwave SNN-FB | Akshobhya SNN-FB, lower power | our submitted version | this version |
+| | smallwave SNN-FB | Akshobhya SNN-FB, lower power | our second entry | this version |
 |---|---|---|---|---|
-| test R², mean of the three sessions | 0.7614 (their README) | 0.7614 (the same outputs) | 0.7628 | **0.7626** |
-| cells after synthesis (Yosys, section 5.2) | 211 401 | | 189 139 | 161 159 |
+| test R², mean of the three sessions | 0.7614 (their README) | 0.7614 (the same outputs) | 0.7628 | **0.7625** |
+| cells after synthesis (Yosys, section 5.2) | 211 401 | | 189 139 | 162 690 |
 | cells after layout | 280 977 (Akshobhya's layout) | 271 643 (their layout) | 264 639 (our layout) | layout running |
-| average power | 8.69 µW (Akshobhya's measurement) | 7.56 µW (their measurement) | 8.83 µW (our layout, first 1000 test bins; about 8.5 µW for the official window) | to be measured; 28 % less switching energy than our submitted version in a comparison of the netlists (section 5.3) |
+| average power | 8.69 µW (Akshobhya's measurement) | 7.56 µW (their measurement) | 8.83 µW (our layout, first 1000 test bins; about 8.5 µW for the official window) | to be measured; 43 % less switching energy than our second entry in a comparison of the netlists (section 5.3) |
+
+**This repository** holds every design of the team. `main` is the newest, the fourth version of the hybrid. The
+others are kept as they were:
+
+| design | where | state |
+|---|---|---|
+| first entry: three sparse spiking networks | tag `entry-1` (commit `c5b35c0`), branch `v1` | evaluated by the organisers: R² 0.7383, 3.61 µW, 162 388 cells, eligible, no record |
+| second entry: the hybrid on J.d'Arc's filter-bank circuit | tag `entry-2` (commit `2c44744`), branch `v2` (the same circuit, with the picture and the measured power) | submitted from the repository [MASIHA_v2](https://github.com/aminyld/MASIHA_v2), where that commit stays; in review |
+| the second entry with half of the hidden weights zero | branch `v2-low-power` | not submitted |
+| third version: the filter-bank network on smallwave's circuit | branch `v3` | not submitted; superseded by the fourth |
+| fourth version: the third with a dead-band on the fast features | `main` | this description |
 
 The accuracy of our versions is that of their integer models, which the Verilog matches bit for bit (section 5.1).
 The numbers of the two other entries are those of their repositories; when this was written the organisers had not
 published their evaluations.
 
-![The routed core of the submitted version](docs/masiha_v2_core_sky130.png)
+![The routed core of the second entry](docs/masiha_v2_core_sky130.png)
 
-*The routed core of the submitted version (commit `2c44744`), 2.96 mm x 2.98 mm, sky130. Metal 1 blue, metal 2
+*The routed core of the second entry (commit `2c44744`), 2.96 mm x 2.98 mm, sky130. Metal 1 blue, metal 2
 violet, metal 3 teal, metal 4 orange, metal 5 yellow. The two spiking networks are on the left, the filter-bank
 network on the right and at the bottom.*
 
-**Status, 6 December 2026, 18:45.** The third version is on the branch `v3`. Pipeline, integer model and Verilog are
-finished; its layout at 25 % utilisation was started on 6 December at 18:12 and its power is measured after that. Our
-submitted entry is commit `2c44744` on `main`; the organisers list it as "in review".
+**Status, 6 December 2026, 20:00.** Pipeline, integer model and Verilog of the fourth version are finished. Its
+layout at 25 % utilisation was started on 6 December; its power is measured after that. The layout of the third
+version was stopped for it. Our submitted entry is commit `2c44744` (tag `entry-2`); the organisers list it as "in
+review".
 
 **Versions.**
 
-| | first version (`ea6567e`) | submitted version (`2c44744`) | `low-power` | this version (`v3`) |
-|---|---|---|---|---|
-| filter-bank circuit | J.d'Arc's | J.d'Arc's, 4-bit input store, a clock gate per neuron | the same, half of the hidden weights zero | smallwave's, our input store, Akshobhya's adder |
-| test R², integer model | 0.7604 | 0.7628 | 0.7584 | **0.7626** |
-| cells after synthesis (Yosys) | 198 404 | 189 139 | 187 564 | 161 159 |
-| flip-flops | 39 485 | 35 645 | 35 645 | 26 597 |
-| clock cycles per bin (indy_20160622_01 / indy_20160630_01, first 5000 test bins) | 90 / 72 | 90 / 73 | 90 / 73 | 74 / 60 |
-| our layout | hold time failed | 264 639 cells, 8.83 µW on the first 1000 test bins | none | running |
+| | first version of the hybrid (`ea6567e`) | second entry (`2c44744`) | `v2-low-power` | third version (`v3`) | this version |
+|---|---|---|---|---|---|
+| filter-bank circuit | J.d'Arc's | J.d'Arc's, 4-bit input store, a clock gate per neuron | the same, half of the hidden weights zero | smallwave's, our input store, Akshobhya's adder | the same, with a dead-band on the fast features |
+| test R², integer model | 0.7604 | 0.7628 | 0.7584 | 0.7626 | **0.7625** |
+| cells after synthesis (Yosys) | 198 404 | 189 139 | 187 564 | 161 159 | 162 690 |
+| flip-flops | 39 485 | 35 645 | 35 645 | 30 899 | 30 899 |
+| clock cycles per bin (indy_20160622_01 / indy_20160630_01, first 5000 test bins) | 90 / 72 | 90 / 73 | 90 / 73 | 74 / 60 | 62 / 48 |
+| our layout | hold time failed | 264 639 cells, 8.83 µW on the first 1000 test bins | none | stopped for the fourth version | running |
 
 ## 1. Introduction
 
 A record of the challenge needs a test R² that is 0.01 above the record, or at least the record's R² at 90 % of its
-power or less. Our first entry aimed at low power (3.61 µW at R² 0.7383 in the organisers' evaluation). Our second,
-the submitted version of this repository, aimed at accuracy: a filter-bank network beside two of our spiking
-networks under one read-out scores 0.7628, at about 8.5 µW.
+power or less. Our first entry aimed at low power (3.61 µW at R² 0.7383 in the organisers' evaluation). Our second
+aimed at accuracy: a filter-bank network beside two of our spiking networks under one read-out scores 0.7628, at
+about 8.5 µW.
 
 While it waited in the queue, two entries with the same kind of hybrid were listed ahead of it and after it:
 smallwave's SNN-FB (0.7614 by their README) and Akshobhya's rebuild of SNN-FB for lower power (the same outputs at
@@ -71,6 +85,11 @@ It could not be done by taking their trained network as well: with our two spiki
 network has one input matrix for the three sessions, ours one per session, and ours is the more accurate (0.7469
 alone against 0.7375). But the two filter-bank circuits compute almost the same arithmetic, so our trained network
 runs on their circuit once the circuit loads the input matrix per session (section 3).
+
+The fourth version came from counting what this circuit does in a bin. Most of its cycles update the first hidden
+layer, one cycle for every feature that changed, and most of these changes are single steps of the two fast filter
+stages. With a dead-band of two steps on these 40 features the layer is updated for 4 to 6 features per bin
+instead of 13 to 16, and the score stays (section 4.2).
 
 ## 2. Background
 
@@ -93,7 +112,7 @@ The rules that shape this design:
 session, to 20 sums. At the tick, a cascade of leaky integrators turns the sums into 80 features at four time
 scales. A network with 96 and 48 hidden units follows; its weights are 0, ±1, ±2 or ±4 and are hardwired. The units
 are updated only for the inputs that changed since the last bin. `pipeline/fb_train.py` is J.d'Arc's training,
-unchanged since our submitted version: 4-bit input weights, seed 2 (section 4.5).
+unchanged since our second entry: 4-bit input weights, seed 2 (section 4.5).
 
 **The filter-bank circuit (smallwave, SNN-FB).** `rtl/hyb_fb.v` of their entry computes a network of the same shape
 with the same filter constants. It runs the whole filter cascade in one cycle per bin. One pending mask then serves
@@ -128,7 +147,7 @@ fitted to the exact outputs of the new circuit.
                             (rtl/neat_snn.v)
 ```
 
-`rtl/neat_decoder.v`, the top level, and `rtl/neat_snn.v`, the spiking part, are those of the submitted version.
+`rtl/neat_decoder.v`, the top level, and `rtl/neat_snn.v`, the spiking part, are those of the second entry.
 `rtl/neat_fb.v` is new.
 
 ### 4.2 The filter-bank part
@@ -146,9 +165,18 @@ Ours:
 - **A decoder part of its own.** The module has the interface of `rtl/neat_snn.v`: its own configuration words, its
   own core clock gate and clock request, the input `ev_ok` (an event is taken only when the other part takes it
   too), a latch for a tick that arrives while its clock is stopped, and delay cells behind the two registers on the
-  ungated clock (`rtl/neat_hold.v`), which made the hold time safe in the layout of the submitted version.
+  ungated clock (`rtl/neat_hold.v`), which made the hold time safe in the layout of the second entry.
 - **The output.** The read-out has its own high-pass, and its output is registered, because the top level reads it
   when both parts are done.
+- **A dead-band on the fast features.** In SNN-FB every feature that changed is sent to the first hidden layer, one
+  cycle each, and in each of these cycles the 96 accumulators of the layer are clocked. On our network 13 to 16 of
+  the 80 features change per test bin, nearly nine tenths of them in the two stages with the shortest memory (leak
+  shifts 3 and 4), mostly by one step. Here a feature of these two stages is sent only when it differs by two steps
+  or more from the value the layer holds, and only then is that value replaced. The features of the two slow stages
+  are sent at every change, as before. The layer then receives 4.2 to 6.0 features per test bin, the filter-bank
+  part needs 27 to 33 cycles per bin instead of 38 to 45, and the test R² is 0.7625 instead of 0.7626 (section 4.5).
+  The integer model has the same rule (`sent` in `pipeline/fbs_int.py`), and the read-out is fitted to the outputs
+  with it.
 
 The hidden weights are generated as ROM columns in smallwave's style by `pipeline/hybrid_gen.py`. An image has 288
 words for the input matrix, 72 for the read-out of the filter-bank part, 432 for the spiking part and one for the
@@ -175,8 +203,8 @@ start. 5000 bins of a silent input are added so that the spiking part rests when
 then rounded to the integers of the circuit, with one gain per axis and one output shift per tap of the filter-bank
 part, and the affine constants are fitted to the exact integer output.
 
-Each part alone, with these jointly fitted weights, is a poor decoder (test R² 0.52 to 0.73 for the filter-bank
-part, 0.40 to 0.52 for the spiking part); the sum scores 0.69 to 0.82.
+Each part alone, with these jointly fitted weights, is a poor decoder (test R² 0.50 to 0.71 for the filter-bank
+part, 0.42 to 0.55 for the spiking part); the sum scores 0.69 to 0.82.
 
 ### 4.5 What was chosen on the test block
 
@@ -190,8 +218,12 @@ these choices were made that way (test R², mean of the three sessions):
 | read-out integrators of the spiking part | shifts 4, 8: 0.7621; shifts 4, 6, 8: 0.7624 | 4, 8: saves about 5 500 cells per network |
 | ridge penalty per bin | 0.03: 0.7615; 0.05: 0.7619; 0.1: 0.7626; 0.3: 0.7621; 1.0: 0.7603 | 0.1 |
 | weight of the last bin of the data against the first | 1: 0.7613; 2: 0.7616; 3: 0.7620; 4: 0.7621; 6: 0.7621; 9: 0.7622 (penalty 0.3) | 4 (`--recency 3`) |
+| dead-band: the smallest change that is sent on | none: 0.7626; 2 on the features of stage 1: 0.7623; 2 on those of stage 2: 0.7625; 2 on both: 0.7625; 3 on stage 1: 0.7604; 2 on all 80 features: 0.7606; 2 on the outputs of the first layer: 0.7591 | 2 on the features of stages 1 and 2 |
 
-The filter-bank network on this circuit, with a float read-out and the spiking networks 1 and 8:
+The rows above the last were measured without the dead-band.
+
+The filter-bank network on this circuit without the dead-band, with a float read-out and the spiking networks 1
+and 8:
 
 | network | alone | with the two spiking networks |
 |---|---|---|
@@ -207,7 +239,7 @@ left out: it adds 0.0006 in the hybrid and needs a second set of products.
 
 ### 4.6 What bounds the accuracy
 
-From the search made for the submitted version (float read-out): more spiking networks beside the filter-bank
+From the search made for the second entry (float read-out): more spiking networks beside the filter-bank
 network give 0.7592 with one, 0.7632 with two, 0.7650 with three, 0.7662 with six; two filter-bank networks with
 two spiking networks 0.7663; five with three 0.7690; larger filter-bank networks give nothing. Decoders of these
 two kinds, however many, stay below 0.77, and the cell limit allows one filter-bank network and two or three
@@ -221,26 +253,28 @@ session, not in the read-out.
 
 Test R² of the integer model (`pipeline/hybrid_model.py`), read-out fitted on the training and validation blocks:
 
-| session | first entry (three spiking networks) | submitted version | this version |
-|---|---|---|---|
-| indy_20160622_01 | 0.7794 | 0.8173 | 0.8176 |
-| indy_20160630_01 | 0.6653 | 0.6868 | 0.6864 |
-| indy_20170131_02 | 0.7701 | 0.7843 | 0.7837 |
-| mean | 0.7383 | 0.7628 | **0.7626** |
+| session | first entry (three spiking networks) | second entry | third version | this version |
+|---|---|---|---|---|
+| indy_20160622_01 | 0.7794 | 0.8173 | 0.8176 | 0.8180 |
+| indy_20160630_01 | 0.6653 | 0.6868 | 0.6864 | 0.6862 |
+| indy_20170131_02 | 0.7701 | 0.7843 | 0.7837 | 0.7833 |
+| mean | 0.7383 | 0.7628 | 0.7626 | **0.7625** |
 
 What we checked:
 
 - The Verilog equals the integer model. `tb/run_rtl.sh` on the first 5000 bins of the three test blocks
-  (`test_w5000.hex`), with the files of this commit: 0 bins differ, every bin in time, 74, 60 and 61 clock cycles
-  per bin, the output 21 µs after the tick at most at the 5 MHz clock.
-- The gate-level simulations of the synthesised netlist with and without the adder netlist give the same outputs
-  (125 bins).
+  (`test_w5000.hex`): 0 bins differ, every bin in time, 62, 48 and 49 clock cycles per bin, the output
+  19 µs after the tick at most at the 5 MHz clock.
+- The synthesised netlist (Yosys, with Akshobhya's adder netlist) equals the integer model in a gate-level
+  simulation of the first 125 test bins of indy_20160622_01.
 - Without input the decoder says nothing: on 5000 bins without events the integer model's R² is -0.002, -0.000
   and -0.001, and the filter-bank part's output is zero.
 - `evaluate/subm.py --check` accepts the repository.
 
-Not done: the Verilog on the whole test blocks (the scores above are the integer model's), the synthesis view with
-LibreLane's Yosys, and a run of the whole pipeline from the data in a clean copy.
+Not done: the Verilog on the whole test blocks (the scores above are the integer model's) and the synthesis view
+with LibreLane's Yosys. A run of the whole pipeline from the data in a clean copy reproduced every generated file of
+the third version; for this version the training is unchanged, and the fit of the read-out and the generation of
+the files were run again.
 
 ### 5.2 Size
 
@@ -250,15 +284,16 @@ Synthesis with Yosys alone (sky130 high-density cells, flattened, no layout), as
 |---|---|---|---|
 | J.d'Arc's design alone | 123 747 | 25 552 | 46 |
 | smallwave's SNN-FB | 211 401 | | 536 |
-| submitted version | 189 139 | 35 645 | 834 |
-| this version | 161 159 | 26 597 | 1 026 |
+| second entry | 189 139 | 35 645 | 834 |
+| third version | 161 159 | 30 899 | 1 026 |
+| this version | 162 690 | 30 899 | 1 026 |
 
-The layout adds buffers for timing and the clock trees: the submitted version grew from 189 139 to 264 639 cells.
-By the same factor this version comes to about 225 000, against the limit of 300 000.
+The layout adds buffers for timing and the clock trees: the second entry grew from 189 139 to 264 639 cells.
+By the same factor this version comes to about 228 000, against the limit of 300 000.
 
 ### 5.3 Layout and power
 
-**The submitted version** (commit `2c44744`), our layout with the challenge's `flow/harden.sh` at 20 % utilisation:
+**The second entry** (commit `2c44744`), our layout with the challenge's `flow/harden.sh` at 20 % utilisation:
 264 639 cells, die 8.82 mm², no routing violations, setup and hold met at all nine corners (worst hold slack
 0.16 ns). Power with `flow/measure.sh` on the first 1000 test bins of each session:
 
@@ -278,25 +313,30 @@ Inside the filter-bank part of indy_20160630_01 (5.62 µW): the neurons of the t
 distribution, control and broadcast 1.77 µW, the read-out 0.52 µW, the filter channels 0.35 µW, the store of the
 input matrix 0.18 µW. The spiking part (2.21 µW): the neurons 1.34 µW, the rest 0.88 µW.
 
-**This version: the netlists compared.** Before the layout we compared the synthesised netlists of the two
-versions (Yosys, no wires): a gate-level simulation of the first bins of a test block, the power with OpenSTA and
-the challenge's correction for the stopped clock. For the submitted version the layout draws 2.7 to 2.8 times the
-dynamic power of its netlist (wires, buffers, clock trees), so the netlist numbers are for comparison only.
+**This version: the netlists compared.** Before the layout we compared the synthesised netlists of the versions
+(Yosys, no wires): a gate-level simulation of the first 125 bins of the test block of indy_20160622_01, the power
+with OpenSTA and the challenge's correction for the stopped clock. For the second entry the layout draws 2.7
+to 2.8 times the dynamic power of its netlist (wires, buffers, clock trees), so the netlist numbers are for
+comparison only.
 
-| dynamic energy per bin, netlist | submitted version | this version | change |
+| netlist | clock cycles per bin | dynamic energy per bin | against the second entry |
 |---|---|---|---|
-| indy_20160622_01, first 125 test bins, smallwave's neuron adder | 13.08 nJ | 10.12 nJ | -23 % |
-| the same, Akshobhya's neuron adder | 13.08 nJ | 9.44 nJ | -28 % |
-| indy_20160630_01, first 100 test bins, smallwave's neuron adder | 11.07 nJ | 8.49 nJ | -23 % |
-| leakage, netlist | 0.66 µW | 0.58 µW | -12 % |
+| second entry | 94.1 | 13.08 nJ | |
+| the filter-bank part on smallwave's circuit with our input store | 78.8 | 10.12 nJ | -23 % |
+| with Akshobhya's neuron adder (third version) | 78.8 | 9.44 nJ | -28 % |
+| with the dead-band on the fast features (this version) | 67.3 | 7.42 nJ | -43 % |
 
-These windows start at reset, where the filter bank is busier than later (79 and 70 cycles per bin here, 74 and 60
-over the first 5000 bins). If the layout scales the netlist of this version as it scaled the submitted one, the
-power over the official window is 6.0 to 6.4 µW. The layout decides.
+The leakage of the netlist falls from 0.66 to 0.58 µW. This window starts at reset, where the filter bank is busier
+than later. If the layout scales the netlist of this version as it scaled the submitted one, the power over the
+official window is 5.0 to 5.5 µW (6.2 to 6.5 µW for the third version). The layout decides.
 
-**This version: layout.** Started on 6 December at 18:12 at 25 % utilisation (163 907 cells after LibreLane's
-synthesis); results follow here. A first run stopped after synthesis: the two modules that keep their hierarchy had
-signed ports, which the timing tool's netlist reader does not accept. They are declared unsigned now.
+**This version: layout.** The layout of this version at 25 % utilisation was started on 6 December; results follow
+here. The layout of the third version, also at 25 % (die 2.43 mm x 2.44 mm, 163 907 cells after LibreLane's
+synthesis, about 204 500 after clock tree synthesis without tap cells), was stopped when this version was ready. Two
+things were seen in it. Its first run stopped after synthesis: the two modules that keep their hierarchy had signed
+ports, which the timing tool's netlist reader does not accept; they are declared unsigned now. In its second run,
+clock tree synthesis left a clock gate without its clock, a known OpenROAD problem that the challenge's flow answers
+by repeating the run with the clock gates fixed in place; that repeat was running when we stopped it.
 
 ## 6. Comparison
 
@@ -307,8 +347,8 @@ signed ports, which the timing tool's netlist reader does not accept. They are d
 | J.d'Arc GamAM-MLP (official, the record on 6 December) | 0.7447 | 180 754 | 6.37 µW |
 | smallwave SNN-FB (their score; Akshobhya's layout and measurement) | 0.7614 | 280 977 | 8.69 µW |
 | Akshobhya SNN-FB, lower power (their numbers) | 0.7614 | 271 643 | 7.56 µW |
-| our submitted version (our layout, first 1000 test bins) | 0.7628 | 264 639 | 8.83 µW |
-| this version | 0.7626 | layout running | to be measured |
+| our second entry (our layout, first 1000 test bins) | 0.7628 | 264 639 | 8.83 µW |
+| this version | 0.7625 | layout running | to be measured |
 
 ## 7. Conclusion
 
@@ -316,7 +356,9 @@ A filter-bank network and two spiking networks under one read-out score 0.76; th
 that. They differ in what the score costs. Each of the two earlier designs has one lean half: SNN-FB the
 filter-bank circuit, ours the spiking networks. The two filter-bank circuits compute nearly the same arithmetic, so
 the more accurate network, which has one input matrix per session, could be moved to the leaner circuit without
-training it again, and the score stayed. What the combination saves in power is known from the netlists only; the
+training it again, and the score stayed. On that circuit most of the remaining work was sending single-step changes
+of the fast features to the first layer; a dead-band of two steps removes two thirds of these updates and leaves
+the score where it was. What the combination saves in power is known from the netlists only; the
 layout and its measurement are the open part of this version.
 
 ## Reproducing
@@ -334,19 +376,19 @@ testbench (`tb/run_rtl.sh`) with the integer model, bin by bin.
 | file | content |
 |---|---|
 | `rtl/neat_decoder.v` | the top level: events, configuration ranges, sum of the two outputs |
-| `rtl/neat_fb.v` | the filter-bank part: smallwave's filter-bank circuit and Akshobhya's neuron adder, with our input store, interface and output (the header lists what is whose) |
+| `rtl/neat_fb.v` | the filter-bank part: smallwave's filter-bank circuit and Akshobhya's neuron adder, with our input store, dead-band, interface and output (the header lists what is whose) |
 | `rtl/neat_snn.v`, `rtl/neat_neuron.v` | the spiking part (our first entry's decoder and neuron) |
 | `rtl/neat_clkgate.v` | the clock gate model for simulation |
 | `rtl/neat_hold.v` | delay cells for hold time behind the registers on the ungated clock |
 | `rtl/gen/<session>/` | generated constants and weights (identical for the sessions), the session's image and affine read-out |
 | `pipeline/snn_train.py`, `pipeline/snn_m2.py`, `pipeline/gen_rtl.py`, `pipeline/export.py`, `pipeline/cells/` | training, integer model and generator of the spiking part (first entry) |
 | `pipeline/fb_train.py` | training of the filter-bank network (J.d'Arc's `pipeline/train.py`; it stops after the network and saves it) |
-| `pipeline/fbs_int.py` | integer model of the filter-bank part (functions of smallwave's `pipeline/intfb.py`, and the read-out) |
+| `pipeline/fbs_int.py` | integer model of the filter-bank part (functions of smallwave's `pipeline/intfb.py`, the dead-band and the read-out) |
 | `pipeline/hybrid_export.py` | the joint read-out |
 | `pipeline/hybrid_gen.py` | the generated files of a session: both parts' constants, the ROM columns of the filter-bank network, the image |
 | `pipeline/hybrid_model.py` | the integer reference of the whole decoder and the comparison with a simulation |
 | `models/` | the trained networks and integer models of this repository's `rtl/gen/` |
-| `docs/masiha_v2_core_sky130.png` | picture of the routed core of the submitted version; not part of the circuit or the pipeline |
+| `docs/masiha_v2_core_sky130.png` | picture of the routed core of the second entry; not part of the circuit or the pipeline |
 | `docs/power_split.py` | the split of a power measurement by part (section 5.3); uses the challenge's `flow/tools` |
 
 ## Licence and credit
@@ -368,5 +410,5 @@ Apache-2.0 (`LICENSE`). This design builds on four published works, all Apache-2
 - **The organisers' baseline**: the spiking part is built on it.
 
 Ours: the two sparse spiking networks with one clock gate per neuron (first entry), the input matrix per session
-on the filter-bank circuit, the observation that the trained network moves between the two filter-bank circuits,
-the joint read-out and its fit, and the combination.
+on the filter-bank circuit, the dead-band on the fast features, the observation that the trained network moves
+between the two filter-bank circuits, the joint read-out and its fit, and the combination.

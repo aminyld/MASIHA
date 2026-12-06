@@ -16,7 +16,7 @@
 `define NEAT_FB_H1 96
 `define NEAT_FB_H2 48
 `define NEAT_FB_S0 0
-`define NEAT_FB_S3 2
+`define NEAT_FB_S3 1
 `define NEAT_FB_S5 2
 `define NEAT_FB_KHP 11
 `endif

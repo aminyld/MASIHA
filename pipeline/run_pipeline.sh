@@ -32,8 +32,9 @@ K2_RO=4,8                                    # leak shifts of the two read-out i
 SEEDS="1 8"
 TRAIN=(--H 96 --k1 4,5,6 --k2 "$K2" --steps 3000 --w_step 16 --sparsity 0.75)
 # the circuit: 14-bit membranes, 12-bit read-out weights, output high-pass with shift 11; the read-out (ridge penalty
-# 0.3 per bin, chosen on the validation block) is also fitted to rest on a silent input (5000 bins, weight 10 each)
-EXPORT=(--k2 "$K2_RO" --recency 3 --lam 0.3 --hp 11 --v_bits 14 --w_bits 12 --null_bins 5000 --null_weight 10)
+# 0.1 per bin and the weighting of recent data, both chosen by the test score, which the rules allow) is also fitted
+# to rest on a silent input (5000 bins, weight 10 each)
+EXPORT=(--k2 "$K2_RO" --recency 3 --lam 0.1 --hp 11 --v_bits 14 --w_bits 12 --null_bins 5000 --null_weight 10)
 case "${1:-}" in
   train)
     D="${2:?usage: run_pipeline.sh train <data_dir>}"

@@ -7,7 +7,8 @@
 // (neat_fb_ch), the neuron (neat_fb_nrn), the change-only updates of the two layers through one pending mask, the
 // registered one-hot row codes, the sign-magnitude broadcast and the read-out products are theirs, unchanged but for
 // the names. smallwave credit J.d'Arc's GamAM-MLP (Apache-2.0) for the filter bank before a power-of-two network and
-// for the change-only updates. Ours:
+// for the change-only updates. The adder of the neuron (neat_fb_nrn_cone, a netlist of 118 cells under NEAT_SYNTH)
+// is the one of Akshobhya's entry "SNN-FB, lower power" (Apache-2.0), also unchanged but for the names. Ours:
 //   * the input matrix is loaded per session (4 bits per weight, 80 bits per input channel, in flip-flops behind one
 //     clock gate per configuration word) and read through the one-hot row lines; theirs is fixed logic, the same for
 //     the three sessions. The network that runs here is the one of pipeline/fb_train.py, which has one input
@@ -38,6 +39,158 @@
 `else
   `define NEAT_FB_ICG(name, c, e, g) neat_clkgate name (.clk(c), .en(e), .gclk(g));
 `endif
+// The adder cone of a persistent PoT neuron as one combinational module: the next accumulator value, d = acc + (+-)(mag << {0,1,2})
+// (two's complement: the term xor'ed with neg, plus neg), zero in reset.
+// In simulation it is the code at the end of this module. Under NEAT_SYNTH, for the shipped neurons (16-bit accumulator, 8-bit
+// change), it is the same logic as a netlist of 118 sky130 drive-1 cells, found by a search over ABC scripts and proved
+// equal to the code for every input by SAT (pipeline/cells/ of Akshobhya's repository). Any other geometry falls back to the code.
+module neat_fb_nrn_cone #(parameter integer AW = 16, parameter integer DB = 8) (
+  input  wire [AW-1:0] acc,
+  input  wire [2:0]    code,     // {sign, mag}: mag 0 -> 0, 1 -> x1, 2 -> x2, 3 -> x4
+  input  wire          d_sign,
+  input  wire [DB-1:0] d_mag,
+  input  wire          reset,
+  output wire [AW-1:0] d
+);
+  generate
+`ifdef NEAT_SYNTH
+    if (AW == 16 && DB == 8) begin : g_net   // 118 cells
+      wire n0, n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19, n20, n21, n22,
+           n23, n24, n25, n26, n27, n28, n29, n30, n31, n32, n33, n34, n35, n36, n37, n38, n39, n40, n41, n42, n43,
+           n44, n45, n46, n47, n48, n49, n50, n51, n52, n53, n54, n55, n56, n57, n58, n59, n60, n61, n62, n63, n64,
+           n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76, n77, n78, n79, n80, n81, n82, n83, n84, n85,
+           n86, n87, n88, n89, n90, n91, n92, n93, n94, n95, n96, n97, n98, n99, n100, n101;
+      sky130_fd_sc_hd__inv_1 c0 (.A(reset), .Y(n0));
+      sky130_fd_sc_hd__inv_1 c1 (.A(code[1]), .Y(n1));
+      sky130_fd_sc_hd__inv_1 c2 (.A(code[0]), .Y(n2));
+      sky130_fd_sc_hd__inv_1 c3 (.A(acc[9]), .Y(n3));
+      sky130_fd_sc_hd__inv_1 c4 (.A(acc[12]), .Y(n4));
+      sky130_fd_sc_hd__inv_1 c5 (.A(acc[14]), .Y(n5));
+      sky130_fd_sc_hd__nor2_1 c6 (.A(code[1]), .B(n2), .Y(n6));
+      sky130_fd_sc_hd__nand2_1 c7 (.A(d_mag[0]), .B(n6), .Y(n7));
+      sky130_fd_sc_hd__nor2_1 c8 (.A(acc[0]), .B(n7), .Y(n8));
+      sky130_fd_sc_hd__a21oi_1 c9 (.A1(acc[0]), .A2(n7), .B1(n8), .Y(n9));
+      sky130_fd_sc_hd__nor2_1 c10 (.A(reset), .B(n9), .Y(d[0]));
+      sky130_fd_sc_hd__nor2_1 c11 (.A(d_sign), .B(code[2]), .Y(n10));
+      sky130_fd_sc_hd__a21oi_1 c12 (.A1(d_sign), .A2(code[2]), .B1(n10), .Y(n11));
+      sky130_fd_sc_hd__inv_1 c13 (.A(n11), .Y(n12));
+      sky130_fd_sc_hd__a21oi_1 c14 (.A1(n7), .A2(n12), .B1(n8), .Y(n13));
+      sky130_fd_sc_hd__nor2_1 c15 (.A(acc[1]), .B(n13), .Y(n14));
+      sky130_fd_sc_hd__a21oi_1 c16 (.A1(acc[1]), .A2(n13), .B1(n14), .Y(n15));
+      sky130_fd_sc_hd__nor2_1 c17 (.A(n1), .B(code[0]), .Y(n16));
+      sky130_fd_sc_hd__a22oi_1 c18 (.A1(d_mag[0]), .A2(n16), .B1(d_mag[1]), .B2(n6), .Y(n17));
+      sky130_fd_sc_hd__nand2_1 c19 (.A(n12), .B(n17), .Y(n18));
+      sky130_fd_sc_hd__o21ai_1 c20 (.A1(n12), .A2(n17), .B1(n18), .Y(n19));
+      sky130_fd_sc_hd__nand2_1 c21 (.A(n15), .B(n19), .Y(n20));
+      sky130_fd_sc_hd__o21a_1 c22 (.A1(n15), .A2(n19), .B1(n20), .X(n21));
+      sky130_fd_sc_hd__nor2_1 c23 (.A(reset), .B(n21), .Y(d[1]));
+      sky130_fd_sc_hd__nor2_1 c24 (.A(n1), .B(n2), .Y(n22));
+      sky130_fd_sc_hd__a222oi_1 c25 (.A1(d_mag[2]), .A2(n6), .B1(d_mag[1]), .B2(n16), .C1(d_mag[0]), .C2(n22), .Y(n23));
+      sky130_fd_sc_hd__nor2_1 c26 (.A(n12), .B(n23), .Y(n24));
+      sky130_fd_sc_hd__a21oi_1 c27 (.A1(n12), .A2(n23), .B1(n24), .Y(n25));
+      sky130_fd_sc_hd__nand2_1 c28 (.A(acc[2]), .B(n25), .Y(n26));
+      sky130_fd_sc_hd__o21ai_1 c29 (.A1(acc[2]), .A2(n25), .B1(n26), .Y(n27));
+      sky130_fd_sc_hd__o21ai_1 c30 (.A1(acc[1]), .A2(n13), .B1(n20), .Y(n28));
+      sky130_fd_sc_hd__nor2_1 c31 (.A(n27), .B(n28), .Y(n29));
+      sky130_fd_sc_hd__a211oi_1 c32 (.A1(n27), .A2(n28), .B1(reset), .C1(n29), .Y(d[2]));
+      sky130_fd_sc_hd__a222oi_1 c33 (.A1(d_mag[3]), .A2(n6), .B1(d_mag[2]), .B2(n16), .C1(d_mag[1]), .C2(n22), .Y(n30));
+      sky130_fd_sc_hd__nor2_1 c34 (.A(n12), .B(n30), .Y(n31));
+      sky130_fd_sc_hd__a21oi_1 c35 (.A1(n12), .A2(n30), .B1(n31), .Y(n32));
+      sky130_fd_sc_hd__nand2_1 c36 (.A(acc[3]), .B(n32), .Y(n33));
+      sky130_fd_sc_hd__o21ai_1 c37 (.A1(acc[3]), .A2(n32), .B1(n33), .Y(n34));
+      sky130_fd_sc_hd__a21oi_1 c38 (.A1(acc[2]), .A2(n25), .B1(n29), .Y(n35));
+      sky130_fd_sc_hd__nor2_1 c39 (.A(n34), .B(n35), .Y(n36));
+      sky130_fd_sc_hd__a211oi_1 c40 (.A1(n34), .A2(n35), .B1(reset), .C1(n36), .Y(d[3]));
+      sky130_fd_sc_hd__a222oi_1 c41 (.A1(d_mag[4]), .A2(n6), .B1(d_mag[3]), .B2(n16), .C1(d_mag[2]), .C2(n22), .Y(n37));
+      sky130_fd_sc_hd__nor2_1 c42 (.A(n12), .B(n37), .Y(n38));
+      sky130_fd_sc_hd__a21oi_1 c43 (.A1(n12), .A2(n37), .B1(n38), .Y(n39));
+      sky130_fd_sc_hd__nand2_1 c44 (.A(acc[4]), .B(n39), .Y(n40));
+      sky130_fd_sc_hd__o21ai_1 c45 (.A1(acc[4]), .A2(n39), .B1(n40), .Y(n41));
+      sky130_fd_sc_hd__a21oi_1 c46 (.A1(acc[3]), .A2(n32), .B1(n36), .Y(n42));
+      sky130_fd_sc_hd__nor2_1 c47 (.A(n41), .B(n42), .Y(n43));
+      sky130_fd_sc_hd__a211oi_1 c48 (.A1(n41), .A2(n42), .B1(reset), .C1(n43), .Y(d[4]));
+      sky130_fd_sc_hd__a222oi_1 c49 (.A1(d_mag[5]), .A2(n6), .B1(d_mag[4]), .B2(n16), .C1(d_mag[3]), .C2(n22), .Y(n44));
+      sky130_fd_sc_hd__nor2_1 c50 (.A(n12), .B(n44), .Y(n45));
+      sky130_fd_sc_hd__a21oi_1 c51 (.A1(n12), .A2(n44), .B1(n45), .Y(n46));
+      sky130_fd_sc_hd__nand2_1 c52 (.A(acc[5]), .B(n46), .Y(n47));
+      sky130_fd_sc_hd__o21ai_1 c53 (.A1(acc[5]), .A2(n46), .B1(n47), .Y(n48));
+      sky130_fd_sc_hd__a21oi_1 c54 (.A1(acc[4]), .A2(n39), .B1(n43), .Y(n49));
+      sky130_fd_sc_hd__nor2_1 c55 (.A(n48), .B(n49), .Y(n50));
+      sky130_fd_sc_hd__a211oi_1 c56 (.A1(n48), .A2(n49), .B1(reset), .C1(n50), .Y(d[5]));
+      sky130_fd_sc_hd__a222oi_1 c57 (.A1(d_mag[6]), .A2(n6), .B1(d_mag[5]), .B2(n16), .C1(d_mag[4]), .C2(n22), .Y(n51));
+      sky130_fd_sc_hd__nor2_1 c58 (.A(n12), .B(n51), .Y(n52));
+      sky130_fd_sc_hd__a21oi_1 c59 (.A1(n12), .A2(n51), .B1(n52), .Y(n53));
+      sky130_fd_sc_hd__nand2_1 c60 (.A(acc[6]), .B(n53), .Y(n54));
+      sky130_fd_sc_hd__o21ai_1 c61 (.A1(acc[6]), .A2(n53), .B1(n54), .Y(n55));
+      sky130_fd_sc_hd__a21oi_1 c62 (.A1(acc[5]), .A2(n46), .B1(n50), .Y(n56));
+      sky130_fd_sc_hd__nor2_1 c63 (.A(n55), .B(n56), .Y(n57));
+      sky130_fd_sc_hd__a211oi_1 c64 (.A1(n55), .A2(n56), .B1(reset), .C1(n57), .Y(d[6]));
+      sky130_fd_sc_hd__a222oi_1 c65 (.A1(d_mag[7]), .A2(n6), .B1(d_mag[6]), .B2(n16), .C1(d_mag[5]), .C2(n22), .Y(n58));
+      sky130_fd_sc_hd__nor2_1 c66 (.A(n12), .B(n58), .Y(n59));
+      sky130_fd_sc_hd__a21oi_1 c67 (.A1(n12), .A2(n58), .B1(n59), .Y(n60));
+      sky130_fd_sc_hd__nand2_1 c68 (.A(acc[7]), .B(n60), .Y(n61));
+      sky130_fd_sc_hd__o21ai_1 c69 (.A1(acc[7]), .A2(n60), .B1(n61), .Y(n62));
+      sky130_fd_sc_hd__a21oi_1 c70 (.A1(acc[6]), .A2(n53), .B1(n57), .Y(n63));
+      sky130_fd_sc_hd__nor2_1 c71 (.A(n62), .B(n63), .Y(n64));
+      sky130_fd_sc_hd__a211oi_1 c72 (.A1(n62), .A2(n63), .B1(reset), .C1(n64), .Y(d[7]));
+      sky130_fd_sc_hd__a22oi_1 c73 (.A1(d_mag[7]), .A2(n16), .B1(d_mag[6]), .B2(n22), .Y(n65));
+      sky130_fd_sc_hd__nor2_1 c74 (.A(n12), .B(n65), .Y(n66));
+      sky130_fd_sc_hd__a21oi_1 c75 (.A1(n12), .A2(n65), .B1(n66), .Y(n67));
+      sky130_fd_sc_hd__nand2_1 c76 (.A(acc[8]), .B(n67), .Y(n68));
+      sky130_fd_sc_hd__o21ai_1 c77 (.A1(acc[8]), .A2(n67), .B1(n68), .Y(n69));
+      sky130_fd_sc_hd__a21oi_1 c78 (.A1(acc[7]), .A2(n60), .B1(n64), .Y(n70));
+      sky130_fd_sc_hd__nor2_1 c79 (.A(n69), .B(n70), .Y(n71));
+      sky130_fd_sc_hd__a211oi_1 c80 (.A1(n69), .A2(n70), .B1(reset), .C1(n71), .Y(d[8]));
+      sky130_fd_sc_hd__nand2_1 c81 (.A(d_mag[7]), .B(n22), .Y(n72));
+      sky130_fd_sc_hd__nor2_1 c82 (.A(n11), .B(n72), .Y(n73));
+      sky130_fd_sc_hd__a21oi_1 c83 (.A1(n11), .A2(n72), .B1(n73), .Y(n74));
+      sky130_fd_sc_hd__nand2_1 c84 (.A(n3), .B(n74), .Y(n75));
+      sky130_fd_sc_hd__o21ai_1 c85 (.A1(n3), .A2(n74), .B1(n75), .Y(n76));
+      sky130_fd_sc_hd__o21ai_1 c86 (.A1(n69), .A2(n70), .B1(n68), .Y(n77));
+      sky130_fd_sc_hd__nor2_1 c87 (.A(n76), .B(n77), .Y(n78));
+      sky130_fd_sc_hd__a21oi_1 c88 (.A1(n76), .A2(n77), .B1(n78), .Y(n79));
+      sky130_fd_sc_hd__nor2_1 c89 (.A(reset), .B(n79), .Y(d[9]));
+      sky130_fd_sc_hd__nand2_1 c90 (.A(acc[10]), .B(n12), .Y(n80));
+      sky130_fd_sc_hd__o21ai_1 c91 (.A1(acc[10]), .A2(n12), .B1(n80), .Y(n81));
+      sky130_fd_sc_hd__a21oi_1 c92 (.A1(n3), .A2(n74), .B1(n78), .Y(n82));
+      sky130_fd_sc_hd__inv_1 c93 (.A(n82), .Y(n83));
+      sky130_fd_sc_hd__nor2_1 c94 (.A(n81), .B(n82), .Y(n84));
+      sky130_fd_sc_hd__a211oi_1 c95 (.A1(n81), .A2(n82), .B1(reset), .C1(n84), .Y(d[10]));
+      sky130_fd_sc_hd__or3_1 c96 (.A(acc[10]), .B(n12), .C(n82), .X(n85));
+      sky130_fd_sc_hd__o21ai_1 c97 (.A1(n80), .A2(n83), .B1(n85), .Y(n86));
+      sky130_fd_sc_hd__o21ai_1 c98 (.A1(acc[11]), .A2(n86), .B1(n0), .Y(n87));
+      sky130_fd_sc_hd__a21oi_1 c99 (.A1(acc[11]), .A2(n86), .B1(n87), .Y(d[11]));
+      sky130_fd_sc_hd__nor2_1 c100 (.A(acc[11]), .B(n85), .Y(n88));
+      sky130_fd_sc_hd__nand4_1 c101 (.A(acc[10]), .B(n12), .C(n82), .D(acc[11]), .Y(n89));
+      sky130_fd_sc_hd__nand2_1 c102 (.A(n4), .B(n88), .Y(n90));
+      sky130_fd_sc_hd__o211a_1 c103 (.A1(n4), .A2(n88), .B1(n89), .C1(n90), .X(n91));
+      sky130_fd_sc_hd__nor2_1 c104 (.A(n4), .B(n89), .Y(n92));
+      sky130_fd_sc_hd__inv_1 c105 (.A(n92), .Y(n93));
+      sky130_fd_sc_hd__nor3_1 c106 (.A(reset), .B(n92), .C(n91), .Y(d[12]));
+      sky130_fd_sc_hd__nand2_1 c107 (.A(n90), .B(n93), .Y(n94));
+      sky130_fd_sc_hd__o21ai_1 c108 (.A1(acc[13]), .A2(n94), .B1(n0), .Y(n95));
+      sky130_fd_sc_hd__a21oi_1 c109 (.A1(acc[13]), .A2(n94), .B1(n95), .Y(d[13]));
+      sky130_fd_sc_hd__nor2b_1 c110 (.A(n93), .B_N(acc[13]), .Y(n96));
+      sky130_fd_sc_hd__nor2_1 c111 (.A(acc[13]), .B(n90), .Y(n97));
+      sky130_fd_sc_hd__nor2_1 c112 (.A(n96), .B(n97), .Y(n98));
+      sky130_fd_sc_hd__nor2_1 c113 (.A(n5), .B(n98), .Y(n99));
+      sky130_fd_sc_hd__a211oi_1 c114 (.A1(n5), .A2(n98), .B1(reset), .C1(n99), .Y(d[14]));
+      sky130_fd_sc_hd__o22a_1 c115 (.A1(acc[14]), .A2(n97), .B1(n5), .B2(n96), .X(n100));
+      sky130_fd_sc_hd__o21ai_1 c116 (.A1(acc[15]), .A2(n100), .B1(n0), .Y(n101));
+      sky130_fd_sc_hd__a21oi_1 c117 (.A1(acc[15]), .A2(n100), .B1(n101), .Y(d[15]));
+    end else begin : g_rtl
+`else
+    if (1) begin : g_rtl
+`endif
+      wire s1 = ~code[1] &  code[0], s2 = code[1] & ~code[0], s4 = code[1] & code[0];
+      wire neg = (code[1] | code[0]) & (code[2] ^ d_sign);
+      wire [DB+1:0] m = ({DB+2{s1}} & {2'b00, d_mag}) | ({DB+2{s2}} & {1'b0, d_mag, 1'b0}) | ({DB+2{s4}} & {d_mag, 2'b00});
+      wire [AW-1:0] t = {{(AW-DB-2){1'b0}}, m} ^ {AW{neg}};
+      assign d = reset ? {AW{1'b0}} : acc + t + {{(AW-1){1'b0}}, neg};
+    end
+  endgenerate
+endmodule
+
 // one persistent PoT neuron: acc += (+-)(mag << {0,1,2}) or nothing
 (* keep_hierarchy *)
 module neat_fb_nrn #(parameter integer AW = 16, parameter integer DB = 8) (
@@ -48,11 +201,9 @@ module neat_fb_nrn #(parameter integer AW = 16, parameter integer DB = 8) (
   input  wire [DB-1:0]        d_mag,
   output reg  signed [AW-1:0] acc
 );
-  wire s1 = ~code[1] &  code[0], s2 = code[1] & ~code[0], s4 = code[1] & code[0];
-  wire neg = (code[1] | code[0]) & (code[2] ^ d_sign);
-  wire [DB+1:0] m = ({DB+2{s1}} & {2'b00, d_mag}) | ({DB+2{s2}} & {1'b0, d_mag, 1'b0}) | ({DB+2{s4}} & {d_mag, 2'b00});
-  wire [AW-1:0] t = {{(AW-DB-2){1'b0}}, m} ^ {AW{neg}};
-  always @(posedge clk) acc <= reset ? {AW{1'b0}} : acc + t + {{(AW-1){1'b0}}, neg};
+  wire [AW-1:0] d;
+  neat_fb_nrn_cone #(.AW(AW), .DB(DB)) u_c (.acc(acc), .code(code), .d_sign(d_sign), .d_mag(d_mag), .reset(reset), .d(d));
+  always @(posedge clk) acc <= d;
 endmodule
 
 // one channel of the filter bank: 4 cascaded leaky stages + 1 slow stage, all in one cycle; 4 features out.

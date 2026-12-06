@@ -45,10 +45,10 @@ published their evaluations.
 violet, metal 3 teal, metal 4 orange, metal 5 yellow. The two spiking networks are on the left, the filter-bank
 network on the right and at the bottom.*
 
-**Status, 6 December 2026, 20:10.** Pipeline, integer model and Verilog of the fourth version are finished. Its
-layout at 25 % utilisation was started on 6 December; its power is measured after that. The layout of the third
-version was stopped for it. Our second entry is commit `2c44744` (branch `entry-2`); the organisers list it as "in
-review".
+**Status, 6 December 2026, 21:20.** Pipeline, integer model and Verilog of the fourth version are finished. A layout
+at 25 % utilisation did not route (section 5.3); the layout at 20 % was started on 6 December at 21:20, and its
+power is measured after that. Our second entry is commit `2c44744` (branch `entry-2`); the organisers list it as
+"in review".
 
 **Versions.**
 
@@ -331,13 +331,17 @@ The leakage of the netlist falls from 0.66 to 0.58 µW. This window starts at re
 than later. If the layout scales the netlist of this version as it scaled that of the second entry, the power over the
 official window is 5.0 to 5.5 µW (6.2 to 6.5 µW for the third version). The layout decides.
 
-**This version: layout.** The layout of this version at 25 % utilisation was started on 6 December; results follow
-here. The layout of the third version, also at 25 % (die 2.43 mm x 2.44 mm, 163 907 cells after LibreLane's
-synthesis, about 204 500 after clock tree synthesis without tap cells), was stopped when this version was ready. Two
-things were seen in it. Its first run stopped after synthesis: the two modules that keep their hierarchy had signed
-ports, which the timing tool's netlist reader does not accept; they are declared unsigned now. In its second run,
-clock tree synthesis left a clock gate without its clock, a known OpenROAD problem that the challenge's flow answers
-by repeating the run with the clock gates fixed in place; that repeat was running when we stopped it.
+**This version: layout.** We declare 20 % utilisation. A layout at 25 % (die 2.44 mm x 2.45 mm) passed placement,
+clock tree synthesis and timing repair (207 863 cells without tap cells, hold slack 0.28 ns), and then the global
+router stopped making progress: 49 of its 50 congestion iterations ran in six minutes, and nothing more in the next
+forty, where the second entry at 20 % had needed six minutes in all. We stopped it. The layout at 20 % was started
+on 6 December at 21:20; results follow here.
+
+Two things were seen in the layout of the third version, also at 25 %, before it was stopped for this version. Its
+first run stopped after synthesis: the two modules that keep their hierarchy had signed ports, which the timing
+tool's netlist reader does not accept; they are declared unsigned now. In its second run, clock tree synthesis left
+a clock gate without its clock, a known OpenROAD problem that the challenge's flow answers by repeating the run with
+the clock gates fixed in place. This version's run passed that check.
 
 ## 6. Comparison
 

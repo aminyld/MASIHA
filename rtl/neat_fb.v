@@ -33,7 +33,7 @@
 //   out:     h2 likewise; for every changed h2: u[t][axis] += w_ro[t][k][axis] * dh2  (t = taps 0, 3, 5)
 //            Z3 += u3 - (Z3>>>3), Z5 += u5 - (Z5>>>5);  y = (u0>>>S0) + (Z3>>>S3) + (Z5>>>S5)
 //            out = y - (lp >>> HP);  lp += out          (in the out_valid cycle)
-// Cycles per bin: 6 and one for every changed feature, changed h1 and changed h2 (about 45 on the test data).
+// Cycles per bin: 6 and one for every sent feature, changed h1 and changed h2 (27 to 33 on the test data).
 //
 // Configuration (cfg_ready is always 1): word 3 r + w (r = 0..95, w = 0..2) holds the weights 8 w .. 8 w + 7 of
 // input channel r, 4 bits each, the first in the lowest bits (word 2 holds four weights); then 72 words with the

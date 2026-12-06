@@ -32,8 +32,8 @@ published their evaluations.
 violet, metal 3 teal, metal 4 orange, metal 5 yellow. The two spiking networks are on the left, the filter-bank
 network on the right and at the bottom.*
 
-**Status, 6 December 2026, 18:00.** The third version is on the branch `v3`. Pipeline, integer model and Verilog are
-finished; its layout at 25 % utilisation was started on 6 December and its power is measured after that. Our
+**Status, 6 December 2026, 18:45.** The third version is on the branch `v3`. Pipeline, integer model and Verilog are
+finished; its layout at 25 % utilisation was started on 6 December at 18:12 and its power is measured after that. Our
 submitted entry is commit `2c44744` on `main`; the organisers list it as "in review".
 
 **Versions.**
@@ -62,7 +62,8 @@ accuracy.
 
 Comparing the three hybrids showed where each spends its power. In ours, the filter-bank part draws 5.6 to 6.8 µW
 and the two spiking networks 2.2 to 3.0 µW (section 5.3). In SNN-FB the spiking part is the larger one: smallwave
-report 4.56 µW for their three spiking networks alone, and Akshobhya measure 8.69 µW for the whole SNN-FB. Their
+report 4.56 µW for their entry SNN-3x80, whose three spiking networks are the spiking part of SNN-FB, and Akshobhya
+measure 8.69 µW for the whole SNN-FB. Their
 filter-bank circuit is leaner than J.d'Arc's, which ours used; our spiking networks, sparse and with one clock gate
 per neuron, are leaner than theirs. This version puts the two lean halves together.
 
@@ -229,11 +230,9 @@ Test R² of the integer model (`pipeline/hybrid_model.py`), read-out fitted on t
 
 What we checked:
 
-- The Verilog equals the integer model. `tb/run_rtl.sh` on the first 5000 bins of the test blocks of
-  indy_20160630_01 and indy_20160622_01 (`test_w5000.hex`): 0 bins differ, every bin in time, 60 and 74 clock cycles
-  per bin, the output 21 µs after the tick at most at the 5 MHz clock. These runs were made before the last fit of
-  the read-out (penalty 0.3) and before Akshobhya's adder was put in, which exists only in synthesis; the runs with
-  the final files are being repeated.
+- The Verilog equals the integer model. `tb/run_rtl.sh` on the first 5000 bins of the three test blocks
+  (`test_w5000.hex`), with the files of this commit: 0 bins differ, every bin in time, 74, 60 and 61 clock cycles
+  per bin, the output 21 µs after the tick at most at the 5 MHz clock.
 - The gate-level simulations of the synthesised netlist with and without the adder netlist give the same outputs
   (125 bins).
 - Without input the decoder says nothing: on 5000 bins without events the integer model's R² is -0.002, -0.000
@@ -295,7 +294,9 @@ These windows start at reset, where the filter bank is busier than later (79 and
 over the first 5000 bins). If the layout scales the netlist of this version as it scaled the submitted one, the
 power over the official window is 6.0 to 6.4 µW. The layout decides.
 
-**This version: layout.** Started on 6 December at 25 % utilisation; results follow here.
+**This version: layout.** Started on 6 December at 18:12 at 25 % utilisation (163 907 cells after LibreLane's
+synthesis); results follow here. A first run stopped after synthesis: the two modules that keep their hierarchy had
+signed ports, which the timing tool's netlist reader does not accept. They are declared unsigned now.
 
 ## 6. Comparison
 

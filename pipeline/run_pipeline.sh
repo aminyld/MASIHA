@@ -13,13 +13,11 @@ set -euo pipefail
 B="$(cd "$(dirname "$0")/.." && pwd)"
 PY="${NEAT_PYTHON:-python3}"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1   # same arithmetic on every run
-# PyTorch and the maths libraries held to the AVX2 instructions of our computer, so that computers with an Intel
-# processor train the same weights as ours (FAQ.md). We trained this pipeline on three computers. The leaderboard
-# counts only the first:
-#   our computer, Intel Core Ultra 9 285K                          R² 0.726   models/
-#   a node of SURF's Snellius cluster, Intel Xeon Platinum 8360Y   R² 0.726   the same files
-#   a node of SURF's Snellius cluster, AMD EPYC 9334               R² 0.712   models_amd_cpu/
-# This training runs on the CPU only.
+# PyTorch and the maths libraries are held to AVX2 instructions, as in the organisers' baseline, so that computers
+# with an Intel processor train the same weights (FAQ.md of the challenge). We trained on one computer, a cloud
+# machine with an Intel Xeon processor. On an AMD processor the weights can differ, as the FAQ reports for the
+# baselines; we have not tried it. (Earlier versions of this file still carried the baseline's own list of three
+# computers here, which were the organisers', not ours.) This training runs on the CPU only.
 export ATEN_CPU_CAPABILITY=avx2 MKL_CBWR=AVX2 MKL_ENABLE_INSTRUCTIONS=AVX2
 export ONEDNN_MAX_CPU_ISA=AVX2 OPENBLAS_CORETYPE=Haswell
 SESSIONS="indy_20160622_01 indy_20160630_01 indy_20170131_02"

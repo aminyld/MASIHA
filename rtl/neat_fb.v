@@ -199,7 +199,8 @@ module neat_fb_nrn #(parameter integer AW = 16, parameter integer DB = 8) (
   input  wire [2:0]           code,     // {sign, mag}: mag 0 -> 0, 1 -> x1, 2 -> x2, 3 -> x4
   input  wire                 d_sign,
   input  wire [DB-1:0]        d_mag,
-  output reg  signed [AW-1:0] acc
+  output reg  [AW-1:0]        acc       // two's complement; declared unsigned: this module is kept in the netlist, and
+                                        // the timing tool's netlist reader does not accept signed ports
 );
   wire [AW-1:0] d;
   neat_fb_nrn_cone #(.AW(AW), .DB(DB)) u_c (.acc(acc), .code(code), .d_sign(d_sign), .d_mag(d_mag), .reset(reset), .d(d));
@@ -219,7 +220,8 @@ module neat_fb_ch #(
 )(
   input  wire                  clk,     // gated: one pulse per bin
   input  wire                  reset,
-  input  wire signed [AIB-1:0] x,       // the bin's projected input (isolated: 0 outside the filter cycle)
+  input  wire [AIB-1:0]        x,       // the bin's projected input, two's complement (0 outside the filter cycle);
+                                        // declared unsigned for the same reason as acc above, read with $signed below
   output wire [4*FB-1:0]       f        // {LP, G3, G1, G0}
 );
   reg  signed [SB+K0-1:0] z0; reg signed [SB+K1-1:0] z1; reg signed [SB+K2-1:0] z2;

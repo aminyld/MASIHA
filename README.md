@@ -43,7 +43,7 @@ submitted entry is commit `2c44744` on `main`; the organisers list it as "in rev
 | filter-bank circuit | J.d'Arc's | J.d'Arc's, 4-bit input store, a clock gate per neuron | the same, half of the hidden weights zero | smallwave's, our input store, Akshobhya's adder |
 | test R², integer model | 0.7604 | 0.7628 | 0.7584 | **0.7626** |
 | cells after synthesis (Yosys) | 198 404 | 189 139 | 187 564 | 161 159 |
-| flip-flops | 39 485 | 35 645 | 35 645 | 26 597 |
+| flip-flops | 39 485 | 35 645 | 35 645 | 30 899 |
 | clock cycles per bin (indy_20160622_01 / indy_20160630_01, first 5000 test bins) | 90 / 72 | 90 / 73 | 90 / 73 | 74 / 60 |
 | our layout | hold time failed | 264 639 cells, 8.83 µW on the first 1000 test bins | none | running |
 
@@ -251,7 +251,7 @@ Synthesis with Yosys alone (sky130 high-density cells, flattened, no layout), as
 | J.d'Arc's design alone | 123 747 | 25 552 | 46 |
 | smallwave's SNN-FB | 211 401 | | 536 |
 | submitted version | 189 139 | 35 645 | 834 |
-| this version | 161 159 | 26 597 | 1 026 |
+| this version | 161 159 | 30 899 | 1 026 |
 
 The layout adds buffers for timing and the clock trees: the submitted version grew from 189 139 to 264 639 cells.
 By the same factor this version comes to about 225 000, against the limit of 300 000.

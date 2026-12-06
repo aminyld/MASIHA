@@ -16,7 +16,7 @@ Two decoders of different kinds receive the same events, and one read-out, fitte
 | test R², mean of the three sessions | 0.7447 (official) | 0.7383 (official) | **0.7628** |
 | cells after synthesis (Yosys, section 5.2) | 123 747 | | 189 139 |
 | cells after layout | 180 754 (official) | 162 388 (official) | 264 639 (our layout) |
-| average power | 6.37 µW (official) | 3.61 µW (official) | being measured |
+| average power | 6.37 µW (official) | 3.61 µW (official) | 8.83 µW (our layout, first 1000 test bins; about 8.5 µW estimated for the official window) |
 
 The accuracy of this design is that of its integer model, which the Verilog matches bit for bit (section 5.1). The
 official numbers come from the organisers' evaluations; for our first entry they confirmed our own (R² 0.7383,
@@ -27,8 +27,11 @@ official numbers come from the organisers' evaluations; for our first entry they
 *The routed core, 2.96 mm x 2.98 mm, sky130. Metal 1 blue, metal 2 violet, metal 3 teal, metal 4 orange, metal 5
 yellow. The two spiking networks are on the left, the filter-bank network on the right and at the bottom.*
 
-**Status, 5 December 2026, 23:45.** Pipeline, Verilog, simulation and our own layout are finished: 264 639 cells,
-no routing violations, setup and hold met at all nine corners (section 5.3). The power is being measured. The limits of the challenge are 300 000 cells and 10 µW.
+**Status, 6 December 2026.** Submitted: the organisers received commit `2c44744` on 5 December. The commits after it
+change the description only (the picture, the measured power, the notes of `submission.json`). Our own layout has
+264 639 cells, no routing violations, and meets setup and hold at all nine corners. Its average power is 8.83 µW on
+the first 1000 test bins of each session; we estimate about 8.5 µW for the official window of 5000 bins (section 5.3).
+The limits of the challenge are 300 000 cells and 10 µW.
 
 **Versions.** This is the third and most accurate version of the hybrid (sections 4.6 and 4.7): its filter-bank
 part stores the input projection with 4 bits per weight and has a clock gate per neuron, the read-out counts recent
@@ -197,9 +200,11 @@ circuit with a clock gate per neuron has to make):
 | hidden weights 0 and ±1 only | 0.7219 | 0.7508 | 1 687 |
 | features one bit coarser | 0.7352 | 0.7569 | 1 143 |
 
-What this buys in power is not measured: it needs a layout. The cycles per bin do not change, because a skipped
-neuron does not shorten the schedule; what is saved is the clocking and the adder activity of the skipped neurons,
-and the leakage of 3 840 flip-flops.
+What this buys in power cannot be read off directly, because there is no layout of the hybrid with the original
+filter-bank part. In this version's layout the filter-bank part draws 6.0 µW on the first 1000 test bins (section
+5.3); J.d'Arc's design draws 6.37 µW in its own layout over the official window. The cycles per bin do not change,
+because a skipped neuron does not shorten the schedule; what is saved is the clocking and the adder activity of the
+skipped neurons, and the leakage of 3 840 flip-flops.
 
 ### 4.7 What bounds the accuracy (5 December)
 
@@ -309,9 +314,31 @@ and `padring/render.py` of the first entry's repository. Of the 264 639 cells, 1
 module in the netlist: the 50 673 of the spiking part lie on the left (x below 1.5 mm), the 85 165 of the
 filter-bank part on the right and at the bottom.
 
-**Power** is being measured (the first 1000 test bins of each session, a fifth of the official window, as a first
-number). An estimate from the parts: 6.4 µW for the filter-bank network (official) plus about 1.2 µW for each
-spiking network (a third of our first entry), about 9 µW in all. That is close to the limit of 10 µW.
+**Power.** Measured with the challenge's `flow/measure.sh` on this layout (gate-level simulation with the delays of
+the layout, typical corner), on the first 1000 test bins of each session. That is a fifth of the official window of
+5000 bins, which would take about 14 hours per session on our computer.
+
+| session | events | clock cycles per bin | power | of it leakage | filter-bank part | spiking part | clock root |
+|---|---|---|---|---|---|---|---|
+| indy_20160622_01 | 10 670 | 97.4 | 10.23 µW | 0.99 µW | 6.81 µW | 2.96 µW | 0.52 µW |
+| indy_20160630_01 | 5 670 | 75.8 | 8.18 µW | 0.99 µW | 5.62 µW | 2.21 µW | 0.40 µW |
+| indy_20170131_02 | 3 704 | 72.7 | 8.09 µW | 0.99 µW | 5.61 µW | 2.15 µW | 0.39 µW |
+| **mean** | | | **8.83 µW** | 0.99 µW | 6.01 µW | 2.44 µW | 0.43 µW |
+
+Real time is met in the three windows: no overrun, and the longest latency is 23.2 µs. The delay annotation has
+no errors, and the outputs of the routed circuit equal those of the Verilog bin for bin, with the same output times.
+The limit of 10 µW applies to the mean of the three sessions (`RULES.md`), so the first session may lie above it.
+
+The official window should read lower. The first 1000 bins are busier than the 5000: 97.4, 75.8 and 72.7 clock cycles
+per bin against 90.1, 72.7 and 72.4. The dynamic energy per clock cycle is nearly the same in the sessions (379, 379
+and 391 pJ), so the cycle counts of the official window give an estimate: 9.5, 7.9 and 8.1 µW, 8.5 µW in the mean.
+For our first entry the organisers' number was 1.3 % below ours. Their measurement gives the official number.
+
+The three columns on the right split the power by part (`docs/power_split.py`, from the per-cell report of the same
+measurement). A cell belongs to the part whose name it or its nets carry, otherwise to the part of the nearest cell
+that has one; the root of the clock tree, up to the first clock gates, serves both parts. The filter-bank part has
+166 566 of the cells and the spiking part 97 952. The three columns add up to 0.05 µW more than the total, the
+difference between OpenSTA's per-cell report and its group table.
 
 ## 6. Comparison
 
@@ -320,17 +347,19 @@ spiking network (a third of our first entry), about 9 µW in all. That is close 
 | baseline of the organisers | 0.7259 | | 5.99 µW |
 | MASIHA, first entry (official) | 0.7383 | 162 388 | 3.61 µW |
 | J.d'Arc GamAM-MLP (official) | 0.7447 | 180 754 | 6.37 µW |
-| this design | 0.7628 | 264 639 (our layout) | about 9 µW (estimate), being measured |
+| this design | 0.7628 | 264 639 (our layout) | 8.83 µW (our layout, first 1000 test bins) |
 
-The hybrid buys 0.018 of R² over the record with about half as many cells again and, by the estimate, about 40 % more
-power. It is a design for the accuracy criterion; the first entry remains our low-power design.
+The hybrid buys 0.018 of R² over the record with about half as many cells again and about a third more power (by the
+estimate of 8.5 µW for the official window; 39 % more on the first 1000 bins). It is a design for the accuracy
+criterion; the first entry remains our low-power design.
 
 ## 7. Conclusion
 
 Two small decoders of different kinds under one read-out are more accurate than either, and more accurate than a
 larger decoder of one kind: three of our spiking networks score 0.7383, the filter-bank network 0.7448, the
 filter-bank network with two of the spiking networks 0.7628. The parts were not retrained for each other; training
-one on the other's error made the result worse. The cell limit, not the power limit, decided how many networks fit.
+one on the other's error made the result worse. Both limits bound the design: a third spiking network would add
+about 49 000 cells and 1.2 µW, which exceeds the cell limit and reaches the power limit.
 
 ## Reproducing
 
@@ -359,6 +388,7 @@ The first command needs Python with PyTorch and NumPy. The second compares a sim
 | `pipeline/hybrid_model.py` | the integer reference of the whole decoder and the comparison with a simulation |
 | `models/` | the trained networks and integer models of this repository's `rtl/gen/` |
 | `docs/masiha_v2_core_sky130.png` | picture of the routed core (section 5.3); not part of the circuit or the pipeline |
+| `docs/power_split.py` | the split of a power measurement by part (section 5.3); uses the challenge's `flow/tools` |
 
 ## Licence and credit
 

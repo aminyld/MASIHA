@@ -9,9 +9,9 @@
 // the names. smallwave credit J.d'Arc's GamAM-MLP (Apache-2.0) for the filter bank before a power-of-two network and
 // for the change-only updates. The adder of the neuron (neat_fb_nrn_cone, a netlist of 118 cells under NEAT_SYNTH)
 // is the one of Akshobhya's entry "SNN-FB, lower power" (Apache-2.0), also unchanged but for the names. Ours:
-//   * the input matrix is loaded per session (4 bits per weight, 80 bits per input channel, in flip-flops behind one
-//     clock gate per channel) and read through a multiplexer by the event's channel; theirs is fixed logic, the same
-//     for the three sessions. The network that runs here is the one of pipeline/fb_train.py, which has one input
+//   * the input matrix is loaded per session (4 bits per weight, 80 bits per input channel, in flip-flops with an
+//     enable on one configuration clock) and read through a multiplexer by the event's channel; theirs is fixed
+//     logic, the same for the three sessions. The network that runs here is the one of pipeline/fb_train.py, which has one input
 //     matrix per session;
 //   * the module is a decoder part of its own, with the interface of rtl/neat_snn.v: it takes the configuration
 //     words of its address range, accepts an event only when the other part accepts it too (ev_ok), keeps its own
@@ -316,21 +316,20 @@ module neat_fb #(
   `NEAT_FB_ICG(u_icg_core, clk, en_q, core_clk)
 
   // ------------------------------------------------ configuration: the input matrix and the read-out bytes
-  // All of it sits behind one clock gate that runs only while configuration words arrive. Other addresses are ignored.
-  //   Input matrix: one register of P*WB bits per channel behind one clock gate per row. The image carries a row in
-  //   WPR = 3 words, which the testbench sends with ascending addresses: the first words of a row wait in a shift
-  //   register, and the row is written when its last word is on the port. The shift register stands still in that
-  //   cycle, so the row never takes a value that is changing. (Earlier every word had its own clock gate; the 288
-  //   small clock trees and a one-hot read-out made this store the place where the global router did not finish.)
-  //   Read-out bytes: one register and one clock gate per word.
+  // All of it is clocked by one gated clock that runs only while configuration words arrive, and every register has
+  // an enable. Other addresses are ignored.
+  //   Input matrix: one register of P*WB bits per channel. The image carries a row in WPR = 3 words, which the
+  //   testbench sends with ascending addresses: the first words of a row wait in a shift register, and the row is
+  //   written when its last word is on the port. The shift register stands still in that cycle.
+  //   Read-out bytes: one register per word.
+  // (Until the first layouts of this version every word had its own clock gate. The 360 small clock trees and a
+  // one-hot read-out of the rows made this store the place where the global router needed hours.)
   assign cfg_ready = 1'b1;
   wire wr_clk;
   `NEAT_FB_ICG(u_icg_wr, clk, cfg_valid, wr_clk)
   wire [NIN-1:0] row_we;                              // the word on the port is the last word of row r
-  wire stg_clk;
-  `NEAT_FB_ICG(u_icg_stg, wr_clk, ~(|row_we), stg_clk)
   reg  [32*(WPR-1)-1:0] stg;                          // the words before the one on the port, newest in the low bits
-  always @(posedge stg_clk) stg <= {stg, cfg_data};   // keeps the low 32 * (WPR - 1) bits
+  always @(posedge wr_clk) if (~(|row_we)) stg <= {stg, cfg_data};   // keeps the low 32 * (WPR - 1) bits
   wire [32*WPR-1:0] row_d;                            // a row as the image holds it: word 0 in the low bits
   genvar gs;
   generate for (gs = 0; gs < WPR - 1; gs = gs + 1) begin : g_rd
@@ -341,11 +340,9 @@ module neat_fb #(
   genvar ga;
   generate for (ga = 0; ga < 128; ga = ga + 1) begin : g_row
     if (ga < NIN) begin : g_r
-      wire rclk;
       assign row_we[ga] = (cfg_addr == WPR * ga + WPR - 1);
-      `NEAT_FB_ICG(u_icg_r, wr_clk, row_we[ga], rclk)
       reg [P*WB-1:0] rq;
-      always @(posedge rclk) rq <= row_d[P*WB-1:0];
+      always @(posedge wr_clk) if (row_we[ga]) rq <= row_d[P*WB-1:0];
       assign row_q[ga] = rq;
     end else begin : g_z
       assign row_q[ga] = {(P*WB){1'b0}};
@@ -353,10 +350,8 @@ module neat_fb #(
   end endgenerate
   wire [32*NRO-1:0] cfg_ro;
   generate for (ga = 0; ga < NRO; ga = ga + 1) begin : g_cw
-    wire wclk;
-    `NEAT_FB_ICG(u_icg_w, wr_clk, (cfg_addr == NWI + ga), wclk)
     reg [31:0] wq;
-    always @(posedge wclk) wq <= cfg_data;
+    always @(posedge wr_clk) if (cfg_addr == NWI + ga) wq <= cfg_data;
     assign cfg_ro[32*ga +: 32] = wq;
   end endgenerate
   wire [H2*48-1:0] ro_w = cfg_ro[0 +: H2*48];         // neuron k: {w5y, w5x, w3y, w3x, w0y, w0x}

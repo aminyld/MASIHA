@@ -11,7 +11,7 @@
   "rtl/neat_clkgate.v"
  ],
  "clock_period_ns": 200,
- "utilisation_pct": 20,
+ "utilisation_pct": 25,
  "pipeline": {
   "train": "pipeline/run_pipeline.sh train {data_dir}",
   "generate": "pipeline/run_pipeline.sh generate {session}"

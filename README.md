@@ -45,7 +45,7 @@ published their evaluations.
 violet, metal 3 teal, metal 4 orange, metal 5 yellow. The two spiking networks are on the left, the filter-bank
 network on the right and at the bottom.*
 
-**Status, 6 December 2026, 20:00.** Pipeline, integer model and Verilog of the fourth version are finished. Its
+**Status, 6 December 2026, 20:10.** Pipeline, integer model and Verilog of the fourth version are finished. Its
 layout at 25 % utilisation was started on 6 December; its power is measured after that. The layout of the third
 version was stopped for it. Our second entry is commit `2c44744` (branch `entry-2`); the organisers list it as "in
 review".
@@ -269,12 +269,13 @@ What we checked:
   simulation of the first 125 test bins of indy_20160622_01.
 - Without input the decoder says nothing: on 5000 bins without events the integer model's R² is -0.002, -0.000
   and -0.001, and the filter-bank part's output is zero.
+- A run of the whole pipeline from the data in a clean copy (`pipeline/run_pipeline.sh all`, 17 minutes on one core
+  of an Intel Xeon) reproduced every file of `rtl/gen/`, the affine read-outs and the integer models of this
+  repository.
 - `evaluate/subm.py --check` accepts the repository.
 
 Not done: the Verilog on the whole test blocks (the scores above are the integer model's) and the synthesis view
-with LibreLane's Yosys. A run of the whole pipeline from the data in a clean copy reproduced every generated file of
-the third version; for this version the training is unchanged, and the fit of the read-out and the generation of
-the files were run again.
+with LibreLane's Yosys.
 
 ### 5.2 Size
 

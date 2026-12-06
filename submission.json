@@ -1,53 +1,56 @@
 {
  "team": "MASIHA",
- "design": "sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron",
- "category": "one netlist: hardwired weights + flip-flops",
+ "design": "hybrid: filter-bank network with a dead-band on a lean circuit + 2 sparse SNNs",
+ "category": "one netlist: hardwired weights + flip-flops, no SRAM",
  "rtl": [
   "rtl/neat_decoder.v",
+  "rtl/neat_fb.v",
+  "rtl/neat_snn.v",
   "rtl/neat_neuron.v",
+  "rtl/neat_hold.v",
   "rtl/neat_clkgate.v"
  ],
  "clock_period_ns": 200,
- "utilisation_pct": 20,
+ "utilisation_pct": 25,
  "pipeline": {
   "train": "pipeline/run_pipeline.sh train {data_dir}",
   "generate": "pipeline/run_pipeline.sh generate {session}"
  },
- "notes": "Built on the baseline of the organisers (Apache-2.0). Three members of 96 neurons trained for 3000 steps; hidden weights on a grid of 16 with three quarters of them zero; one clock gate per neuron, so that a membrane is clocked only when it changes; read-out weights of 12 bits. Placed and routed by us with the challenge's flow, but with newer tool versions than the pinned ones: 3.66 µW on average (README).",
+ "notes": "Two decoders of different kinds see the same events and add their outputs under one jointly fitted read-out (pipeline/hybrid_export.py). rtl/neat_fb.v is built on the filter-bank circuit rtl/hyb_fb.v of smallwave's entry SNN-FB and uses the neuron adder of Akshobhya's entry 'SNN-FB, lower power' (both Apache-2.0; the header of the file lists what is whose). Ours in it: the input matrix loaded per session (4 bits per weight), a dead-band on the features of the two fast filter stages (a feature is sent to the first layer only when it has moved two steps from the value the layer holds), the decoder-part interface with its own clock gating, and the registered high-passed output. The network that runs on it is the one of J.d'Arc's GamAM-MLP training (pipeline/fb_train.py, Apache-2.0), unchanged from our earlier submission: the two filter-bank circuits compute nearly the same arithmetic, and the read-out is fitted to the new one. rtl/neat_snn.v is the decoder of our first entry with two of its three networks. README.md says what was taken and what was changed. Own numbers: test R² 0.7625 from the integer model, which the Verilog matches on the first 5000 test bins of each session; the layout and the power measurement of this version were not finished when this was written (README, section 5.3).",
  "sessions": {
   "indy_20160622_01": {
    "affine": {
     "x": [
-     2.7832362e-05,
-     7.628229e-06
+     6.7065768e-05,
+     9.5240502e-05
     ],
     "y": [
-     2.7257356e-05,
-     -6.9721149e-05
+     1.8257143e-05,
+     -4.0440139e-05
     ]
    }
   },
   "indy_20160630_01": {
    "affine": {
     "x": [
-     0.000189982934,
-     -0.000594497846
+     5.5078016e-05,
+     -0.000317231135
     ],
     "y": [
-     0.000280853521,
-     -0.00025050865
+     5.6321613e-05,
+     -7.066414e-05
     ]
    }
   },
   "indy_20170131_02": {
    "affine": {
     "x": [
-     4.7508715e-05,
-     -0.000319652573
+     7.8480861e-05,
+     -0.000130581472
     ],
     "y": [
-     4.7885673e-05,
-     4.4585337e-05
+     2.9510537e-05,
+     8.9523208e-05
     ]
    }
   }

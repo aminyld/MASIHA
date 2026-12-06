@@ -29,8 +29,8 @@ others are kept as they were:
 
 | design | where | state |
 |---|---|---|
-| first entry: three sparse spiking networks | tag `entry-1` (commit `c5b35c0`), branch `v1` | evaluated by the organisers: R² 0.7383, 3.61 µW, 162 388 cells, eligible, no record |
-| second entry: the hybrid on J.d'Arc's filter-bank circuit | tag `entry-2` (commit `2c44744`), branch `v2` (the same circuit, with the picture and the measured power) | submitted from the repository [MASIHA_v2](https://github.com/aminyld/MASIHA_v2), where that commit stays; in review |
+| first entry: three sparse spiking networks | branch `entry-1` (commit `c5b35c0`; `v1` is the same commit) | evaluated by the organisers: R² 0.7383, 3.61 µW, 162 388 cells, eligible, no record |
+| second entry: the hybrid on J.d'Arc's filter-bank circuit | branch `entry-2` (commit `2c44744`); branch `v2` is the same circuit with the picture and the measured power | submitted from the repository [MASIHA_v2](https://github.com/aminyld/MASIHA_v2), where that commit stays; in review |
 | the second entry with half of the hidden weights zero | branch `v2-low-power` | not submitted |
 | third version: the filter-bank network on smallwave's circuit | branch `v3` | not submitted; superseded by the fourth |
 | fourth version: the third with a dead-band on the fast features | `main` | this description |
@@ -47,7 +47,7 @@ network on the right and at the bottom.*
 
 **Status, 6 December 2026, 20:00.** Pipeline, integer model and Verilog of the fourth version are finished. Its
 layout at 25 % utilisation was started on 6 December; its power is measured after that. The layout of the third
-version was stopped for it. Our submitted entry is commit `2c44744` (tag `entry-2`); the organisers list it as "in
+version was stopped for it. Our second entry is commit `2c44744` (branch `entry-2`); the organisers list it as "in
 review".
 
 **Versions.**
@@ -327,7 +327,7 @@ comparison only.
 | with the dead-band on the fast features (this version) | 67.3 | 7.42 nJ | -43 % |
 
 The leakage of the netlist falls from 0.66 to 0.58 µW. This window starts at reset, where the filter bank is busier
-than later. If the layout scales the netlist of this version as it scaled the submitted one, the power over the
+than later. If the layout scales the netlist of this version as it scaled that of the second entry, the power over the
 official window is 5.0 to 5.5 µW (6.2 to 6.5 µW for the third version). The layout decides.
 
 **This version: layout.** The layout of this version at 25 % utilisation was started on 6 December; results follow

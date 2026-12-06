@@ -26,6 +26,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_rtl  # noqa: E402
+import fbs_int as FI  # noqa: E402
 
 
 
@@ -99,7 +100,8 @@ def main():
     assert np.abs(Win).max() <= 7, "the circuit stores 4 bits per weight of the input matrix"
     assert np.abs(V).max() <= 127 and V.shape == (3, meta["H2"], 2)
     cfg_fb = (f"`define NEAT_FB_H1 {meta['H1']}\n`define NEAT_FB_H2 {meta['H2']}\n`define NEAT_FB_S0 {S[0]}\n"
-              f"`define NEAT_FB_S3 {S[1]}\n`define NEAT_FB_S5 {S[2]}\n`define NEAT_FB_KHP {meta['khp']}\n")
+              f"`define NEAT_FB_S3 {S[1]}\n`define NEAT_FB_S5 {S[2]}\n`define NEAT_FB_KHP {meta['khp']}\n"
+              + "".join(f"`define NEAT_FB_DB{b} {n}\n" for b, n in enumerate(FI.DB)))
     words = fb_image(Win, V)
     # ---- joined
     a.out.mkdir(parents=True, exist_ok=True)

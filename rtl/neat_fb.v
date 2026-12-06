@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-`include "neat_config.vh"       // generated: NEAT_FB_H1, NEAT_FB_H2, NEAT_FB_S0, NEAT_FB_S3, NEAT_FB_S5, NEAT_FB_KHP
+`include "neat_config.vh"       // generated: NEAT_FB_H1, NEAT_FB_H2, NEAT_FB_S0, NEAT_FB_S3, NEAT_FB_S5, NEAT_FB_KHP, NEAT_FB_DB0..3
 // neat_fb: the filter-bank part of the hybrid decoder. A filter bank before a small network with power-of-two
 // weights (96 -> 20 sums -> 80 filter features -> 96 -> 48, ReLU), with its own read-out and high-pass.
 //
@@ -16,7 +16,10 @@
 //   * the module is a decoder part of its own, with the interface of rtl/neat_snn.v: it takes the configuration
 //     words of its address range, accepts an event only when the other part accepts it too (ev_ok), keeps its own
 //     core clock gate and clock request, and ends a bin with one out_valid cycle;
-//   * its read-out has its own high-pass, so that rtl/neat_decoder.v can add the outputs of the two parts.
+//   * its read-out has its own high-pass, so that rtl/neat_decoder.v can add the outputs of the two parts;
+//   * a dead-band on the features of the two fast filter stages: a change of one step is not sent to layer 1, it
+//     waits until the feature has moved two steps from the value layer 1 holds (DB0..DB3 below). Theirs sends
+//     every change.
 // The integer model is pipeline/fbs_int.py.
 //
 // Per bin (all integer):
@@ -24,7 +27,8 @@
 //   tick:    one cycle: every stage i of every channel: z += in - (z >>> K); S = z >>> K
 //            (stage 0 and the slow stage 4 take x = acc << XS; stage i takes the new S of stage i-1); acc = 0
 //            features f = sat8(round(S >> m)) of stages 0, 1, 3 and 4  -> 4 P features, index q * P + c
-//   L1:      for every feature whose value changed (f != ft): a1[k] += W1[j][k] * (f[j] - ft[j]); then ft = f
+//   L1:      for every feature that is sent (|f - ft| >= its block's dead-band; ft: the value last sent):
+//            a1[k] += W1[j][k] * (f[j] - ft[j]); then ft[j] = f[j]
 //   L2:      h1 = clamp((a1 + 8) >> 4, 0, 127); for every h1 that changed: a2 += W2 * dh1; then h1o = h1
 //   out:     h2 likewise; for every changed h2: u[t][axis] += w_ro[t][k][axis] * dh2  (t = taps 0, 3, 5)
 //            Z3 += u3 - (Z3>>>3), Z5 += u5 - (Z5>>>5);  y = (u0>>>S0) + (Z3>>>S3) + (Z5>>>S5)
@@ -258,7 +262,9 @@ module neat_fb #(
   parameter integer AW1 = 16, AW2 = 16, HS = 4, HB = 7,
   parameter integer UB = 24, RK3 = 3, RK5 = 5,
   parameter integer S0 = `NEAT_FB_S0, S3 = `NEAT_FB_S3, S5 = `NEAT_FB_S5,
-  parameter integer HP = `NEAT_FB_KHP                 // output high-pass shift (0: none)
+  parameter integer HP = `NEAT_FB_KHP,                // output high-pass shift (0: none)
+  parameter integer DB0 = `NEAT_FB_DB0, DB1 = `NEAT_FB_DB1,   // dead-bands of the feature blocks G0, G1, G3, LP:
+  parameter integer DB2 = `NEAT_FB_DB2, DB3 = `NEAT_FB_DB3    // the smallest change of a feature that is sent to layer 1
 )(
   input  wire        clk,
   input  wire        reset,       // synchronous, active high
@@ -371,15 +377,28 @@ module neat_fb #(
     assign fq[FB*(2*P+gc) +: FB] = f4[2*FB +: FB];
     assign fq[FB*(3*P+gc) +: FB] = f4[3*FB +: FB];
   end endgenerate
-  // the last sent features (what L1 holds): committed once per bin, in F_CM1
+  // the last sent features (what L1 holds): committed once per bin, in F_CM1.
+  // Ours: a dead-band per feature block (DB0..DB3, in the order G0, G1, G3, LP). A feature of a block with dead-band
+  // n > 1 is sent only when it differs from the last sent value by n or more, and only then is the sent value
+  // replaced; with n = 1 every change is sent, as in smallwave's circuit. nz_f does not change between F_LD1, where the
+  // pending mask takes it, and F_CM1, where ft takes the sent features: fq and ft are both constant in between.
   wire ft_clk;
   `NEAT_FB_ICG(u_icg_ft, core_clk, reset | (st == F_CM1), ft_clk)
   reg  [FB*F-1:0] ft;
-  always @(posedge ft_clk) ft <= reset ? {FB*F{1'b0}} : fq;
+  wire [FB*F-1:0] ft_d;
+  always @(posedge ft_clk) ft <= reset ? {FB*F{1'b0}} : ft_d;
   wire [F-1:0] nz_f;
   genvar gj;
   generate for (gj = 0; gj < F; gj = gj + 1) begin : g_nzf
-    assign nz_f[gj] = (fq[FB*gj +: FB] != ft[FB*gj +: FB]);
+    localparam integer DBN = (gj < P) ? DB0 : (gj < 2 * P) ? DB1 : (gj < 3 * P) ? DB2 : DB3;
+    if (DBN > 1) begin : g_db
+      wire signed [FB:0] dj = $signed({fq[FB*gj+FB-1], fq[FB*gj +: FB]}) - $signed({ft[FB*gj+FB-1], ft[FB*gj +: FB]});
+      assign nz_f[gj] = (dj >= DBN) | (dj <= -DBN);
+      assign ft_d[FB*gj +: FB] = nz_f[gj] ? fq[FB*gj +: FB] : ft[FB*gj +: FB];
+    end else begin : g_all
+      assign nz_f[gj] = (fq[FB*gj +: FB] != ft[FB*gj +: FB]);
+      assign ft_d[FB*gj +: FB] = fq[FB*gj +: FB];
+    end
   end endgenerate
 
   // ------------------------------------------------ shared pending mask, lowest first (6 blocks of 16, gated)

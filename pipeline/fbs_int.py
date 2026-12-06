@@ -10,7 +10,10 @@ Per 4 ms bin, in order:
  2 filters  Z_j += in_j - (Z_j >> k_j);  S_j = Z_j >> k_j    (leaky average in gain form: the remainder is carried)
             in_1 = d << 8, in_2 = S_1, in_3 = S_2, in_4 = S_3  (cascade, k = 3, 4, 5, 6); slow: in_5 = d << 8, k = 8
  3 features f = clip((S_j + 2^(m_j - 1)) >> m_j, -128, 127),  m_j = q_j, from S_1, S_2, S_4, S_5, q = 8, 7, 7, 6
- 4 layer 1  a1 = f @ W1   (W1 in {0, +-1, +-2, +-4});  h1 = clip((a1 + 8) >> 4, 0, 127)
+   sent     g = f where |f - g| >= DB_j, else g stays (g: the value last sent to layer 1, 0 after reset). DB_j = 2 for
+            the features of the two fast stages S_1 and S_2: a change of one step is not sent, it waits until the
+            feature has moved two steps from what layer 1 holds. DB_j = 1 (every change is sent) for S_4 and S_5.
+ 4 layer 1  a1 = g @ W1   (W1 in {0, +-1, +-2, +-4});  h1 = clip((a1 + 8) >> 4, 0, 127)
  5 layer 2  a2 = h1 @ W2  (same weight set);           h2 = clip((a2 + 8) >> 4, 0, 127)
  6 read-out u_t = h2 @ V_t for the taps t = 0, 3, 5 (V: 8-bit weights of the session);
             Z3 += u_3 - (Z3 >> 3);  Z5 += u_5 - (Z5 >> 5);  y = (u_0 >> S0) + (Z3 >> S3) + (Z5 >> S5)
@@ -22,6 +25,7 @@ K = (3, 4, 5, 6, 8)        # leak shifts of the four cascaded stages and of the 
 QS = (8, 7, 7, 6)          # feature scales
 TAPS = (0, 1, 3, 4)        # the stages whose outputs are features
 F_BITS = 8
+DB = (2, 2, 1, 1)          # dead-band of the feature blocks, in the order of TAPS: the smallest change that is sent
 RK = (3, 5)                # leak shifts of the two read-out integrators
 
 
@@ -57,6 +61,18 @@ def features(S):
     return np.concatenate(out, 1), clips
 
 
+def sent(f, db=DB):
+    """f (T, 4C) -> g (T, 4C): the features as layer 1 holds them. A feature of a block with dead-band n > 1 is sent
+    only when it differs from the last sent value by n or more; the others are sent whenever they change."""
+    C = f.shape[1] // len(db); g = f.copy()
+    for b, n in enumerate(db):
+        if n > 1:
+            v = f[:, b * C:(b + 1) * C]; o = g[:, b * C:(b + 1) * C]; s = np.zeros(C, np.int64)
+            for t in range(len(v)):
+                x = v[t]; s = np.where(np.abs(x - s) >= n, x, s); o[t] = s
+    return g
+
+
 def layer(x, W):
     a = imm(x, W)
     return np.clip((a + 8) >> 4, 0, 127), a
@@ -64,9 +80,9 @@ def layer(x, W):
 
 def replay(spikes, Win, W1, W2, stats=None):
     """The hidden layer 2 (T, H2) for the binary spikes (T, 96), from reset. stats (a dict) receives the largest
-    values of the registers and the number of values that change per bin."""
+    values of the registers and the number of values that change per bin (features: the number that is sent)."""
     x = np.asarray(spikes) > 0
-    d = imm(x, Win); S = filters(d); f, fc = features(S)
+    d = imm(x, Win); S = filters(d); f, fc = features(S); f = sent(f)
     h1, a1 = layer(f, W1); h2, a2 = layer(h1, W2)
     if stats is not None:
         ch = lambda v: float((v[1:] != v[:-1]).sum(1).mean()) if len(v) > 1 else 0.0

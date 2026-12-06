@@ -19,4 +19,8 @@
 `define NEAT_FB_S3 1
 `define NEAT_FB_S5 2
 `define NEAT_FB_KHP 11
+`define NEAT_FB_DB0 2
+`define NEAT_FB_DB1 2
+`define NEAT_FB_DB2 1
+`define NEAT_FB_DB3 1
 `endif

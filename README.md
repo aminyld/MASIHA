@@ -20,7 +20,7 @@ thirds of the first layer's updates and costs 0.0001 of R².
 | | smallwave SNN-FB | Akshobhya SNN-FB, lower power | our second entry | this version |
 |---|---|---|---|---|
 | test R², mean of the three sessions | 0.7614 (their README) | 0.7614 (the same outputs) | 0.7628 | **0.7625** |
-| cells after synthesis (Yosys, section 5.2) | 211 401 | | 189 139 | 162 690 |
+| cells after synthesis (Yosys, section 5.2) | 211 401 | | 189 139 | 162 027 |
 | cells after layout | 280 977 (Akshobhya's layout) | 271 643 (their layout) | 264 639 (our layout) | layout running |
 | average power | 8.69 µW (Akshobhya's measurement) | 7.56 µW (their measurement) | 8.83 µW (our layout, first 1000 test bins; about 8.5 µW for the official window) | to be measured; 43 % less switching energy than our second entry in a comparison of the netlists (section 5.3) |
 
@@ -45,10 +45,11 @@ published their evaluations.
 violet, metal 3 teal, metal 4 orange, metal 5 yellow. The two spiking networks are on the left, the filter-bank
 network on the right and at the bottom.*
 
-**Status, 6 December 2026, 21:20.** Pipeline, integer model and Verilog of the fourth version are finished. A layout
-at 25 % utilisation did not route (section 5.3); the layout at 20 % was started on 6 December at 21:20, and its
-power is measured after that. Our second entry is commit `2c44744` (branch `entry-2`); the organisers list it as
-"in review".
+**Status, 7 December 2026, 00:20.** Pipeline, integer model and Verilog of the fourth version are finished. Two layouts
+with the first form of its configuration store were stopped: at 25 % utilisation the global router did not finish,
+at 20 % it did, but needed hours in the steps after it (section 5.3). The store was rebuilt without changing what
+the circuit computes, and the layout at 20 % was started on 7 December 2026 at 00:09; its power is measured
+after that. Our second entry is commit `2c44744` (branch `entry-2`); the organisers list it as "in review".
 
 **Versions.**
 
@@ -56,8 +57,8 @@ power is measured after that. Our second entry is commit `2c44744` (branch `entr
 |---|---|---|---|---|---|
 | filter-bank circuit | J.d'Arc's | J.d'Arc's, 4-bit input store, a clock gate per neuron | the same, half of the hidden weights zero | smallwave's, our input store, Akshobhya's adder | the same, with a dead-band on the fast features |
 | test R², integer model | 0.7604 | 0.7628 | 0.7584 | 0.7626 | **0.7625** |
-| cells after synthesis (Yosys) | 198 404 | 189 139 | 187 564 | 161 159 | 162 690 |
-| flip-flops | 39 485 | 35 645 | 35 645 | 30 899 | 30 899 |
+| cells after synthesis (Yosys) | 198 404 | 189 139 | 187 564 | 161 159 | 162 027 |
+| flip-flops | 39 485 | 35 645 | 35 645 | 30 899 | 30 948 |
 | clock cycles per bin (indy_20160622_01 / indy_20160630_01, first 5000 test bins) | 90 / 72 | 90 / 73 | 90 / 73 | 74 / 60 | 62 / 48 |
 | our layout | hold time failed | 264 639 cells, 8.83 µW on the first 1000 test bins | none | stopped for the fourth version | running |
 
@@ -158,10 +159,12 @@ integrators. Taken from Akshobhya's `rtl/hyb_fb.v`: the adder of the neuron as a
 
 Ours:
 
-- **The input matrix per session.** 96 rows of 20 weights with 4 bits each, in 7 680 flip-flops behind one clock
-  gate per configuration word. An event's channel is registered as two one-hot codes; their row line selects the
-  stored row, so only the lines and bits of the selected row switch. In SNN-FB the input matrix is fixed logic, the
-  same for the three sessions.
+- **The input matrix per session.** 96 rows of 20 weights with 4 bits each, in 7 680 flip-flops with an enable, on
+  one clock that runs only while the image is loaded. The image carries a row in three words: the first two wait in
+  a shift register, and the row is written when the third is on the port. An event's channel is registered and
+  selects the stored row through a multiplexer, as in our second entry. In SNN-FB the input matrix is fixed logic,
+  the same for the three sessions. (The first form of this store had one clock gate per configuration word and a
+  one-hot read-out of the rows. It computed the same, but the global router needed hours there, section 5.3.)
 - **A decoder part of its own.** The module has the interface of `rtl/neat_snn.v`: its own configuration words, its
   own core clock gate and clock request, the input `ev_ok` (an event is taken only when the other part takes it
   too), a latch for a tick that arrives while its clock is stopped, and delay cells behind the two registers on the
@@ -263,7 +266,7 @@ Test R² of the integer model (`pipeline/hybrid_model.py`), read-out fitted on t
 What we checked:
 
 - The Verilog equals the integer model. `tb/run_rtl.sh` on the first 5000 bins of the three test blocks
-  (`test_w5000.hex`): 0 bins differ, every bin in time, 62, 48 and 49 clock cycles per bin, the output
+  (`test_w5000.hex`), repeated after the store was rebuilt: 0 bins differ, every bin in time, 62, 48 and 49 clock cycles per bin, the output
   19 µs after the tick at most at the 5 MHz clock.
 - The synthesised netlist (Yosys, with Akshobhya's adder netlist) equals the integer model in a gate-level
   simulation of the first 125 test bins of indy_20160622_01.
@@ -287,10 +290,10 @@ Synthesis with Yosys alone (sky130 high-density cells, flattened, no layout), as
 | smallwave's SNN-FB | 211 401 | | 536 |
 | second entry | 189 139 | 35 645 | 834 |
 | third version | 161 159 | 30 899 | 1 026 |
-| this version | 162 690 | 30 899 | 1 026 |
+| this version | 162 027 | 30 948 | 666 |
 
 The layout adds buffers for timing and the clock trees: the second entry grew from 189 139 to 264 639 cells.
-By the same factor this version comes to about 228 000, against the limit of 300 000.
+By the same factor this version comes to about 227 000, against the limit of 300 000.
 
 ### 5.3 Layout and power
 
@@ -325,23 +328,34 @@ comparison only.
 | second entry | 94.1 | 13.08 nJ | |
 | the filter-bank part on smallwave's circuit with our input store | 78.8 | 10.12 nJ | -23 % |
 | with Akshobhya's neuron adder (third version) | 78.8 | 9.44 nJ | -28 % |
-| with the dead-band on the fast features (this version) | 67.3 | 7.42 nJ | -43 % |
+| with the dead-band on the fast features | 67.3 | 7.42 nJ | -43 % |
+| with the rebuilt configuration store (this version) | 67.3 | 7.41 nJ | -43 % |
 
 The leakage of the netlist falls from 0.66 to 0.58 µW. This window starts at reset, where the filter bank is busier
 than later. If the layout scales the netlist of this version as it scaled that of the second entry, the power over the
 official window is 5.0 to 5.5 µW (6.2 to 6.5 µW for the third version). The layout decides.
 
-**This version: layout.** We declare 20 % utilisation. A layout at 25 % (die 2.44 mm x 2.45 mm) passed placement,
-clock tree synthesis and timing repair (207 863 cells without tap cells, hold slack 0.28 ns), and then the global
-router stopped making progress: 49 of its 50 congestion iterations ran in six minutes, and nothing more in the next
-forty, where the second entry at 20 % had needed six minutes in all. We stopped it. The layout at 20 % was started
-on 6 December at 21:20; results follow here.
+**This version: layout.** We declare 20 % utilisation. The layout of this version was started on
+7 December 2026 at 00:09; results follow here.
 
-Two things were seen in the layout of the third version, also at 25 %, before it was stopped for this version. Its
-first run stopped after synthesis: the two modules that keep their hierarchy had signed ports, which the timing
-tool's netlist reader does not accept; they are declared unsigned now. In its second run, clock tree synthesis left
-a clock gate without its clock, a known OpenROAD problem that the challenge's flow answers by repeating the run with
-the clock gates fixed in place. This version's run passed that check.
+What the layouts before it showed, all with the first form of the configuration store (one clock gate per word, 360
+small clock trees, a one-hot read-out of the rows):
+
+- At 25 % (die 2.44 mm x 2.45 mm; 207 863 cells without tap cells and hold slack 0.28 ns after the clock tree) the
+  global router ran 49 of its 50 congestion iterations in six minutes, took the non-default routing rule from 16
+  clock nets of the store, and wrote nothing more in forty minutes. We stopped it. The third version behaved the
+  same at 25 %.
+- At 20 % (die 2.72 mm x 2.73 mm, 209 014 cells without tap cells) global routing ended without overflow after 27
+  minutes and three rounds of iterations (metal 1 at 41 %, metal 2 at 45 %), where the second entry had needed six
+  minutes. The repair step after it routes again; there a single iteration ran for more than half an hour. The
+  challenge's flow stops a run when global routing and the repair after it take more than eight hours, and this
+  run was on its way there. We stopped it after more than two hours in these steps and rebuilt the store.
+
+Two more things were seen in the layout of the third version. Its first run stopped after synthesis: the two
+modules that keep their hierarchy had signed ports, which the timing tool's netlist reader does not accept; they
+are declared unsigned now. In its second run, clock tree synthesis left a clock gate without its clock, a known
+OpenROAD problem that the challenge's flow answers by repeating the run with the clock gates fixed in place. The
+runs of this version passed that check.
 
 ## 6. Comparison
 

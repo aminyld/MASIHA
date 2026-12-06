@@ -13,18 +13,10 @@
 `define NEAT_K2(r) ((r) < 1 ? 4 : 8)
 `define NEAT_S2(r) ((r) < 1 ? 0 : 2)
 // the filter-bank part
-`define NEAT_FB_H1  96
-`define NEAT_FB_H2  48
-`define NEAT_FB_K0  3
-`define NEAT_FB_K1  4
-`define NEAT_FB_K2  5
-`define NEAT_FB_K3  6
-`define NEAT_FB_K4  8
-`define NEAT_FB_Q0  8
-`define NEAT_FB_Q1  7
-`define NEAT_FB_Q2  7
-`define NEAT_FB_Q3  6
-`define NEAT_FB_RK3 3
-`define NEAT_FB_RK5 5
+`define NEAT_FB_H1 96
+`define NEAT_FB_H2 48
+`define NEAT_FB_S0 0
+`define NEAT_FB_S3 2
+`define NEAT_FB_S5 2
 `define NEAT_FB_KHP 11
 `endif

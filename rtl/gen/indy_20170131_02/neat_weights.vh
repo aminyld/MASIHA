@@ -24357,13744 +24357,11421 @@ module neat_rom (input wire [23:0] ra, input wire [31:0] rb, output wire [1535:0
   neat_rom_col_191 u_col_191 (ca[23:12], cb[31:16], w[1535:1528]);
 endmodule
 // ---------------------------------------------------------------- the filter-bank part
-// Auto-generated lossless delta-event PoT3 ROM+MAC units
-(* keep_hierarchy *)
-module neat_l1_nrn_0 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd3;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd6;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd6;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd3;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd5;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd6;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd7;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd6;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd6;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd6;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd1;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd7;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd2;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd6;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_1 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd2;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd2;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd5;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd3;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd2;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd3;
-      7'd60: rom_code = 3'd3;
-      7'd62: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd7;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd6;
-      7'd75: rom_code = 3'd7;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_2 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd2;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd3;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd7;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd6;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd3;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd1;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_3 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd2;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd5;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd6;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd5;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd5;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd1;
-      7'd38: rom_code = 3'd2;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd5;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd3;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd5;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd6;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd6;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd1;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd3;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd5;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_4 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd1;
-      7'd11: rom_code = 3'd1;
-      7'd14: rom_code = 3'd6;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd2;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd7;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd1;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd6;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd6;
-      7'd57: rom_code = 3'd1;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_5 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd3;
-      7'd 8: rom_code = 3'd2;
-      7'd10: rom_code = 3'd1;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd5;
-      7'd20: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd3;
-      7'd37: rom_code = 3'd1;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd1;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd7;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_6 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd6;
-      7'd20: rom_code = 3'd3;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd6;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd3;
-      7'd40: rom_code = 3'd7;
-      7'd41: rom_code = 3'd6;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd5;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd5;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd7;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_7 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd5;
-      7'd24: rom_code = 3'd6;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd2;
-      7'd30: rom_code = 3'd2;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd7;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd42: rom_code = 3'd6;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd5;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd2;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd3;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd5;
-      7'd71: rom_code = 3'd2;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_8 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd3;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd5;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd1;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd6;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd7;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd2;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd7;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd7;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd6;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd5;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd3;
-      7'd70: rom_code = 3'd2;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd3;
-      7'd74: rom_code = 3'd6;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_9 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd5;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd7;
-      7'd14: rom_code = 3'd5;
-      7'd16: rom_code = 3'd1;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd5;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd2;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd7;
-      7'd65: rom_code = 3'd6;
-      7'd68: rom_code = 3'd1;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd6;
-      7'd74: rom_code = 3'd7;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd1;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_10 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd3;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd3;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd6;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd7;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd7;
-      7'd27: rom_code = 3'd5;
-      7'd29: rom_code = 3'd3;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd6;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd1;
-      7'd72: rom_code = 3'd1;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_11 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd3;
-      7'd 8: rom_code = 3'd2;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd2;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd6;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd5;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd6;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd6;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd2;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd3;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd7;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd1;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_12 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd2;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd6;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd37: rom_code = 3'd3;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd5;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd6;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd2;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd66: rom_code = 3'd1;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd1;
-      7'd75: rom_code = 3'd2;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_13 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd6;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd7;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd7;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd7;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd1;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd2;
-      7'd70: rom_code = 3'd2;
-      7'd75: rom_code = 3'd3;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd3;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_14 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd7;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd3;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd1;
-      7'd45: rom_code = 3'd6;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd2;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd7;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd1;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd6;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd1;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd6;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_15 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd3;
-      7'd 8: rom_code = 3'd5;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd1;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd3;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd5;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd2;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd6;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd5;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd5;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd2;
-      7'd56: rom_code = 3'd3;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd2;
-      7'd76: rom_code = 3'd2;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_16 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd7;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd3;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd7;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd5;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd7;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd1;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd5;
-      7'd38: rom_code = 3'd1;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd5;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd7;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd7;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd1;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd7;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd6;
-      7'd79: rom_code = 3'd3;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_17 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd5;
-      7'd23: rom_code = 3'd1;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd5;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd7;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd6;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd5;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd1;
-      7'd76: rom_code = 3'd2;
-      7'd77: rom_code = 3'd3;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_18 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd7;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd6;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd5;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd1;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd3;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd5;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd3;
-      7'd61: rom_code = 3'd6;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_19 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd7;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd7;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd5;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd2;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd1;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd6;
-      7'd63: rom_code = 3'd6;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd7;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_20 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd7;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd7;
-      7'd18: rom_code = 3'd5;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd6;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd6;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd7;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd5;
-      7'd64: rom_code = 3'd7;
-      7'd67: rom_code = 3'd3;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd5;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_21 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd7;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd1;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd1;
-      7'd46: rom_code = 3'd2;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd6;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd6;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd5;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd6;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd3;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_22 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd5;
-      7'd18: rom_code = 3'd2;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd1;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd5;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd3;
-      7'd45: rom_code = 3'd6;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd2;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd3;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd1;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd1;
-      7'd74: rom_code = 3'd6;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd5;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_23 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd1;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd7;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd7;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd2;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd7;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd3;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd3;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd6;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd6;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_24 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd1;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd7;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd6;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd3;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd3;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd6;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd5;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_25 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd1;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd7;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd6;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd3;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd6;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd7;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd5;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd1;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd5;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd5;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd2;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_26 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd3;
-      7'd 1: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd6;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd1;
-      7'd15: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd20: rom_code = 3'd2;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd7;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd1;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd3;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd6;
-      7'd64: rom_code = 3'd1;
-      7'd66: rom_code = 3'd3;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd1;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd3;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_27 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd7;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd6;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd6;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd3;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd1;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd5;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd5;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd5;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd1;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd6;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_28 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd3;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd3;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd6;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd6;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd3;
-      7'd52: rom_code = 3'd2;
-      7'd53: rom_code = 3'd5;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd7;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd3;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd3;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd3;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_29 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd2;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd7;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd3;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd5;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd5;
-      7'd45: rom_code = 3'd6;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd5;
-      7'd51: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd7;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd2;
-      7'd62: rom_code = 3'd3;
-      7'd64: rom_code = 3'd2;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd5;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_30 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd1;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd3;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd1;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd6;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd3;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd3;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd2;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd5;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd2;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd5;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd1;
-      7'd68: rom_code = 3'd1;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd6;
-      7'd73: rom_code = 3'd5;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_31 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd3;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd3;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd5;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd3;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd1;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd2;
-      7'd39: rom_code = 3'd6;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd3;
-      7'd51: rom_code = 3'd6;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd2;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd6;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_32 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd3;
-      7'd 1: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd3;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd2;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd1;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd3;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd3;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd7;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd2;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd1;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd6;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd3;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd6;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_33 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd7;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd5;
-      7'd21: rom_code = 3'd7;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd6;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd2;
-      7'd38: rom_code = 3'd2;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd3;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd7;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd3;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd2;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd6;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd6;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_34 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd2;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd5;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd1;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd1;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd5;
-      7'd50: rom_code = 3'd2;
-      7'd53: rom_code = 3'd7;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd2;
-      7'd62: rom_code = 3'd2;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd1;
-      7'd68: rom_code = 3'd2;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd3;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd6;
-      7'd76: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_35 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd5;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd1;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd6;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd2;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd7;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd5;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd3;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd1;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd3;
-      7'd64: rom_code = 3'd5;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd7;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_36 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd3;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd7;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd7;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd1;
-      7'd23: rom_code = 3'd3;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd3;
-      7'd39: rom_code = 3'd3;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd1;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd7;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd7;
-      7'd69: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd6;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_37 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd1;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd6;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd5;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd5;
-      7'd48: rom_code = 3'd1;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd6;
-      7'd57: rom_code = 3'd6;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd2;
-      7'd62: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd1;
-      7'd69: rom_code = 3'd6;
-      7'd73: rom_code = 3'd5;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_38 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd3;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd1;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd3;
-      7'd30: rom_code = 3'd1;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd5;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd1;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd2;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd1;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd2;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd1;
-      7'd75: rom_code = 3'd2;
-      7'd77: rom_code = 3'd5;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_39 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd3;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd3;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd5;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd2;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd7;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd5;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd7;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd6;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd2;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd6;
-      7'd63: rom_code = 3'd7;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd1;
-      7'd69: rom_code = 3'd3;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd6;
-      7'd76: rom_code = 3'd6;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_40 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd7;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd7;
-      7'd40: rom_code = 3'd1;
-      7'd42: rom_code = 3'd3;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd5;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd3;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd66: rom_code = 3'd6;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd3;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_41 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd7;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd3;
-      7'd28: rom_code = 3'd3;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd1;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd7;
-      7'd40: rom_code = 3'd3;
-      7'd42: rom_code = 3'd5;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd5;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd75: rom_code = 3'd5;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_42 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd3;
-      7'd 9: rom_code = 3'd3;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd7;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd3;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd7;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd5;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd2;
-      7'd53: rom_code = 3'd7;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd7;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd6;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_43 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd2;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd6;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd6;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd5;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd3;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd3;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd6;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd5;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_44 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd2;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd5;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd7;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd3;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd5;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd2;
-      7'd48: rom_code = 3'd1;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd3;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd1;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd6;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd5;
-      7'd77: rom_code = 3'd1;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_45 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd1;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd7;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd1;
-      7'd58: rom_code = 3'd2;
-      7'd61: rom_code = 3'd2;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd1;
-      7'd68: rom_code = 3'd2;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd2;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd1;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_46 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd5;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd7;
-      7'd20: rom_code = 3'd6;
-      7'd22: rom_code = 3'd6;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd1;
-      7'd30: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd7;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd1;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd3;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd2;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd3;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd7;
-      7'd56: rom_code = 3'd2;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd3;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd7;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd6;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd2;
-      7'd78: rom_code = 3'd3;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_47 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd7;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd5;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd5;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd7;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd6;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd3;
-      7'd52: rom_code = 3'd1;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd5;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd6;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd1;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd6;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd6;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_48 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd3;
-      7'd 7: rom_code = 3'd2;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd5;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd5;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd7;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd5;
-      7'd45: rom_code = 3'd7;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd3;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd6;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd5;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_49 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd5;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd6;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd5;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd5;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd7;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd3;
-      7'd43: rom_code = 3'd1;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd1;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd2;
-      7'd62: rom_code = 3'd5;
-      7'd64: rom_code = 3'd2;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd76: rom_code = 3'd2;
-      7'd77: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_50 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd2;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd1;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd6;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd2;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd5;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd2;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd7;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd3;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_51 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd7;
-      7'd10: rom_code = 3'd3;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd3;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd3;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd6;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd1;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd1;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd1;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd3;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd1;
-      7'd78: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_52 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd3;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd3;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd3;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd5;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd3;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd3;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd6;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd3;
-      7'd40: rom_code = 3'd7;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd2;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd2;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd7;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd3;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd5;
-      7'd70: rom_code = 3'd3;
-      7'd71: rom_code = 3'd3;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd3;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_53 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd3;
-      7'd11: rom_code = 3'd7;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd7;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd3;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd7;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd1;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd3;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd7;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd3;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd5;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd1;
-      7'd62: rom_code = 3'd3;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd1;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_54 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd2;
-      7'd23: rom_code = 3'd6;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd2;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd3;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd1;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd5;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd5;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd75: rom_code = 3'd5;
-      7'd77: rom_code = 3'd3;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_55 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd2;
-      7'd11: rom_code = 3'd1;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd1;
-      7'd17: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd3;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd7;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd1;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd3;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd1;
-      7'd47: rom_code = 3'd7;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd7;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd67: rom_code = 3'd2;
-      7'd69: rom_code = 3'd3;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd73: rom_code = 3'd3;
-      7'd76: rom_code = 3'd6;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_56 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd3;
-      7'd 1: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd2;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd3;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd2;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd53: rom_code = 3'd2;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd5;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd5;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd2;
-      7'd68: rom_code = 3'd5;
-      7'd70: rom_code = 3'd5;
-      7'd72: rom_code = 3'd3;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd7;
-      7'd76: rom_code = 3'd3;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_57 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd2;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd1;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd5;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd7;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd5;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd5;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd1;
-      7'd72: rom_code = 3'd1;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_58 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd7;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd2;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd1;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd7;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd1;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd1;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd2;
-      7'd62: rom_code = 3'd6;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd3;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_59 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd3;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd6;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd2;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd6;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd2;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd2;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd3;
-      7'd54: rom_code = 3'd2;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd3;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd7;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd7;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_60 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd5;
-      7'd23: rom_code = 3'd5;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd2;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd6;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd6;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd1;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd7;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd1;
-      7'd74: rom_code = 3'd2;
-      7'd76: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_61 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd3;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd3;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd5;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd6;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd3;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd2;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd7;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd1;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd7;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd6;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd3;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_62 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd7;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd6;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd3;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd6;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd2;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd7;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd7;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd2;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd3;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd7;
-      7'd64: rom_code = 3'd7;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd1;
-      7'd74: rom_code = 3'd7;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_63 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd3;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd5;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd6;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd2;
-      7'd22: rom_code = 3'd2;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd3;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd2;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd1;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd5;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_64 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd3;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd5;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd1;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd2;
-      7'd33: rom_code = 3'd5;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd2;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd2;
-      7'd53: rom_code = 3'd3;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd5;
-      7'd58: rom_code = 3'd7;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd3;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd5;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_65 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd3;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd7;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd7;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd2;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd5;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd2;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd1;
-      7'd53: rom_code = 3'd3;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd1;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd3;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd1;
-      7'd70: rom_code = 3'd7;
-      7'd71: rom_code = 3'd5;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_66 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd2;
-      7'd10: rom_code = 3'd1;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd7;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd1;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd6;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd5;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd1;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_67 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd2;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd7;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd1;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd1;
-      7'd29: rom_code = 3'd3;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd7;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd2;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd5;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd1;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd7;
-      7'd67: rom_code = 3'd3;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd7;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_68 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd6;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd1;
-      7'd26: rom_code = 3'd6;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd1;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd7;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd2;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd1;
-      7'd67: rom_code = 3'd5;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd3;
-      7'd76: rom_code = 3'd3;
-      7'd78: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_69 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd7;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd5;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd2;
-      7'd37: rom_code = 3'd2;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd7;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd3;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd3;
-      7'd59: rom_code = 3'd5;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd7;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd3;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_70 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd5;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd6;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd6;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd5;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd5;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd6;
-      7'd77: rom_code = 3'd7;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_71 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd5;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd3;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd5;
-      7'd23: rom_code = 3'd3;
-      7'd24: rom_code = 3'd7;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd2;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd7;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd2;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd5;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd5;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd3;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_72 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd3;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd7;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd3;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd3;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd1;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd1;
-      7'd53: rom_code = 3'd1;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd6;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd1;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd7;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd2;
-      7'd77: rom_code = 3'd2;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_73 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd3;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd5;
-      7'd17: rom_code = 3'd3;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd6;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd5;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd2;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd3;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd7;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd5;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd5;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd6;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_74 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd6;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd2;
-      7'd17: rom_code = 3'd1;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd5;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd6;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd2;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd7;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd5;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd7;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd2;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd1;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_75 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd3;
-      7'd 8: rom_code = 3'd1;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd2;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd1;
-      7'd17: rom_code = 3'd2;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd5;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd1;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd2;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd6;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_76 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd3;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd1;
-      7'd12: rom_code = 3'd5;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd1;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd5;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd6;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd6;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd6;
-      7'd48: rom_code = 3'd6;
-      7'd50: rom_code = 3'd5;
-      7'd52: rom_code = 3'd1;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd1;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd3;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd2;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd3;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_77 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd5;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd5;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd6;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd2;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd2;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd1;
-      7'd51: rom_code = 3'd3;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd5;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd5;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd2;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd2;
-      7'd77: rom_code = 3'd2;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_78 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd6;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd6;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd7;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd7;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd7;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd7;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd5;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd2;
-      7'd71: rom_code = 3'd1;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd3;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd2;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_79 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd3;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd1;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd1;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd6;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd7;
-      7'd44: rom_code = 3'd6;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd3;
-      7'd51: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd6;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd5;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd3;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd1;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd2;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd6;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_80 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd5;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd6;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd7;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd1;
-      7'd29: rom_code = 3'd3;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd3;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd2;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd5;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd2;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd5;
-      7'd70: rom_code = 3'd1;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd2;
-      7'd76: rom_code = 3'd2;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_81 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd3;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd3;
-      7'd 7: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd2;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd7;
-      7'd19: rom_code = 3'd2;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd7;
-      7'd35: rom_code = 3'd1;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd5;
-      7'd40: rom_code = 3'd7;
-      7'd41: rom_code = 3'd6;
-      7'd43: rom_code = 3'd7;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd3;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd3;
-      7'd53: rom_code = 3'd3;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd6;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd2;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd2;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd3;
-      7'd79: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_82 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd7;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd3;
-      7'd17: rom_code = 3'd7;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd3;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd3;
-      7'd30: rom_code = 3'd1;
-      7'd32: rom_code = 3'd7;
-      7'd34: rom_code = 3'd3;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd3;
-      7'd40: rom_code = 3'd7;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd7;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd3;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd2;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd7;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd7;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd3;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd1;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_83 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd6;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd7;
-      7'd14: rom_code = 3'd5;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd6;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd2;
-      7'd34: rom_code = 3'd3;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd6;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd6;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd2;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd1;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd6;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd6;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_84 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd3;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd1;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd6;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd1;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd7;
-      7'd35: rom_code = 3'd5;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd3;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd3;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd6;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd1;
-      7'd52: rom_code = 3'd3;
-      7'd53: rom_code = 3'd3;
-      7'd54: rom_code = 3'd2;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd6;
-      7'd62: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd7;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd5;
-      7'd72: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_85 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd3;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd2;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd7;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd5;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd2;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd7;
-      7'd46: rom_code = 3'd7;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd2;
-      7'd55: rom_code = 3'd6;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd3;
-      7'd62: rom_code = 3'd3;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd7;
-      7'd71: rom_code = 3'd6;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd7;
-      7'd76: rom_code = 3'd1;
-      7'd78: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_86 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd5;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd3;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd6;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd3;
-      7'd40: rom_code = 3'd2;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd2;
-      7'd58: rom_code = 3'd5;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd3;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd5;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_87 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd3;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd5;
-      7'd27: rom_code = 3'd3;
-      7'd28: rom_code = 3'd6;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd2;
-      7'd33: rom_code = 3'd7;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd5;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd6;
-      7'd41: rom_code = 3'd1;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd2;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd3;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd7;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd7;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_88 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd7;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd7;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd3;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd6;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd3;
-      7'd54: rom_code = 3'd3;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd1;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd1;
-      7'd63: rom_code = 3'd5;
-      7'd65: rom_code = 3'd3;
-      7'd66: rom_code = 3'd3;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd3;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd2;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_89 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd7;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd1;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd7;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd1;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd7;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd2;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_90 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd6;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd3;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd2;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd6;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd1;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd2;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd5;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_91 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd5;
-      7'd13: rom_code = 3'd5;
-      7'd15: rom_code = 3'd6;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd5;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd3;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd7;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd6;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd7;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd1;
-      7'd69: rom_code = 3'd1;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd3;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd1;
-      7'd77: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_92 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd5;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd7;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd3;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd6;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd6;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd6;
-      7'd58: rom_code = 3'd6;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd6;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd1;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd2;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_93 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd7;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd7;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd2;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd5;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd5;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd5;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd2;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd5;
-      7'd73: rom_code = 3'd7;
-      7'd74: rom_code = 3'd5;
-      7'd76: rom_code = 3'd2;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_94 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd3;
-      7'd 8: rom_code = 3'd3;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd6;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd1;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd7;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd2;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd3;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd6;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd5;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd6;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd5;
-      7'd76: rom_code = 3'd5;
-      7'd78: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l1_nrn_95 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd5;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd5;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd3;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd1;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd5;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd6;
-      7'd40: rom_code = 3'd1;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd5;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd5;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd1;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd7;
-      7'd75: rom_code = 3'd7;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_0 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd3;
-      7'd 2: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd3;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd7;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd3;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd1;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd6;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd3;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd1;
-      7'd53: rom_code = 3'd1;
-      7'd55: rom_code = 3'd1;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd1;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd2;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd5;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd5;
-      7'd81: rom_code = 3'd2;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd3;
-      7'd84: rom_code = 3'd5;
-      7'd85: rom_code = 3'd5;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd5;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd6;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd6;
-      7'd94: rom_code = 3'd2;
-      7'd95: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_1 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd1;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd1;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd6;
-      7'd19: rom_code = 3'd2;
-      7'd21: rom_code = 3'd2;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd5;
-      7'd26: rom_code = 3'd3;
-      7'd27: rom_code = 3'd2;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd1;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd3;
-      7'd46: rom_code = 3'd2;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd5;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd6;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd7;
-      7'd67: rom_code = 3'd2;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd3;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd7;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd7;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd1;
-      7'd80: rom_code = 3'd6;
-      7'd81: rom_code = 3'd6;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd6;
-      7'd88: rom_code = 3'd7;
-      7'd90: rom_code = 3'd6;
-      7'd91: rom_code = 3'd7;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd1;
-      7'd95: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_2 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd2;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd6;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd7;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd2;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd7;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd1;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd3;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd2;
-      7'd80: rom_code = 3'd2;
-      7'd81: rom_code = 3'd2;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd1;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd2;
-      7'd87: rom_code = 3'd6;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd2;
-      7'd90: rom_code = 3'd3;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_3 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd7;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd1;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd2;
-      7'd23: rom_code = 3'd6;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd7;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd1;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd6;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd6;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd3;
-      7'd52: rom_code = 3'd3;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd3;
-      7'd72: rom_code = 3'd7;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd6;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd7;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd7;
-      7'd87: rom_code = 3'd1;
-      7'd88: rom_code = 3'd6;
-      7'd90: rom_code = 3'd2;
-      7'd91: rom_code = 3'd2;
-      7'd93: rom_code = 3'd6;
-      7'd94: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_4 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd2;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd2;
-      7'd21: rom_code = 3'd1;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd7;
-      7'd34: rom_code = 3'd6;
-      7'd36: rom_code = 3'd6;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd7;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd5;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd7;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd2;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd6;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd3;
-      7'd72: rom_code = 3'd5;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd7;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      7'd80: rom_code = 3'd2;
-      7'd81: rom_code = 3'd1;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd1;
-      7'd85: rom_code = 3'd2;
-      7'd86: rom_code = 3'd7;
-      7'd87: rom_code = 3'd6;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd2;
-      7'd91: rom_code = 3'd6;
-      7'd93: rom_code = 3'd3;
-      7'd94: rom_code = 3'd5;
-      7'd95: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_5 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd5;
-      7'd18: rom_code = 3'd5;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd3;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd1;
-      7'd32: rom_code = 3'd5;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd5;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd6;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd7;
-      7'd67: rom_code = 3'd5;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd7;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd1;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd7;
-      7'd83: rom_code = 3'd7;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd2;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd1;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd2;
-      7'd92: rom_code = 3'd3;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_6 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd2;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd2;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd7;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd7;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd5;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd3;
-      7'd40: rom_code = 3'd2;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd3;
-      7'd46: rom_code = 3'd1;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd3;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd7;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd5;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd7;
-      7'd67: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd7;
-      7'd74: rom_code = 3'd7;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd2;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd1;
-      7'd81: rom_code = 3'd2;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd3;
-      7'd85: rom_code = 3'd1;
-      7'd87: rom_code = 3'd1;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd5;
-      7'd90: rom_code = 3'd5;
-      7'd91: rom_code = 3'd5;
-      7'd92: rom_code = 3'd5;
-      7'd93: rom_code = 3'd1;
-      7'd94: rom_code = 3'd2;
-      7'd95: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_7 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd3;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd7;
-      7'd10: rom_code = 3'd7;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd3;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd3;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd1;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd7;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd7;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd6;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd3;
-      7'd65: rom_code = 3'd2;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd3;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd5;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd1;
-      7'd80: rom_code = 3'd2;
-      7'd82: rom_code = 3'd1;
-      7'd83: rom_code = 3'd5;
-      7'd85: rom_code = 3'd5;
-      7'd86: rom_code = 3'd7;
-      7'd87: rom_code = 3'd3;
-      7'd88: rom_code = 3'd1;
-      7'd89: rom_code = 3'd6;
-      7'd90: rom_code = 3'd7;
-      7'd91: rom_code = 3'd5;
-      7'd92: rom_code = 3'd2;
-      7'd93: rom_code = 3'd1;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_8 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd6;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd1;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd2;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd31: rom_code = 3'd7;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd1;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd7;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd3;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd3;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd1;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd2;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd5;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd5;
-      7'd90: rom_code = 3'd2;
-      7'd91: rom_code = 3'd6;
-      7'd92: rom_code = 3'd2;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd3;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_9 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd3;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd2;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd6;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd2;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd1;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd6;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd5;
-      7'd80: rom_code = 3'd5;
-      7'd81: rom_code = 3'd6;
-      7'd83: rom_code = 3'd2;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd6;
-      7'd88: rom_code = 3'd7;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd5;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd5;
-      7'd95: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_10 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd6;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd1;
-      7'd31: rom_code = 3'd6;
-      7'd33: rom_code = 3'd1;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd1;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd1;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd7;
-      7'd64: rom_code = 3'd2;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd3;
-      7'd71: rom_code = 3'd3;
-      7'd72: rom_code = 3'd1;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd1;
-      7'd80: rom_code = 3'd2;
-      7'd81: rom_code = 3'd2;
-      7'd82: rom_code = 3'd5;
-      7'd83: rom_code = 3'd6;
-      7'd84: rom_code = 3'd7;
-      7'd86: rom_code = 3'd6;
-      7'd87: rom_code = 3'd1;
-      7'd89: rom_code = 3'd5;
-      7'd90: rom_code = 3'd5;
-      7'd92: rom_code = 3'd2;
-      7'd93: rom_code = 3'd2;
-      7'd94: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_11 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd1;
-      7'd10: rom_code = 3'd7;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd2;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd7;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd3;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd5;
-      7'd48: rom_code = 3'd7;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd1;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd7;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd3;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd5;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd2;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd6;
-      7'd79: rom_code = 3'd1;
-      7'd80: rom_code = 3'd2;
-      7'd81: rom_code = 3'd6;
-      7'd82: rom_code = 3'd7;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd5;
-      7'd87: rom_code = 3'd2;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd2;
-      7'd91: rom_code = 3'd1;
-      7'd92: rom_code = 3'd2;
-      7'd93: rom_code = 3'd2;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_12 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd3;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd3;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd2;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd6;
-      7'd27: rom_code = 3'd6;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd2;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd3;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd5;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd7;
-      7'd65: rom_code = 3'd3;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd3;
-      7'd75: rom_code = 3'd3;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd80: rom_code = 3'd5;
-      7'd81: rom_code = 3'd2;
-      7'd82: rom_code = 3'd7;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd5;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd6;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd2;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd2;
-      7'd92: rom_code = 3'd3;
-      7'd93: rom_code = 3'd6;
-      7'd95: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_13 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd1;
-      7'd13: rom_code = 3'd3;
-      7'd15: rom_code = 3'd7;
-      7'd17: rom_code = 3'd1;
-      7'd19: rom_code = 3'd6;
-      7'd21: rom_code = 3'd6;
-      7'd23: rom_code = 3'd7;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd1;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd2;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd3;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd6;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd3;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd1;
-      7'd80: rom_code = 3'd5;
-      7'd82: rom_code = 3'd2;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd5;
-      7'd86: rom_code = 3'd5;
-      7'd87: rom_code = 3'd5;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd1;
-      7'd91: rom_code = 3'd2;
-      7'd92: rom_code = 3'd2;
-      7'd94: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_14 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd3;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd6;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd3;
-      7'd21: rom_code = 3'd3;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd3;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd6;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd7;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd7;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd6;
-      7'd80: rom_code = 3'd1;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd3;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd6;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd6;
-      7'd93: rom_code = 3'd7;
-      7'd95: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_15 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd5;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd7;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd7;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd3;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd39: rom_code = 3'd7;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd7;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd61: rom_code = 3'd1;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd3;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd6;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd5;
-      7'd87: rom_code = 3'd1;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd2;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd2;
-      7'd92: rom_code = 3'd3;
-      7'd93: rom_code = 3'd1;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_16 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd2;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd1;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd5;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd2;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd6;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd7;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd3;
-      7'd40: rom_code = 3'd5;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd5;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd1;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd5;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd3;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd5;
-      7'd81: rom_code = 3'd2;
-      7'd83: rom_code = 3'd6;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd7;
-      7'd86: rom_code = 3'd2;
-      7'd87: rom_code = 3'd5;
-      7'd88: rom_code = 3'd6;
-      7'd90: rom_code = 3'd2;
-      7'd91: rom_code = 3'd1;
-      7'd92: rom_code = 3'd2;
-      7'd93: rom_code = 3'd6;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_17 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd5;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd2;
-      7'd19: rom_code = 3'd6;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd7;
-      7'd28: rom_code = 3'd7;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd2;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd7;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd2;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd2;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd3;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd3;
-      7'd81: rom_code = 3'd6;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd3;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd2;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd5;
-      7'd88: rom_code = 3'd2;
-      7'd89: rom_code = 3'd2;
-      7'd91: rom_code = 3'd7;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_18 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd6;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd1;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd3;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd5;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd6;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd1;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd7;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd6;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd7;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd2;
-      7'd80: rom_code = 3'd1;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd7;
-      7'd86: rom_code = 3'd7;
-      7'd87: rom_code = 3'd3;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd1;
-      7'd90: rom_code = 3'd6;
-      7'd91: rom_code = 3'd1;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd2;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_19 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd3;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd1;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd6;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd5;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd7;
-      7'd39: rom_code = 3'd6;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd1;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd3;
-      7'd52: rom_code = 3'd2;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd6;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd6;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd6;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd3;
-      7'd79: rom_code = 3'd6;
-      7'd80: rom_code = 3'd1;
-      7'd81: rom_code = 3'd1;
-      7'd82: rom_code = 3'd5;
-      7'd83: rom_code = 3'd1;
-      7'd85: rom_code = 3'd6;
-      7'd87: rom_code = 3'd1;
-      7'd88: rom_code = 3'd5;
-      7'd89: rom_code = 3'd1;
-      7'd90: rom_code = 3'd2;
-      7'd91: rom_code = 3'd3;
-      7'd93: rom_code = 3'd5;
-      7'd94: rom_code = 3'd5;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_20 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd2;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd5;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd6;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd7;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd7;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd2;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd3;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd7;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd6;
-      7'd75: rom_code = 3'd1;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd7;
-      7'd80: rom_code = 3'd1;
-      7'd81: rom_code = 3'd1;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd3;
-      7'd85: rom_code = 3'd2;
-      7'd86: rom_code = 3'd6;
-      7'd88: rom_code = 3'd5;
-      7'd89: rom_code = 3'd3;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd2;
-      7'd92: rom_code = 3'd5;
-      7'd93: rom_code = 3'd1;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_21 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd2;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd3;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd7;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd6;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd5;
-      7'd31: rom_code = 3'd5;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd3;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd2;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd7;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd6;
-      7'd63: rom_code = 3'd3;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd3;
-      7'd67: rom_code = 3'd7;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd2;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd7;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd5;
-      7'd79: rom_code = 3'd6;
-      7'd81: rom_code = 3'd1;
-      7'd82: rom_code = 3'd5;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd3;
-      7'd86: rom_code = 3'd2;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd5;
-      7'd91: rom_code = 3'd1;
-      7'd92: rom_code = 3'd6;
-      7'd94: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_22 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd3;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd7;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd6;
-      7'd65: rom_code = 3'd6;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd6;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd2;
-      7'd81: rom_code = 3'd1;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd5;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd5;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd1;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd6;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_23 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd3;
-      7'd 2: rom_code = 3'd5;
-      7'd 3: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd1;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd7;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd6;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd7;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd6;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd2;
-      7'd41: rom_code = 3'd5;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd5;
-      7'd51: rom_code = 3'd5;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd7;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd1;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd7;
-      7'd67: rom_code = 3'd1;
-      7'd68: rom_code = 3'd7;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd6;
-      7'd79: rom_code = 3'd5;
-      7'd80: rom_code = 3'd2;
-      7'd81: rom_code = 3'd3;
-      7'd82: rom_code = 3'd3;
-      7'd84: rom_code = 3'd1;
-      7'd85: rom_code = 3'd6;
-      7'd86: rom_code = 3'd5;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd1;
-      7'd90: rom_code = 3'd5;
-      7'd91: rom_code = 3'd6;
-      7'd92: rom_code = 3'd5;
-      7'd94: rom_code = 3'd3;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_24 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd3;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd3;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd2;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd2;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd2;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd6;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd6;
-      7'd33: rom_code = 3'd7;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd3;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd7;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd6;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd2;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd6;
-      7'd74: rom_code = 3'd3;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd7;
-      7'd81: rom_code = 3'd1;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd3;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd2;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd1;
-      7'd90: rom_code = 3'd3;
-      7'd91: rom_code = 3'd3;
-      7'd92: rom_code = 3'd1;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_25 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd7;
-      7'd10: rom_code = 3'd6;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd2;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd2;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd5;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd1;
-      7'd26: rom_code = 3'd7;
-      7'd29: rom_code = 3'd3;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd7;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd7;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd3;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd3;
-      7'd71: rom_code = 3'd6;
-      7'd73: rom_code = 3'd6;
-      7'd75: rom_code = 3'd5;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd5;
-      7'd80: rom_code = 3'd1;
-      7'd82: rom_code = 3'd5;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd1;
-      7'd86: rom_code = 3'd6;
-      7'd87: rom_code = 3'd2;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd5;
-      7'd90: rom_code = 3'd7;
-      7'd91: rom_code = 3'd1;
-      7'd93: rom_code = 3'd1;
-      7'd95: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_26 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd3;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd6;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd7;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd7;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd6;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd7;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd5;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd7;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd5;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd2;
-      7'd78: rom_code = 3'd1;
-      7'd80: rom_code = 3'd2;
-      7'd81: rom_code = 3'd6;
-      7'd82: rom_code = 3'd7;
-      7'd84: rom_code = 3'd7;
-      7'd87: rom_code = 3'd1;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd2;
-      7'd90: rom_code = 3'd2;
-      7'd91: rom_code = 3'd2;
-      7'd92: rom_code = 3'd1;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_27 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd11: rom_code = 3'd1;
-      7'd12: rom_code = 3'd6;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd1;
-      7'd18: rom_code = 3'd5;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd5;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd3;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd5;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd6;
-      7'd30: rom_code = 3'd2;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd6;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd5;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd7;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd2;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd7;
-      7'd79: rom_code = 3'd6;
-      7'd80: rom_code = 3'd5;
-      7'd81: rom_code = 3'd1;
-      7'd82: rom_code = 3'd7;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd1;
-      7'd87: rom_code = 3'd2;
-      7'd88: rom_code = 3'd5;
-      7'd89: rom_code = 3'd1;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd6;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_28 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd3;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd3;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd5;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd1;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd5;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd1;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd7;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd5;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd5;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd3;
-      7'd53: rom_code = 3'd6;
-      7'd55: rom_code = 3'd2;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd3;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd5;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd6;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd1;
-      7'd81: rom_code = 3'd6;
-      7'd82: rom_code = 3'd5;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd3;
-      7'd87: rom_code = 3'd3;
-      7'd88: rom_code = 3'd7;
-      7'd91: rom_code = 3'd1;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_29 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd5;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd3;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd5;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd5;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd7;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd1;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd6;
-      7'd37: rom_code = 3'd1;
-      7'd38: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd3;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd1;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd2;
-      7'd51: rom_code = 3'd6;
-      7'd52: rom_code = 3'd2;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd5;
-      7'd55: rom_code = 3'd6;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd5;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd3;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd6;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd73: rom_code = 3'd2;
-      7'd75: rom_code = 3'd3;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd5;
-      7'd81: rom_code = 3'd2;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd5;
-      7'd85: rom_code = 3'd6;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd5;
-      7'd88: rom_code = 3'd5;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd1;
-      7'd92: rom_code = 3'd2;
-      7'd93: rom_code = 3'd1;
-      7'd94: rom_code = 3'd2;
-      7'd95: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_30 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd3;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd7;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd6;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd6;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd3;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd7;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd1;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd3;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd6;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd2;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd3;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd3;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd5;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd2;
-      7'd70: rom_code = 3'd7;
-      7'd71: rom_code = 3'd1;
-      7'd73: rom_code = 3'd3;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd6;
-      7'd80: rom_code = 3'd1;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd5;
-      7'd88: rom_code = 3'd6;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd7;
-      7'd92: rom_code = 3'd6;
-      7'd93: rom_code = 3'd5;
-      7'd94: rom_code = 3'd1;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_31 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd3;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd7;
-      7'd21: rom_code = 3'd7;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd5;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd3;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd1;
-      7'd36: rom_code = 3'd7;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd3;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd6;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd7;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd1;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd7;
-      7'd59: rom_code = 3'd7;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd7;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd2;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd5;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd7;
-      7'd80: rom_code = 3'd2;
-      7'd81: rom_code = 3'd1;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd1;
-      7'd85: rom_code = 3'd2;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd1;
-      7'd89: rom_code = 3'd2;
-      7'd91: rom_code = 3'd6;
-      7'd92: rom_code = 3'd5;
-      7'd93: rom_code = 3'd2;
-      7'd95: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_32 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd3;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd6;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd5;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd3;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd5;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd6;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd6;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd2;
-      7'd37: rom_code = 3'd5;
-      7'd39: rom_code = 3'd1;
-      7'd40: rom_code = 3'd1;
-      7'd42: rom_code = 3'd1;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd3;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd5;
-      7'd51: rom_code = 3'd5;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd5;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd3;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd5;
-      7'd69: rom_code = 3'd7;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd5;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd6;
-      7'd79: rom_code = 3'd5;
-      7'd80: rom_code = 3'd7;
-      7'd81: rom_code = 3'd7;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd2;
-      7'd85: rom_code = 3'd2;
-      7'd87: rom_code = 3'd6;
-      7'd88: rom_code = 3'd7;
-      7'd90: rom_code = 3'd3;
-      7'd91: rom_code = 3'd5;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_33 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd3;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd3;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd1;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd6;
-      7'd34: rom_code = 3'd2;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd7;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd6;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd1;
-      7'd51: rom_code = 3'd3;
-      7'd53: rom_code = 3'd7;
-      7'd55: rom_code = 3'd1;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd65: rom_code = 3'd2;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd3;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd7;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd3;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd1;
-      7'd87: rom_code = 3'd6;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd6;
-      7'd90: rom_code = 3'd3;
-      7'd91: rom_code = 3'd6;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_34 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd7;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd5;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd3;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd7;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd1;
-      7'd23: rom_code = 3'd2;
-      7'd24: rom_code = 3'd2;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd1;
-      7'd31: rom_code = 3'd1;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd2;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd3;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd2;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd2;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd3;
-      7'd64: rom_code = 3'd3;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd7;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd1;
-      7'd78: rom_code = 3'd1;
-      7'd79: rom_code = 3'd1;
-      7'd80: rom_code = 3'd1;
-      7'd81: rom_code = 3'd1;
-      7'd82: rom_code = 3'd5;
-      7'd83: rom_code = 3'd1;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd3;
-      7'd87: rom_code = 3'd5;
-      7'd88: rom_code = 3'd1;
-      7'd89: rom_code = 3'd1;
-      7'd90: rom_code = 3'd6;
-      7'd91: rom_code = 3'd6;
-      7'd92: rom_code = 3'd6;
-      7'd93: rom_code = 3'd7;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_35 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd2;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd3;
-      7'd 7: rom_code = 3'd7;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd6;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd3;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd2;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd5;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd7;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd3;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd6;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd1;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd2;
-      7'd55: rom_code = 3'd2;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd1;
-      7'd58: rom_code = 3'd3;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd7;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd1;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd6;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd2;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd6;
-      7'd86: rom_code = 3'd2;
-      7'd87: rom_code = 3'd5;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd5;
-      7'd90: rom_code = 3'd2;
-      7'd91: rom_code = 3'd2;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd5;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_36 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd7;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd1;
-      7'd16: rom_code = 3'd6;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd6;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd6;
-      7'd23: rom_code = 3'd7;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd3;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd3;
-      7'd30: rom_code = 3'd1;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd5;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd3;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd6;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd1;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd7;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd6;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd3;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd5;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd1;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd5;
-      7'd80: rom_code = 3'd3;
-      7'd81: rom_code = 3'd7;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd6;
-      7'd84: rom_code = 3'd6;
-      7'd86: rom_code = 3'd1;
-      7'd87: rom_code = 3'd3;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd2;
-      7'd91: rom_code = 3'd2;
-      7'd92: rom_code = 3'd3;
-      7'd93: rom_code = 3'd5;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_37 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 1: rom_code = 3'd5;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd1;
-      7'd 8: rom_code = 3'd7;
-      7'd 9: rom_code = 3'd1;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd2;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd1;
-      7'd18: rom_code = 3'd5;
-      7'd20: rom_code = 3'd1;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd7;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd6;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd6;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd6;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd7;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd7;
-      7'd51: rom_code = 3'd3;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd6;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd3;
-      7'd64: rom_code = 3'd3;
-      7'd65: rom_code = 3'd5;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd6;
-      7'd71: rom_code = 3'd3;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd6;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd7;
-      7'd78: rom_code = 3'd6;
-      7'd80: rom_code = 3'd3;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd2;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd7;
-      7'd88: rom_code = 3'd6;
-      7'd90: rom_code = 3'd7;
-      7'd91: rom_code = 3'd6;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd2;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_38 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd1;
-      7'd 2: rom_code = 3'd3;
-      7'd 3: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd6;
-      7'd 7: rom_code = 3'd2;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd6;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd6;
-      7'd15: rom_code = 3'd7;
-      7'd16: rom_code = 3'd5;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd7;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd1;
-      7'd24: rom_code = 3'd7;
-      7'd26: rom_code = 3'd7;
-      7'd27: rom_code = 3'd3;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd5;
-      7'd32: rom_code = 3'd6;
-      7'd33: rom_code = 3'd3;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd5;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd2;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd2;
-      7'd49: rom_code = 3'd6;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd3;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd6;
-      7'd60: rom_code = 3'd6;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd3;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd3;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd5;
-      7'd71: rom_code = 3'd3;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd3;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd1;
-      7'd80: rom_code = 3'd3;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd5;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd7;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd1;
-      7'd90: rom_code = 3'd7;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd1;
-      7'd94: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_39 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd3;
-      7'd 5: rom_code = 3'd7;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd5;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd5;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd5;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd5;
-      7'd28: rom_code = 3'd5;
-      7'd29: rom_code = 3'd2;
-      7'd30: rom_code = 3'd3;
-      7'd31: rom_code = 3'd2;
-      7'd32: rom_code = 3'd7;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd6;
-      7'd35: rom_code = 3'd6;
-      7'd37: rom_code = 3'd7;
-      7'd38: rom_code = 3'd7;
-      7'd39: rom_code = 3'd5;
-      7'd41: rom_code = 3'd1;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd6;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd5;
-      7'd56: rom_code = 3'd5;
-      7'd57: rom_code = 3'd1;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd7;
-      7'd73: rom_code = 3'd2;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd1;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd1;
-      7'd81: rom_code = 3'd7;
-      7'd82: rom_code = 3'd7;
-      7'd84: rom_code = 3'd6;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd3;
-      7'd87: rom_code = 3'd2;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd6;
-      7'd90: rom_code = 3'd3;
-      7'd91: rom_code = 3'd1;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_40 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd2;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd5;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd3;
-      7'd11: rom_code = 3'd7;
-      7'd12: rom_code = 3'd1;
-      7'd13: rom_code = 3'd2;
-      7'd16: rom_code = 3'd5;
-      7'd17: rom_code = 3'd3;
-      7'd18: rom_code = 3'd6;
-      7'd19: rom_code = 3'd7;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd6;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd2;
-      7'd31: rom_code = 3'd1;
-      7'd33: rom_code = 3'd7;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd6;
-      7'd36: rom_code = 3'd7;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd7;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd5;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd1;
-      7'd48: rom_code = 3'd1;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd1;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd6;
-      7'd55: rom_code = 3'd7;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd7;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd7;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd7;
-      7'd70: rom_code = 3'd2;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd6;
-      7'd73: rom_code = 3'd2;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd7;
-      7'd80: rom_code = 3'd3;
-      7'd81: rom_code = 3'd6;
-      7'd82: rom_code = 3'd6;
-      7'd83: rom_code = 3'd7;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd5;
-      7'd86: rom_code = 3'd2;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd1;
-      7'd90: rom_code = 3'd3;
-      7'd92: rom_code = 3'd2;
-      7'd93: rom_code = 3'd1;
-      7'd94: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_41 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd7;
-      7'd 1: rom_code = 3'd7;
-      7'd 3: rom_code = 3'd1;
-      7'd 5: rom_code = 3'd1;
-      7'd 6: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd2;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd3;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd5;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd6;
-      7'd17: rom_code = 3'd5;
-      7'd19: rom_code = 3'd5;
-      7'd20: rom_code = 3'd6;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd3;
-      7'd31: rom_code = 3'd1;
-      7'd32: rom_code = 3'd5;
-      7'd34: rom_code = 3'd2;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd2;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd7;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd3;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd2;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd3;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd5;
-      7'd53: rom_code = 3'd6;
-      7'd54: rom_code = 3'd7;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd2;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd5;
-      7'd59: rom_code = 3'd5;
-      7'd61: rom_code = 3'd3;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd1;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd2;
-      7'd67: rom_code = 3'd7;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd5;
-      7'd74: rom_code = 3'd5;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd1;
-      7'd77: rom_code = 3'd5;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd2;
-      7'd80: rom_code = 3'd5;
-      7'd81: rom_code = 3'd7;
-      7'd82: rom_code = 3'd2;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd7;
-      7'd86: rom_code = 3'd6;
-      7'd87: rom_code = 3'd1;
-      7'd88: rom_code = 3'd7;
-      7'd91: rom_code = 3'd1;
-      7'd92: rom_code = 3'd2;
-      7'd93: rom_code = 3'd1;
-      7'd94: rom_code = 3'd2;
-      7'd95: rom_code = 3'd2;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_42 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd5;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd6;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd7;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd3;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd3;
-      7'd20: rom_code = 3'd1;
-      7'd23: rom_code = 3'd5;
-      7'd24: rom_code = 3'd5;
-      7'd26: rom_code = 3'd1;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd2;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd5;
-      7'd34: rom_code = 3'd2;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd1;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd1;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd6;
-      7'd47: rom_code = 3'd6;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd1;
-      7'd50: rom_code = 3'd6;
-      7'd51: rom_code = 3'd1;
-      7'd52: rom_code = 3'd7;
-      7'd54: rom_code = 3'd2;
-      7'd56: rom_code = 3'd1;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd5;
-      7'd63: rom_code = 3'd7;
-      7'd66: rom_code = 3'd6;
-      7'd67: rom_code = 3'd6;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd7;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd3;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd2;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd7;
-      7'd78: rom_code = 3'd6;
-      7'd80: rom_code = 3'd1;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd7;
-      7'd86: rom_code = 3'd6;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd5;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd6;
-      7'd92: rom_code = 3'd1;
-      7'd93: rom_code = 3'd1;
-      7'd94: rom_code = 3'd7;
-      7'd95: rom_code = 3'd1;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_43 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd1;
-      7'd 1: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd1;
-      7'd 4: rom_code = 3'd2;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd2;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd5;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd2;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd1;
-      7'd17: rom_code = 3'd7;
-      7'd19: rom_code = 3'd2;
-      7'd20: rom_code = 3'd7;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd6;
-      7'd24: rom_code = 3'd2;
-      7'd25: rom_code = 3'd2;
-      7'd26: rom_code = 3'd7;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd7;
-      7'd30: rom_code = 3'd2;
-      7'd32: rom_code = 3'd2;
-      7'd33: rom_code = 3'd2;
-      7'd34: rom_code = 3'd5;
-      7'd35: rom_code = 3'd5;
-      7'd36: rom_code = 3'd3;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd5;
-      7'd39: rom_code = 3'd5;
-      7'd40: rom_code = 3'd2;
-      7'd42: rom_code = 3'd2;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd2;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd6;
-      7'd51: rom_code = 3'd5;
-      7'd52: rom_code = 3'd2;
-      7'd53: rom_code = 3'd7;
-      7'd55: rom_code = 3'd5;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd2;
-      7'd61: rom_code = 3'd2;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd3;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd6;
-      7'd69: rom_code = 3'd6;
-      7'd70: rom_code = 3'd5;
-      7'd71: rom_code = 3'd6;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd2;
-      7'd75: rom_code = 3'd2;
-      7'd76: rom_code = 3'd5;
-      7'd77: rom_code = 3'd2;
-      7'd80: rom_code = 3'd5;
-      7'd81: rom_code = 3'd2;
-      7'd82: rom_code = 3'd2;
-      7'd83: rom_code = 3'd6;
-      7'd84: rom_code = 3'd1;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd7;
-      7'd87: rom_code = 3'd5;
-      7'd88: rom_code = 3'd2;
-      7'd89: rom_code = 3'd3;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd5;
-      7'd92: rom_code = 3'd6;
-      7'd93: rom_code = 3'd6;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_44 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd2;
-      7'd 2: rom_code = 3'd6;
-      7'd 3: rom_code = 3'd6;
-      7'd 4: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd7;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd7;
-      7'd10: rom_code = 3'd1;
-      7'd11: rom_code = 3'd5;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd7;
-      7'd14: rom_code = 3'd7;
-      7'd15: rom_code = 3'd5;
-      7'd16: rom_code = 3'd2;
-      7'd17: rom_code = 3'd2;
-      7'd18: rom_code = 3'd1;
-      7'd19: rom_code = 3'd3;
-      7'd21: rom_code = 3'd2;
-      7'd22: rom_code = 3'd6;
-      7'd24: rom_code = 3'd6;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd2;
-      7'd27: rom_code = 3'd7;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd3;
-      7'd30: rom_code = 3'd7;
-      7'd31: rom_code = 3'd7;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd7;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd3;
-      7'd38: rom_code = 3'd6;
-      7'd39: rom_code = 3'd7;
-      7'd40: rom_code = 3'd6;
-      7'd41: rom_code = 3'd7;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd2;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd5;
-      7'd46: rom_code = 3'd7;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd3;
-      7'd49: rom_code = 3'd3;
-      7'd50: rom_code = 3'd7;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd5;
-      7'd56: rom_code = 3'd3;
-      7'd57: rom_code = 3'd2;
-      7'd58: rom_code = 3'd1;
-      7'd59: rom_code = 3'd1;
-      7'd60: rom_code = 3'd7;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd6;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd5;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd7;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd2;
-      7'd69: rom_code = 3'd7;
-      7'd71: rom_code = 3'd3;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd1;
-      7'd75: rom_code = 3'd1;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd7;
-      7'd79: rom_code = 3'd2;
-      7'd80: rom_code = 3'd3;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd7;
-      7'd85: rom_code = 3'd3;
-      7'd86: rom_code = 3'd7;
-      7'd87: rom_code = 3'd7;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd2;
-      7'd90: rom_code = 3'd1;
-      7'd91: rom_code = 3'd7;
-      7'd92: rom_code = 3'd2;
-      7'd93: rom_code = 3'd2;
-      7'd94: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_45 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd7;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd5;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd6;
-      7'd 6: rom_code = 3'd5;
-      7'd 7: rom_code = 3'd6;
-      7'd 8: rom_code = 3'd6;
-      7'd 9: rom_code = 3'd1;
-      7'd10: rom_code = 3'd6;
-      7'd11: rom_code = 3'd3;
-      7'd12: rom_code = 3'd2;
-      7'd14: rom_code = 3'd2;
-      7'd15: rom_code = 3'd6;
-      7'd16: rom_code = 3'd7;
-      7'd17: rom_code = 3'd7;
-      7'd18: rom_code = 3'd3;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd2;
-      7'd21: rom_code = 3'd1;
-      7'd22: rom_code = 3'd5;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd3;
-      7'd26: rom_code = 3'd6;
-      7'd27: rom_code = 3'd1;
-      7'd28: rom_code = 3'd7;
-      7'd29: rom_code = 3'd1;
-      7'd30: rom_code = 3'd2;
-      7'd31: rom_code = 3'd3;
-      7'd33: rom_code = 3'd2;
-      7'd35: rom_code = 3'd3;
-      7'd36: rom_code = 3'd1;
-      7'd37: rom_code = 3'd6;
-      7'd38: rom_code = 3'd2;
-      7'd39: rom_code = 3'd6;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd5;
-      7'd43: rom_code = 3'd7;
-      7'd44: rom_code = 3'd7;
-      7'd45: rom_code = 3'd7;
-      7'd46: rom_code = 3'd5;
-      7'd47: rom_code = 3'd7;
-      7'd48: rom_code = 3'd7;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd7;
-      7'd52: rom_code = 3'd7;
-      7'd53: rom_code = 3'd5;
-      7'd54: rom_code = 3'd1;
-      7'd55: rom_code = 3'd6;
-      7'd56: rom_code = 3'd6;
-      7'd57: rom_code = 3'd5;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd7;
-      7'd60: rom_code = 3'd3;
-      7'd61: rom_code = 3'd5;
-      7'd62: rom_code = 3'd7;
-      7'd64: rom_code = 3'd2;
-      7'd65: rom_code = 3'd5;
-      7'd66: rom_code = 3'd1;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd1;
-      7'd70: rom_code = 3'd7;
-      7'd71: rom_code = 3'd7;
-      7'd73: rom_code = 3'd1;
-      7'd76: rom_code = 3'd6;
-      7'd77: rom_code = 3'd6;
-      7'd78: rom_code = 3'd5;
-      7'd79: rom_code = 3'd7;
-      7'd80: rom_code = 3'd1;
-      7'd81: rom_code = 3'd2;
-      7'd82: rom_code = 3'd6;
-      7'd85: rom_code = 3'd3;
-      7'd87: rom_code = 3'd5;
-      7'd88: rom_code = 3'd5;
-      7'd91: rom_code = 3'd5;
-      7'd92: rom_code = 3'd5;
-      7'd93: rom_code = 3'd5;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_46 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd5;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd2;
-      7'd 3: rom_code = 3'd7;
-      7'd 4: rom_code = 3'd6;
-      7'd 5: rom_code = 3'd3;
-      7'd 6: rom_code = 3'd1;
-      7'd 9: rom_code = 3'd2;
-      7'd10: rom_code = 3'd7;
-      7'd11: rom_code = 3'd2;
-      7'd12: rom_code = 3'd5;
-      7'd13: rom_code = 3'd1;
-      7'd14: rom_code = 3'd1;
-      7'd15: rom_code = 3'd2;
-      7'd16: rom_code = 3'd1;
-      7'd17: rom_code = 3'd2;
-      7'd19: rom_code = 3'd5;
-      7'd21: rom_code = 3'd5;
-      7'd22: rom_code = 3'd2;
-      7'd23: rom_code = 3'd7;
-      7'd25: rom_code = 3'd6;
-      7'd26: rom_code = 3'd5;
-      7'd27: rom_code = 3'd2;
-      7'd28: rom_code = 3'd6;
-      7'd29: rom_code = 3'd3;
-      7'd30: rom_code = 3'd5;
-      7'd32: rom_code = 3'd5;
-      7'd33: rom_code = 3'd7;
-      7'd34: rom_code = 3'd3;
-      7'd36: rom_code = 3'd7;
-      7'd37: rom_code = 3'd5;
-      7'd38: rom_code = 3'd1;
-      7'd39: rom_code = 3'd7;
-      7'd40: rom_code = 3'd1;
-      7'd41: rom_code = 3'd2;
-      7'd42: rom_code = 3'd6;
-      7'd43: rom_code = 3'd1;
-      7'd44: rom_code = 3'd2;
-      7'd45: rom_code = 3'd6;
-      7'd47: rom_code = 3'd5;
-      7'd48: rom_code = 3'd7;
-      7'd49: rom_code = 3'd5;
-      7'd50: rom_code = 3'd1;
-      7'd51: rom_code = 3'd2;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd2;
-      7'd54: rom_code = 3'd7;
-      7'd56: rom_code = 3'd7;
-      7'd57: rom_code = 3'd6;
-      7'd58: rom_code = 3'd6;
-      7'd59: rom_code = 3'd5;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd6;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd6;
-      7'd64: rom_code = 3'd1;
-      7'd65: rom_code = 3'd1;
-      7'd66: rom_code = 3'd5;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd3;
-      7'd69: rom_code = 3'd3;
-      7'd70: rom_code = 3'd1;
-      7'd71: rom_code = 3'd1;
-      7'd72: rom_code = 3'd5;
-      7'd73: rom_code = 3'd1;
-      7'd74: rom_code = 3'd6;
-      7'd75: rom_code = 3'd6;
-      7'd76: rom_code = 3'd6;
-      7'd78: rom_code = 3'd2;
-      7'd79: rom_code = 3'd1;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd2;
-      7'd84: rom_code = 3'd5;
-      7'd85: rom_code = 3'd1;
-      7'd86: rom_code = 3'd6;
-      7'd87: rom_code = 3'd2;
-      7'd88: rom_code = 3'd6;
-      7'd89: rom_code = 3'd5;
-      7'd90: rom_code = 3'd5;
-      7'd92: rom_code = 3'd5;
-      7'd93: rom_code = 3'd2;
-      7'd94: rom_code = 3'd6;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-(* keep_hierarchy *)
-module neat_l2_nrn_47 (
-  input  wire               mac_clk,
-  input  wire               reset,
-  input  wire               rom_en,
-  input  wire               mac_en,
-  input  wire [6:0]         rom_addr,
-  input  wire               d_sign,
-  input  wire [7:0]         d_mag,
-  output wire [15:0]        acc
-);
-  reg [2:0] rom_code;
-  always @* begin
-    case (rom_addr)
-      7'd 0: rom_code = 3'd6;
-      7'd 1: rom_code = 3'd6;
-      7'd 2: rom_code = 3'd1;
-      7'd 3: rom_code = 3'd5;
-      7'd 5: rom_code = 3'd5;
-      7'd 6: rom_code = 3'd1;
-      7'd 7: rom_code = 3'd5;
-      7'd12: rom_code = 3'd7;
-      7'd13: rom_code = 3'd2;
-      7'd14: rom_code = 3'd7;
-      7'd16: rom_code = 3'd7;
-      7'd18: rom_code = 3'd2;
-      7'd19: rom_code = 3'd1;
-      7'd20: rom_code = 3'd1;
-      7'd21: rom_code = 3'd6;
-      7'd22: rom_code = 3'd7;
-      7'd23: rom_code = 3'd7;
-      7'd24: rom_code = 3'd1;
-      7'd25: rom_code = 3'd1;
-      7'd26: rom_code = 3'd5;
-      7'd28: rom_code = 3'd5;
-      7'd30: rom_code = 3'd5;
-      7'd31: rom_code = 3'd6;
-      7'd32: rom_code = 3'd1;
-      7'd33: rom_code = 3'd1;
-      7'd34: rom_code = 3'd1;
-      7'd35: rom_code = 3'd7;
-      7'd36: rom_code = 3'd5;
-      7'd37: rom_code = 3'd6;
-      7'd39: rom_code = 3'd2;
-      7'd40: rom_code = 3'd2;
-      7'd41: rom_code = 3'd5;
-      7'd42: rom_code = 3'd7;
-      7'd43: rom_code = 3'd5;
-      7'd44: rom_code = 3'd5;
-      7'd45: rom_code = 3'd1;
-      7'd46: rom_code = 3'd6;
-      7'd48: rom_code = 3'd6;
-      7'd49: rom_code = 3'd2;
-      7'd50: rom_code = 3'd1;
-      7'd52: rom_code = 3'd6;
-      7'd53: rom_code = 3'd7;
-      7'd54: rom_code = 3'd2;
-      7'd55: rom_code = 3'd2;
-      7'd57: rom_code = 3'd3;
-      7'd58: rom_code = 3'd2;
-      7'd59: rom_code = 3'd6;
-      7'd60: rom_code = 3'd1;
-      7'd61: rom_code = 3'd7;
-      7'd62: rom_code = 3'd7;
-      7'd63: rom_code = 3'd2;
-      7'd64: rom_code = 3'd6;
-      7'd65: rom_code = 3'd6;
-      7'd66: rom_code = 3'd2;
-      7'd67: rom_code = 3'd7;
-      7'd68: rom_code = 3'd1;
-      7'd69: rom_code = 3'd5;
-      7'd71: rom_code = 3'd7;
-      7'd72: rom_code = 3'd7;
-      7'd73: rom_code = 3'd3;
-      7'd75: rom_code = 3'd3;
-      7'd76: rom_code = 3'd7;
-      7'd77: rom_code = 3'd5;
-      7'd79: rom_code = 3'd7;
-      7'd81: rom_code = 3'd5;
-      7'd82: rom_code = 3'd7;
-      7'd83: rom_code = 3'd5;
-      7'd84: rom_code = 3'd6;
-      7'd86: rom_code = 3'd5;
-      7'd87: rom_code = 3'd6;
-      7'd88: rom_code = 3'd7;
-      7'd89: rom_code = 3'd2;
-      7'd90: rom_code = 3'd2;
-      7'd91: rom_code = 3'd5;
-      7'd92: rom_code = 3'd2;
-      7'd93: rom_code = 3'd7;
-      7'd94: rom_code = 3'd6;
-      7'd95: rom_code = 3'd7;
-      default: rom_code = 3'd0;
-    endcase
-  end
-  neat_pot3_nrn u_nrn (
-    .mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en),
-    .rom_code(rom_code), .d_sign(d_sign), .d_mag(d_mag), .acc(acc)
-  );
-endmodule
-
-module neat_trunk_l1 (
-  input  wire              mac_clk,
-  input  wire              reset,
-  input  wire              rom_en,
-  input  wire              mac_en,
-  input  wire [6:0]        rom_addr,
-  input  wire              d_sign,
-  input  wire [7:0]        d_mag,
-  output wire [96*16-1:0]  acc_flat
-);
-  neat_l1_nrn_0 u_n0 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[15:0]));
-  neat_l1_nrn_1 u_n1 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[31:16]));
-  neat_l1_nrn_2 u_n2 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[47:32]));
-  neat_l1_nrn_3 u_n3 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[63:48]));
-  neat_l1_nrn_4 u_n4 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[79:64]));
-  neat_l1_nrn_5 u_n5 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[95:80]));
-  neat_l1_nrn_6 u_n6 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[111:96]));
-  neat_l1_nrn_7 u_n7 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[127:112]));
-  neat_l1_nrn_8 u_n8 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[143:128]));
-  neat_l1_nrn_9 u_n9 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[159:144]));
-  neat_l1_nrn_10 u_n10 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[175:160]));
-  neat_l1_nrn_11 u_n11 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[191:176]));
-  neat_l1_nrn_12 u_n12 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[207:192]));
-  neat_l1_nrn_13 u_n13 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[223:208]));
-  neat_l1_nrn_14 u_n14 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[239:224]));
-  neat_l1_nrn_15 u_n15 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[255:240]));
-  neat_l1_nrn_16 u_n16 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[271:256]));
-  neat_l1_nrn_17 u_n17 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[287:272]));
-  neat_l1_nrn_18 u_n18 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[303:288]));
-  neat_l1_nrn_19 u_n19 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[319:304]));
-  neat_l1_nrn_20 u_n20 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[335:320]));
-  neat_l1_nrn_21 u_n21 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[351:336]));
-  neat_l1_nrn_22 u_n22 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[367:352]));
-  neat_l1_nrn_23 u_n23 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[383:368]));
-  neat_l1_nrn_24 u_n24 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[399:384]));
-  neat_l1_nrn_25 u_n25 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[415:400]));
-  neat_l1_nrn_26 u_n26 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[431:416]));
-  neat_l1_nrn_27 u_n27 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[447:432]));
-  neat_l1_nrn_28 u_n28 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[463:448]));
-  neat_l1_nrn_29 u_n29 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[479:464]));
-  neat_l1_nrn_30 u_n30 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[495:480]));
-  neat_l1_nrn_31 u_n31 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[511:496]));
-  neat_l1_nrn_32 u_n32 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[527:512]));
-  neat_l1_nrn_33 u_n33 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[543:528]));
-  neat_l1_nrn_34 u_n34 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[559:544]));
-  neat_l1_nrn_35 u_n35 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[575:560]));
-  neat_l1_nrn_36 u_n36 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[591:576]));
-  neat_l1_nrn_37 u_n37 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[607:592]));
-  neat_l1_nrn_38 u_n38 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[623:608]));
-  neat_l1_nrn_39 u_n39 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[639:624]));
-  neat_l1_nrn_40 u_n40 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[655:640]));
-  neat_l1_nrn_41 u_n41 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[671:656]));
-  neat_l1_nrn_42 u_n42 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[687:672]));
-  neat_l1_nrn_43 u_n43 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[703:688]));
-  neat_l1_nrn_44 u_n44 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[719:704]));
-  neat_l1_nrn_45 u_n45 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[735:720]));
-  neat_l1_nrn_46 u_n46 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[751:736]));
-  neat_l1_nrn_47 u_n47 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[767:752]));
-  neat_l1_nrn_48 u_n48 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[783:768]));
-  neat_l1_nrn_49 u_n49 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[799:784]));
-  neat_l1_nrn_50 u_n50 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[815:800]));
-  neat_l1_nrn_51 u_n51 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[831:816]));
-  neat_l1_nrn_52 u_n52 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[847:832]));
-  neat_l1_nrn_53 u_n53 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[863:848]));
-  neat_l1_nrn_54 u_n54 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[879:864]));
-  neat_l1_nrn_55 u_n55 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[895:880]));
-  neat_l1_nrn_56 u_n56 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[911:896]));
-  neat_l1_nrn_57 u_n57 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[927:912]));
-  neat_l1_nrn_58 u_n58 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[943:928]));
-  neat_l1_nrn_59 u_n59 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[959:944]));
-  neat_l1_nrn_60 u_n60 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[975:960]));
-  neat_l1_nrn_61 u_n61 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[991:976]));
-  neat_l1_nrn_62 u_n62 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1007:992]));
-  neat_l1_nrn_63 u_n63 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1023:1008]));
-  neat_l1_nrn_64 u_n64 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1039:1024]));
-  neat_l1_nrn_65 u_n65 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1055:1040]));
-  neat_l1_nrn_66 u_n66 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1071:1056]));
-  neat_l1_nrn_67 u_n67 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1087:1072]));
-  neat_l1_nrn_68 u_n68 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1103:1088]));
-  neat_l1_nrn_69 u_n69 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1119:1104]));
-  neat_l1_nrn_70 u_n70 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1135:1120]));
-  neat_l1_nrn_71 u_n71 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1151:1136]));
-  neat_l1_nrn_72 u_n72 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1167:1152]));
-  neat_l1_nrn_73 u_n73 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1183:1168]));
-  neat_l1_nrn_74 u_n74 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1199:1184]));
-  neat_l1_nrn_75 u_n75 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1215:1200]));
-  neat_l1_nrn_76 u_n76 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1231:1216]));
-  neat_l1_nrn_77 u_n77 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1247:1232]));
-  neat_l1_nrn_78 u_n78 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1263:1248]));
-  neat_l1_nrn_79 u_n79 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1279:1264]));
-  neat_l1_nrn_80 u_n80 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1295:1280]));
-  neat_l1_nrn_81 u_n81 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1311:1296]));
-  neat_l1_nrn_82 u_n82 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1327:1312]));
-  neat_l1_nrn_83 u_n83 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1343:1328]));
-  neat_l1_nrn_84 u_n84 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1359:1344]));
-  neat_l1_nrn_85 u_n85 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1375:1360]));
-  neat_l1_nrn_86 u_n86 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1391:1376]));
-  neat_l1_nrn_87 u_n87 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1407:1392]));
-  neat_l1_nrn_88 u_n88 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1423:1408]));
-  neat_l1_nrn_89 u_n89 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1439:1424]));
-  neat_l1_nrn_90 u_n90 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1455:1440]));
-  neat_l1_nrn_91 u_n91 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1471:1456]));
-  neat_l1_nrn_92 u_n92 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1487:1472]));
-  neat_l1_nrn_93 u_n93 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1503:1488]));
-  neat_l1_nrn_94 u_n94 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1519:1504]));
-  neat_l1_nrn_95 u_n95 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[1535:1520]));
-endmodule
-
-module neat_trunk_l2 (
-  input  wire              mac_clk,
-  input  wire              reset,
-  input  wire              rom_en,
-  input  wire              mac_en,
-  input  wire [6:0]        rom_addr,
-  input  wire              d_sign,
-  input  wire [7:0]        d_mag,
-  output wire [48*16-1:0]  acc_flat
-);
-  neat_l2_nrn_0 u_n0 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[15:0]));
-  neat_l2_nrn_1 u_n1 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[31:16]));
-  neat_l2_nrn_2 u_n2 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[47:32]));
-  neat_l2_nrn_3 u_n3 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[63:48]));
-  neat_l2_nrn_4 u_n4 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[79:64]));
-  neat_l2_nrn_5 u_n5 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[95:80]));
-  neat_l2_nrn_6 u_n6 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[111:96]));
-  neat_l2_nrn_7 u_n7 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[127:112]));
-  neat_l2_nrn_8 u_n8 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[143:128]));
-  neat_l2_nrn_9 u_n9 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[159:144]));
-  neat_l2_nrn_10 u_n10 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[175:160]));
-  neat_l2_nrn_11 u_n11 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[191:176]));
-  neat_l2_nrn_12 u_n12 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[207:192]));
-  neat_l2_nrn_13 u_n13 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[223:208]));
-  neat_l2_nrn_14 u_n14 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[239:224]));
-  neat_l2_nrn_15 u_n15 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[255:240]));
-  neat_l2_nrn_16 u_n16 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[271:256]));
-  neat_l2_nrn_17 u_n17 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[287:272]));
-  neat_l2_nrn_18 u_n18 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[303:288]));
-  neat_l2_nrn_19 u_n19 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[319:304]));
-  neat_l2_nrn_20 u_n20 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[335:320]));
-  neat_l2_nrn_21 u_n21 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[351:336]));
-  neat_l2_nrn_22 u_n22 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[367:352]));
-  neat_l2_nrn_23 u_n23 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[383:368]));
-  neat_l2_nrn_24 u_n24 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[399:384]));
-  neat_l2_nrn_25 u_n25 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[415:400]));
-  neat_l2_nrn_26 u_n26 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[431:416]));
-  neat_l2_nrn_27 u_n27 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[447:432]));
-  neat_l2_nrn_28 u_n28 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[463:448]));
-  neat_l2_nrn_29 u_n29 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[479:464]));
-  neat_l2_nrn_30 u_n30 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[495:480]));
-  neat_l2_nrn_31 u_n31 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[511:496]));
-  neat_l2_nrn_32 u_n32 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[527:512]));
-  neat_l2_nrn_33 u_n33 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[543:528]));
-  neat_l2_nrn_34 u_n34 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[559:544]));
-  neat_l2_nrn_35 u_n35 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[575:560]));
-  neat_l2_nrn_36 u_n36 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[591:576]));
-  neat_l2_nrn_37 u_n37 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[607:592]));
-  neat_l2_nrn_38 u_n38 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[623:608]));
-  neat_l2_nrn_39 u_n39 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[639:624]));
-  neat_l2_nrn_40 u_n40 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[655:640]));
-  neat_l2_nrn_41 u_n41 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[671:656]));
-  neat_l2_nrn_42 u_n42 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[687:672]));
-  neat_l2_nrn_43 u_n43 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[703:688]));
-  neat_l2_nrn_44 u_n44 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[719:704]));
-  neat_l2_nrn_45 u_n45 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[735:720]));
-  neat_l2_nrn_46 u_n46 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[751:736]));
-  neat_l2_nrn_47 u_n47 (.mac_clk(mac_clk), .reset(reset), .rom_en(rom_en), .mac_en(mac_en), .rom_addr(rom_addr), .d_sign(d_sign), .d_mag(d_mag), .acc(acc_flat[767:752]));
+// the filter-bank network: layer 1 80 x 96 and layer 2 96 x 48 weight codes; non-zero 6380 and 3881
+(* keep_hierarchy *)
+module neat_fb_r1_c0 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[3] | l[4] | l[6] | l[7] | l[11] | l[13] | l[14] | l[15] | l[16] | l[20] | l[23] | l[24] | l[25] | l[26] | l[28] | l[30] | l[31] | l[36] | l[40] | l[41] | l[44] | l[50] | l[53] | l[54] | l[55] | l[57] | l[60] | l[61] | l[62] | l[64] | l[65] | l[67] | l[68] | l[70] | l[71] | l[76] | l[79];
+  assign w[1] = l[0] | l[2] | l[5] | l[6] | l[7] | l[8] | l[12] | l[15] | l[17] | l[19] | l[20] | l[21] | l[22] | l[23] | l[24] | l[26] | l[27] | l[30] | l[32] | l[33] | l[34] | l[35] | l[37] | l[39] | l[40] | l[42] | l[44] | l[45] | l[46] | l[48] | l[49] | l[50] | l[51] | l[57] | l[58] | l[59] | l[63] | l[68] | l[69] | l[72] | l[73] | l[77] | l[78];
+  assign w[2] = l[0] | l[5] | l[7] | l[8] | l[11] | l[12] | l[15] | l[17] | l[20] | l[25] | l[27] | l[28] | l[31] | l[35] | l[37] | l[40] | l[41] | l[42] | l[44] | l[46] | l[48] | l[49] | l[51] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[67] | l[68] | l[71] | l[72] | l[76] | l[77] | l[78] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c1 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[7] | l[8] | l[12] | l[14] | l[15] | l[19] | l[20] | l[21] | l[25] | l[26] | l[27] | l[29] | l[30] | l[31] | l[32] | l[33] | l[35] | l[36] | l[39] | l[40] | l[41] | l[43] | l[44] | l[45] | l[46] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[58] | l[60] | l[62] | l[64] | l[65] | l[67] | l[68] | l[70] | l[72] | l[75] | l[76];
+  assign w[1] = l[2] | l[3] | l[5] | l[8] | l[9] | l[11] | l[12] | l[13] | l[14] | l[15] | l[16] | l[18] | l[23] | l[24] | l[25] | l[26] | l[27] | l[28] | l[31] | l[33] | l[35] | l[36] | l[37] | l[38] | l[40] | l[42] | l[44] | l[45] | l[47] | l[48] | l[50] | l[51] | l[52] | l[54] | l[55] | l[57] | l[58] | l[60] | l[69] | l[70] | l[73] | l[75] | l[77] | l[78];
+  assign w[2] = l[8] | l[11] | l[12] | l[14] | l[18] | l[20] | l[21] | l[24] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[36] | l[37] | l[38] | l[41] | l[42] | l[44] | l[45] | l[46] | l[50] | l[51] | l[52] | l[55] | l[56] | l[57] | l[64] | l[65] | l[68] | l[69] | l[70] | l[72] | l[73] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c2 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[4] | l[6] | l[7] | l[9] | l[11] | l[12] | l[13] | l[14] | l[15] | l[19] | l[21] | l[22] | l[26] | l[28] | l[30] | l[33] | l[35] | l[36] | l[38] | l[40] | l[41] | l[43] | l[44] | l[46] | l[47] | l[49] | l[50] | l[52] | l[53] | l[55] | l[61] | l[62] | l[69] | l[70] | l[72] | l[73] | l[74] | l[75] | l[79];
+  assign w[1] = l[1] | l[2] | l[3] | l[10] | l[16] | l[20] | l[22] | l[24] | l[25] | l[27] | l[28] | l[29] | l[31] | l[32] | l[34] | l[36] | l[37] | l[39] | l[42] | l[45] | l[46] | l[48] | l[51] | l[52] | l[53] | l[54] | l[55] | l[57] | l[58] | l[59] | l[60] | l[63] | l[64] | l[65] | l[68] | l[70];
+  assign w[2] = l[2] | l[3] | l[9] | l[10] | l[11] | l[15] | l[20] | l[22] | l[25] | l[26] | l[29] | l[35] | l[40] | l[41] | l[42] | l[45] | l[47] | l[48] | l[50] | l[51] | l[53] | l[54] | l[55] | l[58] | l[65] | l[68] | l[72] | l[73];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c3 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[2] | l[3] | l[5] | l[7] | l[11] | l[14] | l[16] | l[17] | l[22] | l[24] | l[27] | l[29] | l[30] | l[32] | l[33] | l[35] | l[36] | l[42] | l[44] | l[46] | l[47] | l[50] | l[52] | l[53] | l[55] | l[57] | l[59] | l[60] | l[69] | l[70] | l[72] | l[73] | l[74] | l[76] | l[78];
+  assign w[1] = l[0] | l[2] | l[3] | l[4] | l[6] | l[8] | l[12] | l[13] | l[14] | l[15] | l[19] | l[20] | l[21] | l[22] | l[23] | l[25] | l[28] | l[29] | l[32] | l[35] | l[38] | l[40] | l[41] | l[43] | l[45] | l[49] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[58] | l[59] | l[62] | l[63] | l[65] | l[66] | l[67] | l[73] | l[75] | l[79];
+  assign w[2] = l[0] | l[5] | l[6] | l[7] | l[13] | l[14] | l[17] | l[20] | l[23] | l[25] | l[29] | l[30] | l[32] | l[33] | l[43] | l[45] | l[47] | l[49] | l[50] | l[52] | l[54] | l[55] | l[59] | l[60] | l[62] | l[63] | l[65] | l[67] | l[69] | l[72] | l[75] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c4 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[5] | l[6] | l[8] | l[9] | l[11] | l[18] | l[22] | l[23] | l[24] | l[25] | l[27] | l[31] | l[33] | l[35] | l[37] | l[38] | l[41] | l[43] | l[45] | l[46] | l[48] | l[49] | l[52] | l[53] | l[54] | l[57] | l[60] | l[61] | l[62] | l[64] | l[65] | l[69] | l[70] | l[71] | l[72] | l[73] | l[74] | l[78];
+  assign w[1] = l[2] | l[3] | l[4] | l[14] | l[16] | l[17] | l[19] | l[20] | l[22] | l[26] | l[28] | l[29] | l[30] | l[32] | l[34] | l[35] | l[36] | l[37] | l[38] | l[39] | l[40] | l[42] | l[43] | l[50] | l[52] | l[54] | l[55] | l[59] | l[63] | l[66] | l[67] | l[68] | l[77] | l[78] | l[79];
+  assign w[2] = l[4] | l[5] | l[6] | l[8] | l[14] | l[19] | l[23] | l[24] | l[25] | l[28] | l[29] | l[30] | l[32] | l[34] | l[39] | l[43] | l[49] | l[50] | l[52] | l[53] | l[54] | l[55] | l[60] | l[61] | l[62] | l[63] | l[66] | l[67] | l[70] | l[71] | l[72] | l[74] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c5 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[37] = ra[2] & rb[5];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[3] | l[5] | l[6] | l[7] | l[10] | l[12] | l[14] | l[16] | l[17] | l[18] | l[20] | l[25] | l[26] | l[29] | l[34] | l[37] | l[40] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[54] | l[55] | l[57] | l[58] | l[59] | l[60] | l[62] | l[64] | l[65] | l[67] | l[68] | l[69] | l[72] | l[76] | l[77] | l[78];
+  assign w[1] = l[2] | l[5] | l[6] | l[7] | l[8] | l[13] | l[14] | l[15] | l[20] | l[24] | l[25] | l[27] | l[28] | l[29] | l[30] | l[31] | l[32] | l[33] | l[34] | l[41] | l[45] | l[46] | l[47] | l[48] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[59] | l[62] | l[63] | l[65] | l[70] | l[71] | l[73] | l[74] | l[75] | l[79];
+  assign w[2] = l[1] | l[3] | l[6] | l[15] | l[17] | l[18] | l[20] | l[26] | l[29] | l[30] | l[31] | l[33] | l[40] | l[42] | l[43] | l[45] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[62] | l[63] | l[65] | l[67] | l[72] | l[74] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c6 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[5] | l[8] | l[9] | l[10] | l[11] | l[12] | l[13] | l[14] | l[15] | l[16] | l[20] | l[21] | l[22] | l[31] | l[32] | l[33] | l[34] | l[36] | l[38] | l[40] | l[43] | l[44] | l[45] | l[46] | l[47] | l[50] | l[51] | l[52] | l[54] | l[56] | l[57] | l[58] | l[59] | l[60] | l[64] | l[66] | l[68] | l[72] | l[74] | l[75] | l[77];
+  assign w[1] = l[3] | l[4] | l[5] | l[6] | l[10] | l[16] | l[17] | l[20] | l[22] | l[23] | l[25] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[33] | l[34] | l[35] | l[37] | l[38] | l[40] | l[41] | l[43] | l[44] | l[45] | l[48] | l[49] | l[53] | l[56] | l[59] | l[60] | l[63] | l[65] | l[69] | l[70] | l[71] | l[73] | l[75] | l[76] | l[78];
+  assign w[2] = l[2] | l[3] | l[4] | l[5] | l[6] | l[10] | l[11] | l[12] | l[14] | l[16] | l[17] | l[21] | l[23] | l[25] | l[32] | l[36] | l[37] | l[40] | l[41] | l[46] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[60] | l[64] | l[66] | l[68] | l[69] | l[70] | l[71] | l[74] | l[75] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c7 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[3] | l[4] | l[6] | l[8] | l[9] | l[10] | l[11] | l[12] | l[13] | l[14] | l[15] | l[19] | l[20] | l[21] | l[22] | l[27] | l[32] | l[33] | l[34] | l[35] | l[36] | l[37] | l[38] | l[39] | l[44] | l[45] | l[48] | l[53] | l[55] | l[56] | l[58] | l[60] | l[61] | l[62] | l[65] | l[69] | l[75] | l[76] | l[77] | l[78] | l[79];
+  assign w[1] = l[2] | l[3] | l[5] | l[6] | l[7] | l[12] | l[13] | l[16] | l[18] | l[24] | l[26] | l[28] | l[30] | l[32] | l[33] | l[35] | l[40] | l[42] | l[47] | l[48] | l[49] | l[51] | l[52] | l[53] | l[55] | l[56] | l[57] | l[59] | l[60] | l[63] | l[64] | l[67] | l[68] | l[71] | l[77] | l[78];
+  assign w[2] = l[1] | l[3] | l[5] | l[6] | l[7] | l[8] | l[12] | l[13] | l[14] | l[19] | l[21] | l[22] | l[24] | l[26] | l[32] | l[33] | l[34] | l[35] | l[38] | l[39] | l[42] | l[45] | l[47] | l[48] | l[52] | l[55] | l[56] | l[57] | l[58] | l[62] | l[63] | l[65] | l[67] | l[68] | l[69] | l[75] | l[77] | l[78] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c8 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[2] | l[3] | l[5] | l[6] | l[7] | l[8] | l[9] | l[11] | l[12] | l[14] | l[17] | l[19] | l[23] | l[26] | l[29] | l[33] | l[42] | l[44] | l[45] | l[46] | l[48] | l[50] | l[54] | l[57] | l[58] | l[61] | l[66] | l[69] | l[73] | l[76] | l[78] | l[79];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[5] | l[6] | l[8] | l[10] | l[11] | l[13] | l[14] | l[15] | l[16] | l[18] | l[22] | l[25] | l[30] | l[32] | l[33] | l[35] | l[36] | l[37] | l[38] | l[40] | l[41] | l[43] | l[45] | l[46] | l[47] | l[48] | l[50] | l[51] | l[52] | l[53] | l[54] | l[56] | l[59] | l[60] | l[62] | l[63] | l[65] | l[68] | l[69] | l[70] | l[72] | l[73] | l[74] | l[77] | l[78];
+  assign w[2] = l[1] | l[3] | l[5] | l[6] | l[9] | l[10] | l[15] | l[17] | l[19] | l[23] | l[25] | l[29] | l[30] | l[32] | l[33] | l[35] | l[40] | l[47] | l[48] | l[50] | l[51] | l[52] | l[53] | l[54] | l[56] | l[59] | l[61] | l[62] | l[63] | l[65] | l[66] | l[74] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c9 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[3] | l[4] | l[5] | l[6] | l[8] | l[10] | l[11] | l[12] | l[14] | l[16] | l[19] | l[20] | l[22] | l[25] | l[27] | l[29] | l[30] | l[32] | l[33] | l[34] | l[35] | l[36] | l[37] | l[39] | l[43] | l[45] | l[47] | l[48] | l[50] | l[51] | l[52] | l[57] | l[58] | l[59] | l[60] | l[62] | l[63] | l[64] | l[68] | l[74] | l[76] | l[78] | l[79];
+  assign w[1] = l[0] | l[1] | l[3] | l[5] | l[7] | l[12] | l[18] | l[20] | l[21] | l[22] | l[23] | l[24] | l[26] | l[30] | l[31] | l[34] | l[35] | l[37] | l[38] | l[40] | l[41] | l[42] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[51] | l[53] | l[55] | l[56] | l[57] | l[59] | l[60] | l[61] | l[64] | l[65] | l[70] | l[71] | l[72] | l[74] | l[75];
+  assign w[2] = l[0] | l[3] | l[5] | l[7] | l[8] | l[11] | l[12] | l[14] | l[19] | l[20] | l[23] | l[25] | l[27] | l[29] | l[32] | l[35] | l[37] | l[38] | l[39] | l[41] | l[42] | l[43] | l[44] | l[46] | l[49] | l[51] | l[55] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[70] | l[71] | l[72] | l[74] | l[75] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c10 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[3] | l[5] | l[6] | l[7] | l[8] | l[9] | l[10] | l[11] | l[14] | l[17] | l[18] | l[20] | l[22] | l[23] | l[24] | l[25] | l[27] | l[29] | l[30] | l[31] | l[33] | l[34] | l[36] | l[37] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[54] | l[55] | l[56] | l[58] | l[64] | l[65] | l[68] | l[70] | l[72] | l[74] | l[77] | l[78];
+  assign w[1] = l[2] | l[3] | l[4] | l[5] | l[6] | l[7] | l[9] | l[10] | l[11] | l[12] | l[15] | l[16] | l[17] | l[18] | l[21] | l[22] | l[23] | l[25] | l[29] | l[31] | l[32] | l[35] | l[37] | l[38] | l[39] | l[41] | l[43] | l[44] | l[46] | l[50] | l[51] | l[53] | l[55] | l[56] | l[57] | l[59] | l[63] | l[65] | l[66] | l[67] | l[69] | l[75];
+  assign w[2] = l[1] | l[2] | l[5] | l[6] | l[8] | l[11] | l[12] | l[14] | l[15] | l[18] | l[20] | l[21] | l[23] | l[24] | l[25] | l[27] | l[30] | l[31] | l[32] | l[34] | l[35] | l[36] | l[38] | l[39] | l[42] | l[43] | l[44] | l[45] | l[47] | l[49] | l[50] | l[51] | l[52] | l[53] | l[55] | l[56] | l[57] | l[59] | l[63] | l[64] | l[65] | l[67] | l[68] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c11 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[2] | l[4] | l[5] | l[6] | l[11] | l[13] | l[14] | l[15] | l[23] | l[24] | l[27] | l[29] | l[30] | l[31] | l[32] | l[33] | l[36] | l[37] | l[40] | l[44] | l[45] | l[47] | l[54] | l[55] | l[58] | l[59] | l[60] | l[61] | l[62] | l[63] | l[64] | l[66] | l[69] | l[70] | l[71] | l[72] | l[74] | l[77] | l[78];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[6] | l[8] | l[12] | l[15] | l[16] | l[17] | l[18] | l[19] | l[22] | l[23] | l[24] | l[25] | l[28] | l[30] | l[31] | l[33] | l[34] | l[35] | l[36] | l[41] | l[44] | l[46] | l[47] | l[48] | l[49] | l[50] | l[51] | l[53] | l[55] | l[56] | l[58] | l[59] | l[62] | l[67] | l[68] | l[69] | l[70] | l[71] | l[75] | l[79];
+  assign w[2] = l[0] | l[2] | l[3] | l[5] | l[11] | l[13] | l[15] | l[16] | l[18] | l[22] | l[23] | l[25] | l[27] | l[29] | l[35] | l[37] | l[41] | l[44] | l[45] | l[46] | l[50] | l[51] | l[55] | l[58] | l[60] | l[64] | l[67] | l[68] | l[69] | l[70] | l[71] | l[75] | l[78] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c12 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[2] | l[4] | l[5] | l[6] | l[9] | l[10] | l[12] | l[13] | l[15] | l[18] | l[20] | l[22] | l[25] | l[26] | l[27] | l[28] | l[29] | l[32] | l[37] | l[40] | l[42] | l[43] | l[46] | l[48] | l[50] | l[51] | l[53] | l[54] | l[58] | l[63] | l[64] | l[66] | l[68] | l[71] | l[72] | l[73] | l[78] | l[79];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[4] | l[7] | l[8] | l[10] | l[11] | l[13] | l[14] | l[15] | l[16] | l[19] | l[21] | l[22] | l[23] | l[24] | l[26] | l[28] | l[30] | l[33] | l[34] | l[35] | l[37] | l[39] | l[41] | l[44] | l[45] | l[47] | l[49] | l[50] | l[54] | l[55] | l[57] | l[58] | l[59] | l[60] | l[61] | l[69] | l[75];
+  assign w[2] = l[0] | l[2] | l[7] | l[10] | l[11] | l[12] | l[18] | l[20] | l[21] | l[22] | l[25] | l[26] | l[29] | l[30] | l[41] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[51] | l[53] | l[54] | l[55] | l[58] | l[59] | l[60] | l[64] | l[69] | l[71] | l[72] | l[78] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c13 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[75] = ra[4] & rb[11];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[7] | l[9] | l[10] | l[11] | l[13] | l[14] | l[17] | l[20] | l[22] | l[24] | l[28] | l[29] | l[32] | l[33] | l[35] | l[37] | l[39] | l[40] | l[42] | l[43] | l[45] | l[47] | l[49] | l[51] | l[54] | l[55] | l[63] | l[64] | l[66] | l[75] | l[78] | l[79];
+  assign w[1] = l[0] | l[1] | l[2] | l[4] | l[5] | l[6] | l[8] | l[11] | l[12] | l[14] | l[15] | l[18] | l[19] | l[21] | l[22] | l[23] | l[25] | l[26] | l[27] | l[29] | l[32] | l[33] | l[34] | l[35] | l[36] | l[38] | l[40] | l[42] | l[43] | l[44] | l[47] | l[48] | l[50] | l[51] | l[52] | l[53] | l[54] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[62] | l[65] | l[67] | l[68] | l[70] | l[75] | l[79];
+  assign w[2] = l[0] | l[1] | l[3] | l[4] | l[6] | l[9] | l[13] | l[15] | l[17] | l[19] | l[20] | l[22] | l[28] | l[29] | l[33] | l[35] | l[40] | l[42] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[61] | l[62] | l[63] | l[65] | l[66] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c14 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[2] | l[3] | l[4] | l[8] | l[9] | l[11] | l[13] | l[15] | l[16] | l[17] | l[19] | l[21] | l[23] | l[24] | l[25] | l[26] | l[29] | l[31] | l[32] | l[35] | l[36] | l[38] | l[40] | l[41] | l[42] | l[43] | l[48] | l[49] | l[50] | l[51] | l[53] | l[54] | l[55] | l[58] | l[59] | l[61] | l[63] | l[64] | l[67] | l[68] | l[69] | l[72] | l[73] | l[74] | l[75] | l[78];
+  assign w[1] = l[0] | l[1] | l[4] | l[6] | l[10] | l[11] | l[14] | l[18] | l[20] | l[21] | l[22] | l[25] | l[26] | l[27] | l[28] | l[29] | l[30] | l[33] | l[34] | l[37] | l[38] | l[41] | l[42] | l[45] | l[47] | l[48] | l[49] | l[50] | l[52] | l[53] | l[55] | l[57] | l[58] | l[60] | l[65] | l[71] | l[72] | l[76] | l[79];
+  assign w[2] = l[4] | l[6] | l[8] | l[10] | l[11] | l[20] | l[22] | l[23] | l[25] | l[28] | l[29] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[41] | l[42] | l[45] | l[53] | l[55] | l[58] | l[64] | l[65] | l[67] | l[72] | l[73] | l[76] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c15 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[1] | l[3] | l[4] | l[6] | l[7] | l[8] | l[13] | l[14] | l[16] | l[17] | l[19] | l[20] | l[21] | l[22] | l[23] | l[26] | l[27] | l[28] | l[29] | l[30] | l[32] | l[34] | l[37] | l[38] | l[45] | l[47] | l[48] | l[49] | l[50] | l[51] | l[53] | l[56] | l[58] | l[60] | l[61] | l[65] | l[69] | l[71];
+  assign w[1] = l[3] | l[4] | l[5] | l[7] | l[10] | l[11] | l[12] | l[17] | l[18] | l[24] | l[25] | l[27] | l[30] | l[31] | l[35] | l[38] | l[39] | l[42] | l[43] | l[44] | l[48] | l[49] | l[54] | l[56] | l[58] | l[59] | l[62] | l[63] | l[64] | l[67] | l[68] | l[71] | l[72] | l[73] | l[74] | l[76] | l[77] | l[78];
+  assign w[2] = l[1] | l[4] | l[8] | l[12] | l[13] | l[19] | l[22] | l[24] | l[28] | l[32] | l[34] | l[37] | l[39] | l[42] | l[43] | l[45] | l[49] | l[50] | l[51] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[71] | l[72] | l[73] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c16 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[8] | l[10] | l[11] | l[12] | l[14] | l[15] | l[17] | l[21] | l[22] | l[23] | l[26] | l[29] | l[30] | l[31] | l[32] | l[36] | l[38] | l[42] | l[44] | l[45] | l[46] | l[47] | l[48] | l[50] | l[53] | l[55] | l[56] | l[57] | l[58] | l[60] | l[61] | l[62] | l[64] | l[66] | l[69] | l[70] | l[71] | l[72] | l[74] | l[77] | l[79];
+  assign w[1] = l[0] | l[2] | l[3] | l[4] | l[5] | l[7] | l[8] | l[11] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[20] | l[25] | l[26] | l[28] | l[30] | l[31] | l[34] | l[35] | l[42] | l[43] | l[46] | l[49] | l[50] | l[52] | l[54] | l[55] | l[56] | l[57] | l[58] | l[62] | l[63] | l[67] | l[68] | l[72] | l[75] | l[76] | l[78] | l[79];
+  assign w[2] = l[1] | l[2] | l[5] | l[7] | l[8] | l[17] | l[19] | l[21] | l[22] | l[23] | l[25] | l[26] | l[28] | l[29] | l[30] | l[36] | l[42] | l[44] | l[46] | l[47] | l[49] | l[50] | l[52] | l[55] | l[56] | l[57] | l[58] | l[60] | l[62] | l[69] | l[70] | l[71] | l[72] | l[75] | l[76] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c17 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[5] | l[6] | l[7] | l[8] | l[9] | l[10] | l[14] | l[15] | l[16] | l[18] | l[19] | l[20] | l[21] | l[23] | l[26] | l[28] | l[29] | l[30] | l[32] | l[36] | l[37] | l[39] | l[40] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[50] | l[51] | l[54] | l[57] | l[59] | l[60] | l[61] | l[64] | l[66] | l[69] | l[71] | l[72] | l[74] | l[77] | l[78] | l[79];
+  assign w[1] = l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[10] | l[11] | l[12] | l[13] | l[14] | l[15] | l[17] | l[19] | l[26] | l[27] | l[28] | l[30] | l[31] | l[34] | l[35] | l[37] | l[38] | l[40] | l[41] | l[42] | l[48] | l[49] | l[51] | l[54] | l[55] | l[58] | l[61] | l[62] | l[67] | l[68] | l[70] | l[71] | l[73] | l[76] | l[77];
+  assign w[2] = l[1] | l[4] | l[6] | l[7] | l[8] | l[9] | l[11] | l[12] | l[14] | l[19] | l[20] | l[21] | l[26] | l[27] | l[28] | l[29] | l[31] | l[32] | l[37] | l[41] | l[42] | l[46] | l[47] | l[50] | l[51] | l[55] | l[57] | l[58] | l[59] | l[61] | l[64] | l[67] | l[69] | l[70] | l[71] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c18 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[3] | l[8] | l[10] | l[12] | l[13] | l[14] | l[15] | l[18] | l[21] | l[22] | l[23] | l[24] | l[26] | l[29] | l[32] | l[34] | l[36] | l[37] | l[38] | l[40] | l[42] | l[43] | l[46] | l[47] | l[49] | l[52] | l[53] | l[56] | l[58] | l[59] | l[66] | l[67] | l[69] | l[71] | l[72] | l[73] | l[75] | l[76];
+  assign w[1] = l[2] | l[3] | l[5] | l[9] | l[11] | l[16] | l[17] | l[18] | l[20] | l[22] | l[23] | l[24] | l[25] | l[27] | l[29] | l[30] | l[31] | l[32] | l[33] | l[37] | l[38] | l[39] | l[43] | l[45] | l[47] | l[48] | l[50] | l[51] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[65] | l[70] | l[77] | l[78];
+  assign w[2] = l[0] | l[2] | l[3] | l[5] | l[8] | l[9] | l[12] | l[13] | l[14] | l[16] | l[17] | l[18] | l[20] | l[22] | l[23] | l[25] | l[27] | l[29] | l[33] | l[34] | l[36] | l[37] | l[38] | l[39] | l[45] | l[51] | l[53] | l[55] | l[57] | l[58] | l[61] | l[65] | l[69] | l[70] | l[71] | l[72] | l[73];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c19 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[63] = ra[3] & rb[15];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[9] | l[11] | l[12] | l[13] | l[14] | l[15] | l[16] | l[18] | l[22] | l[23] | l[24] | l[26] | l[29] | l[30] | l[31] | l[32] | l[33] | l[36] | l[37] | l[38] | l[39] | l[40] | l[42] | l[43] | l[45] | l[47] | l[51] | l[52] | l[55] | l[56] | l[59] | l[67] | l[68] | l[69] | l[71] | l[73] | l[74] | l[75] | l[76] | l[78];
+  assign w[1] = l[1] | l[2] | l[4] | l[5] | l[6] | l[7] | l[8] | l[9] | l[10] | l[11] | l[14] | l[15] | l[16] | l[18] | l[19] | l[20] | l[21] | l[26] | l[27] | l[28] | l[29] | l[30] | l[34] | l[35] | l[36] | l[37] | l[38] | l[41] | l[42] | l[44] | l[46] | l[48] | l[49] | l[51] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[63] | l[68] | l[69] | l[70] | l[72] | l[75] | l[76] | l[77];
+  assign w[2] = l[4] | l[6] | l[8] | l[9] | l[14] | l[16] | l[18] | l[19] | l[22] | l[23] | l[24] | l[26] | l[27] | l[28] | l[29] | l[32] | l[33] | l[34] | l[36] | l[37] | l[38] | l[39] | l[40] | l[42] | l[45] | l[46] | l[51] | l[55] | l[57] | l[58] | l[60] | l[63] | l[69] | l[70] | l[71] | l[72] | l[73] | l[74] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c20 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[2] | l[4] | l[7] | l[8] | l[9] | l[10] | l[14] | l[16] | l[17] | l[18] | l[20] | l[21] | l[22] | l[23] | l[27] | l[35] | l[36] | l[37] | l[38] | l[40] | l[41] | l[42] | l[43] | l[45] | l[47] | l[48] | l[50] | l[52] | l[53] | l[57] | l[58] | l[59] | l[60] | l[61] | l[62] | l[64] | l[67] | l[68] | l[69] | l[72] | l[74] | l[76] | l[77] | l[78];
+  assign w[1] = l[0] | l[1] | l[5] | l[9] | l[11] | l[12] | l[13] | l[15] | l[17] | l[20] | l[24] | l[26] | l[27] | l[28] | l[29] | l[31] | l[32] | l[33] | l[37] | l[38] | l[40] | l[43] | l[44] | l[45] | l[46] | l[47] | l[49] | l[51] | l[54] | l[55] | l[56] | l[57] | l[59] | l[64] | l[67] | l[68] | l[70] | l[71] | l[75] | l[79];
+  assign w[2] = l[0] | l[5] | l[7] | l[8] | l[9] | l[13] | l[14] | l[17] | l[18] | l[20] | l[22] | l[27] | l[28] | l[29] | l[33] | l[37] | l[38] | l[42] | l[44] | l[51] | l[55] | l[57] | l[58] | l[61] | l[62] | l[64] | l[71] | l[72] | l[75] | l[76] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c21 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[3] | l[7] | l[9] | l[11] | l[12] | l[13] | l[16] | l[17] | l[22] | l[25] | l[26] | l[27] | l[28] | l[29] | l[33] | l[36] | l[37] | l[38] | l[39] | l[40] | l[41] | l[42] | l[44] | l[48] | l[49] | l[54] | l[57] | l[60] | l[61] | l[63] | l[65] | l[66] | l[67] | l[68] | l[69] | l[71] | l[73] | l[74] | l[77] | l[78];
+  assign w[1] = l[1] | l[5] | l[8] | l[9] | l[11] | l[14] | l[15] | l[18] | l[19] | l[20] | l[21] | l[24] | l[26] | l[27] | l[29] | l[30] | l[31] | l[32] | l[34] | l[35] | l[37] | l[38] | l[43] | l[46] | l[50] | l[51] | l[52] | l[55] | l[58] | l[59] | l[62] | l[70] | l[72] | l[75] | l[78];
+  assign w[2] = l[0] | l[5] | l[8] | l[9] | l[14] | l[17] | l[18] | l[20] | l[21] | l[26] | l[27] | l[28] | l[29] | l[33] | l[37] | l[38] | l[43] | l[50] | l[51] | l[52] | l[54] | l[55] | l[57] | l[61] | l[63] | l[67] | l[68] | l[69] | l[70] | l[72] | l[74] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c22 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[3] | l[5] | l[6] | l[12] | l[13] | l[14] | l[15] | l[16] | l[20] | l[22] | l[24] | l[25] | l[26] | l[30] | l[32] | l[35] | l[36] | l[37] | l[40] | l[42] | l[43] | l[47] | l[52] | l[53] | l[55] | l[56] | l[62] | l[63] | l[64] | l[68] | l[70] | l[71] | l[76] | l[77] | l[79];
+  assign w[1] = l[0] | l[2] | l[4] | l[7] | l[8] | l[9] | l[10] | l[11] | l[12] | l[15] | l[18] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[31] | l[32] | l[33] | l[34] | l[36] | l[39] | l[42] | l[43] | l[45] | l[48] | l[49] | l[53] | l[55] | l[56] | l[57] | l[58] | l[67] | l[69] | l[74] | l[76];
+  assign w[2] = l[0] | l[1] | l[2] | l[3] | l[4] | l[6] | l[7] | l[8] | l[11] | l[12] | l[16] | l[20] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[28] | l[31] | l[32] | l[34] | l[35] | l[36] | l[40] | l[42] | l[45] | l[48] | l[55] | l[58] | l[62] | l[69] | l[74] | l[77] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c23 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[4] | l[9] | l[11] | l[12] | l[13] | l[15] | l[17] | l[18] | l[19] | l[20] | l[21] | l[22] | l[24] | l[28] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[36] | l[37] | l[38] | l[39] | l[41] | l[42] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[62] | l[65] | l[71] | l[73] | l[76] | l[77] | l[78] | l[79];
+  assign w[1] = l[1] | l[2] | l[5] | l[6] | l[11] | l[12] | l[13] | l[14] | l[15] | l[17] | l[19] | l[21] | l[22] | l[23] | l[25] | l[27] | l[28] | l[29] | l[30] | l[31] | l[32] | l[34] | l[37] | l[38] | l[40] | l[41] | l[42] | l[43] | l[44] | l[46] | l[47] | l[48] | l[50] | l[51] | l[52] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[63] | l[66] | l[67] | l[68] | l[71] | l[72] | l[74] | l[75] | l[76] | l[77] | l[78];
+  assign w[2] = l[0] | l[1] | l[2] | l[3] | l[4] | l[5] | l[6] | l[11] | l[12] | l[13] | l[15] | l[18] | l[21] | l[22] | l[24] | l[28] | l[31] | l[32] | l[33] | l[34] | l[35] | l[38] | l[41] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[51] | l[56] | l[57] | l[58] | l[59] | l[62] | l[63] | l[65] | l[66] | l[67] | l[68] | l[71] | l[73] | l[75] | l[76] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c24 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[2] | l[4] | l[5] | l[9] | l[10] | l[12] | l[13] | l[15] | l[18] | l[19] | l[21] | l[22] | l[24] | l[28] | l[30] | l[31] | l[32] | l[34] | l[37] | l[39] | l[40] | l[43] | l[46] | l[48] | l[52] | l[54] | l[55] | l[56] | l[58] | l[68] | l[70] | l[73] | l[74] | l[75] | l[76] | l[77];
+  assign w[1] = l[2] | l[3] | l[6] | l[7] | l[8] | l[14] | l[16] | l[17] | l[19] | l[20] | l[21] | l[23] | l[24] | l[25] | l[27] | l[28] | l[30] | l[31] | l[33] | l[35] | l[36] | l[38] | l[41] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[53] | l[57] | l[59] | l[60] | l[64] | l[65] | l[66] | l[67] | l[69] | l[71] | l[79];
+  assign w[2] = l[2] | l[3] | l[12] | l[14] | l[16] | l[18] | l[19] | l[21] | l[23] | l[25] | l[32] | l[34] | l[39] | l[40] | l[41] | l[43] | l[44] | l[45] | l[46] | l[47] | l[52] | l[53] | l[55] | l[56] | l[58] | l[60] | l[64] | l[65] | l[66] | l[67] | l[68] | l[69] | l[70] | l[71] | l[73] | l[76] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c25 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[2] | l[3] | l[7] | l[8] | l[10] | l[11] | l[13] | l[19] | l[20] | l[21] | l[23] | l[30] | l[32] | l[38] | l[39] | l[42] | l[43] | l[44] | l[45] | l[46] | l[49] | l[50] | l[52] | l[53] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[63] | l[66] | l[67] | l[68] | l[71] | l[74] | l[76] | l[77] | l[79];
+  assign w[1] = l[3] | l[4] | l[5] | l[6] | l[10] | l[12] | l[13] | l[15] | l[16] | l[18] | l[20] | l[22] | l[23] | l[24] | l[25] | l[26] | l[29] | l[30] | l[31] | l[32] | l[34] | l[35] | l[38] | l[44] | l[45] | l[48] | l[49] | l[51] | l[54] | l[55] | l[62] | l[64] | l[65] | l[70] | l[72] | l[75];
+  assign w[2] = l[2] | l[3] | l[4] | l[5] | l[6] | l[7] | l[12] | l[13] | l[16] | l[19] | l[23] | l[24] | l[25] | l[26] | l[29] | l[32] | l[39] | l[49] | l[50] | l[52] | l[54] | l[56] | l[57] | l[58] | l[60] | l[62] | l[64] | l[67] | l[68] | l[70] | l[71] | l[75] | l[76] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c26 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[15] = ra[0] & rb[15];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[4] | l[5] | l[10] | l[12] | l[24] | l[27] | l[30] | l[31] | l[32] | l[33] | l[34] | l[37] | l[38] | l[39] | l[40] | l[41] | l[42] | l[43] | l[44] | l[46] | l[50] | l[51] | l[52] | l[54] | l[55] | l[56] | l[58] | l[60] | l[64] | l[66] | l[67] | l[68] | l[72] | l[73] | l[74] | l[76] | l[78];
+  assign w[1] = l[0] | l[3] | l[7] | l[11] | l[15] | l[18] | l[20] | l[22] | l[23] | l[25] | l[26] | l[27] | l[29] | l[32] | l[34] | l[35] | l[36] | l[37] | l[38] | l[43] | l[44] | l[45] | l[47] | l[48] | l[49] | l[51] | l[54] | l[55] | l[57] | l[58] | l[60] | l[61] | l[66] | l[75] | l[77] | l[78] | l[79];
+  assign w[2] = l[3] | l[4] | l[5] | l[7] | l[10] | l[23] | l[24] | l[25] | l[26] | l[27] | l[29] | l[30] | l[36] | l[37] | l[38] | l[39] | l[41] | l[44] | l[47] | l[49] | l[50] | l[51] | l[55] | l[56] | l[57] | l[60] | l[61] | l[73] | l[75] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c27 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[2] | l[3] | l[6] | l[7] | l[8] | l[9] | l[11] | l[12] | l[13] | l[15] | l[18] | l[20] | l[23] | l[26] | l[27] | l[28] | l[30] | l[32] | l[33] | l[35] | l[36] | l[37] | l[38] | l[42] | l[44] | l[46] | l[48] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[60] | l[61] | l[64] | l[65] | l[66] | l[69] | l[74] | l[75] | l[79];
+  assign w[1] = l[1] | l[2] | l[4] | l[5] | l[6] | l[9] | l[14] | l[16] | l[19] | l[21] | l[22] | l[24] | l[26] | l[27] | l[28] | l[29] | l[31] | l[34] | l[35] | l[37] | l[40] | l[41] | l[44] | l[45] | l[46] | l[47] | l[50] | l[54] | l[55] | l[57] | l[59] | l[65] | l[68] | l[71] | l[72] | l[73] | l[76];
+  assign w[2] = l[1] | l[4] | l[5] | l[6] | l[7] | l[9] | l[12] | l[14] | l[16] | l[19] | l[20] | l[21] | l[24] | l[26] | l[29] | l[30] | l[32] | l[33] | l[35] | l[40] | l[42] | l[48] | l[50] | l[52] | l[53] | l[54] | l[55] | l[60] | l[64] | l[65] | l[66] | l[68] | l[76];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c28 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[3] | l[5] | l[8] | l[13] | l[15] | l[16] | l[19] | l[20] | l[21] | l[24] | l[25] | l[32] | l[33] | l[41] | l[44] | l[49] | l[51] | l[53] | l[56] | l[57] | l[59] | l[62] | l[64] | l[68] | l[70] | l[71] | l[72] | l[73] | l[75] | l[76] | l[77];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[5] | l[6] | l[7] | l[8] | l[11] | l[12] | l[13] | l[14] | l[16] | l[17] | l[18] | l[19] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[27] | l[28] | l[30] | l[31] | l[32] | l[34] | l[35] | l[38] | l[39] | l[40] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[55] | l[58] | l[59] | l[61] | l[63] | l[64] | l[65] | l[66] | l[67] | l[68] | l[69] | l[71] | l[73] | l[74] | l[76] | l[78];
+  assign w[2] = l[1] | l[3] | l[5] | l[6] | l[12] | l[22] | l[23] | l[24] | l[25] | l[27] | l[28] | l[30] | l[31] | l[32] | l[34] | l[35] | l[38] | l[40] | l[41] | l[43] | l[47] | l[48] | l[49] | l[53] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[65] | l[72] | l[74] | l[75] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c29 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[4] | l[6] | l[7] | l[8] | l[11] | l[12] | l[15] | l[18] | l[19] | l[20] | l[22] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[32] | l[33] | l[34] | l[35] | l[37] | l[39] | l[40] | l[42] | l[43] | l[44] | l[48] | l[54] | l[55] | l[58] | l[62] | l[66] | l[68] | l[70] | l[71] | l[72] | l[74] | l[78] | l[79];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[5] | l[9] | l[13] | l[15] | l[16] | l[17] | l[19] | l[21] | l[22] | l[25] | l[27] | l[30] | l[31] | l[36] | l[38] | l[42] | l[45] | l[47] | l[51] | l[53] | l[55] | l[57] | l[58] | l[59] | l[62] | l[64] | l[67] | l[69] | l[73] | l[77];
+  assign w[2] = l[0] | l[1] | l[2] | l[4] | l[8] | l[9] | l[19] | l[20] | l[21] | l[22] | l[24] | l[26] | l[29] | l[33] | l[35] | l[38] | l[40] | l[42] | l[44] | l[45] | l[48] | l[51] | l[53] | l[54] | l[55] | l[57] | l[58] | l[67] | l[68] | l[69] | l[72] | l[73] | l[74] | l[77] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c30 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[5] | l[6] | l[9] | l[10] | l[13] | l[17] | l[18] | l[23] | l[24] | l[25] | l[26] | l[31] | l[35] | l[36] | l[38] | l[41] | l[42] | l[44] | l[45] | l[46] | l[48] | l[50] | l[54] | l[57] | l[58] | l[61] | l[62] | l[63] | l[65] | l[66] | l[68] | l[73] | l[77] | l[78];
+  assign w[1] = l[2] | l[3] | l[7] | l[8] | l[12] | l[14] | l[15] | l[16] | l[17] | l[19] | l[20] | l[21] | l[22] | l[27] | l[28] | l[29] | l[30] | l[31] | l[33] | l[34] | l[35] | l[38] | l[39] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[51] | l[52] | l[53] | l[56] | l[58] | l[59] | l[70] | l[71] | l[76];
+  assign w[2] = l[0] | l[1] | l[2] | l[3] | l[7] | l[8] | l[12] | l[13] | l[16] | l[18] | l[19] | l[21] | l[25] | l[34] | l[39] | l[41] | l[46] | l[50] | l[53] | l[54] | l[57] | l[58] | l[62] | l[63] | l[70] | l[71] | l[73] | l[76] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c31 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[4] | l[6] | l[7] | l[8] | l[9] | l[11] | l[14] | l[17] | l[18] | l[21] | l[22] | l[23] | l[24] | l[26] | l[28] | l[31] | l[32] | l[34] | l[41] | l[43] | l[44] | l[46] | l[49] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[62] | l[67] | l[70] | l[71] | l[73] | l[76];
+  assign w[1] = l[0] | l[2] | l[4] | l[5] | l[6] | l[10] | l[12] | l[13] | l[16] | l[19] | l[20] | l[24] | l[27] | l[28] | l[29] | l[30] | l[35] | l[36] | l[37] | l[39] | l[41] | l[42] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[51] | l[55] | l[59] | l[63] | l[64] | l[65] | l[67] | l[68] | l[69] | l[71] | l[72] | l[74] | l[77] | l[78];
+  assign w[2] = l[7] | l[8] | l[9] | l[10] | l[11] | l[13] | l[14] | l[19] | l[21] | l[22] | l[26] | l[34] | l[39] | l[41] | l[44] | l[46] | l[51] | l[54] | l[55] | l[56] | l[58] | l[64] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[73] | l[74] | l[76] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c32 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[6] | l[7] | l[9] | l[10] | l[11] | l[12] | l[13] | l[17] | l[18] | l[19] | l[20] | l[21] | l[23] | l[25] | l[27] | l[28] | l[30] | l[31] | l[33] | l[35] | l[38] | l[39] | l[41] | l[42] | l[43] | l[45] | l[48] | l[51] | l[54] | l[56] | l[57] | l[58] | l[61] | l[63] | l[67] | l[69] | l[70] | l[71] | l[73] | l[74] | l[77] | l[78] | l[79];
+  assign w[1] = l[0] | l[1] | l[8] | l[9] | l[13] | l[14] | l[15] | l[18] | l[22] | l[24] | l[28] | l[32] | l[33] | l[35] | l[36] | l[37] | l[38] | l[40] | l[43] | l[44] | l[45] | l[47] | l[48] | l[49] | l[50] | l[52] | l[53] | l[55] | l[56] | l[62] | l[64] | l[65] | l[68] | l[69] | l[72] | l[75];
+  assign w[2] = l[1] | l[10] | l[12] | l[17] | l[18] | l[21] | l[22] | l[23] | l[27] | l[36] | l[37] | l[38] | l[39] | l[41] | l[43] | l[45] | l[49] | l[55] | l[63] | l[65] | l[67] | l[74] | l[75] | l[77] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c33 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[5] | l[7] | l[10] | l[13] | l[14] | l[15] | l[17] | l[18] | l[19] | l[21] | l[24] | l[26] | l[27] | l[28] | l[32] | l[34] | l[35] | l[40] | l[43] | l[44] | l[46] | l[48] | l[50] | l[52] | l[53] | l[54] | l[55] | l[59] | l[61] | l[62] | l[66] | l[67] | l[68] | l[71] | l[74] | l[75];
+  assign w[1] = l[2] | l[3] | l[8] | l[9] | l[11] | l[12] | l[15] | l[16] | l[17] | l[18] | l[21] | l[22] | l[23] | l[25] | l[26] | l[28] | l[29] | l[31] | l[32] | l[33] | l[36] | l[38] | l[40] | l[41] | l[42] | l[43] | l[45] | l[46] | l[49] | l[50] | l[54] | l[56] | l[57] | l[58] | l[59] | l[63] | l[65] | l[67] | l[69] | l[71] | l[72] | l[73] | l[76] | l[77] | l[79];
+  assign w[2] = l[0] | l[2] | l[3] | l[5] | l[7] | l[9] | l[13] | l[15] | l[17] | l[18] | l[19] | l[21] | l[22] | l[23] | l[24] | l[25] | l[29] | l[35] | l[48] | l[50] | l[52] | l[53] | l[54] | l[55] | l[62] | l[65] | l[66] | l[67] | l[68] | l[69] | l[71] | l[73] | l[76] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c34 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[7] | l[11] | l[13] | l[14] | l[15] | l[18] | l[21] | l[22] | l[23] | l[24] | l[25] | l[27] | l[28] | l[30] | l[31] | l[36] | l[37] | l[38] | l[43] | l[44] | l[46] | l[48] | l[53] | l[56] | l[58] | l[59] | l[66] | l[70] | l[71] | l[72] | l[73];
+  assign w[1] = l[0] | l[4] | l[5] | l[6] | l[8] | l[10] | l[13] | l[16] | l[17] | l[19] | l[20] | l[21] | l[22] | l[29] | l[32] | l[33] | l[34] | l[35] | l[37] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[50] | l[53] | l[55] | l[57] | l[58] | l[59] | l[60] | l[62] | l[64] | l[65] | l[68] | l[71] | l[74] | l[76];
+  assign w[2] = l[0] | l[2] | l[4] | l[6] | l[11] | l[14] | l[19] | l[20] | l[22] | l[29] | l[30] | l[31] | l[33] | l[36] | l[42] | l[43] | l[45] | l[47] | l[48] | l[53] | l[55] | l[58] | l[65] | l[72] | l[73] | l[74] | l[76];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c35 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[4] | l[5] | l[6] | l[8] | l[9] | l[11] | l[15] | l[17] | l[18] | l[19] | l[20] | l[24] | l[25] | l[26] | l[29] | l[32] | l[34] | l[35] | l[38] | l[41] | l[42] | l[43] | l[44] | l[45] | l[48] | l[49] | l[52] | l[53] | l[55] | l[56] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[66] | l[67] | l[68] | l[69] | l[70] | l[74] | l[78] | l[79];
+  assign w[1] = l[0] | l[2] | l[3] | l[5] | l[7] | l[8] | l[11] | l[12] | l[13] | l[14] | l[18] | l[20] | l[21] | l[23] | l[25] | l[26] | l[27] | l[28] | l[30] | l[33] | l[34] | l[35] | l[36] | l[37] | l[39] | l[40] | l[41] | l[42] | l[44] | l[47] | l[49] | l[51] | l[55] | l[56] | l[57] | l[58] | l[59] | l[63] | l[68] | l[69] | l[71] | l[72] | l[73] | l[75] | l[77];
+  assign w[2] = l[0] | l[5] | l[6] | l[7] | l[8] | l[9] | l[11] | l[12] | l[13] | l[14] | l[20] | l[21] | l[23] | l[24] | l[25] | l[26] | l[32] | l[33] | l[34] | l[35] | l[41] | l[42] | l[43] | l[44] | l[45] | l[51] | l[55] | l[56] | l[57] | l[58] | l[62] | l[64] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[73] | l[75] | l[77] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c36 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[5] | l[9] | l[10] | l[13] | l[14] | l[15] | l[18] | l[19] | l[21] | l[23] | l[28] | l[29] | l[31] | l[33] | l[36] | l[37] | l[39] | l[41] | l[42] | l[43] | l[46] | l[48] | l[49] | l[50] | l[51] | l[55] | l[58] | l[59] | l[60] | l[61] | l[62] | l[65] | l[66] | l[67] | l[68] | l[71] | l[77] | l[78];
+  assign w[1] = l[0] | l[1] | l[3] | l[5] | l[7] | l[8] | l[10] | l[14] | l[15] | l[17] | l[19] | l[20] | l[23] | l[25] | l[26] | l[27] | l[28] | l[30] | l[32] | l[34] | l[35] | l[37] | l[39] | l[40] | l[41] | l[44] | l[45] | l[46] | l[47] | l[48] | l[50] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[63] | l[64] | l[66] | l[67] | l[68] | l[69] | l[72] | l[73] | l[74] | l[76] | l[79];
+  assign w[2] = l[5] | l[7] | l[9] | l[10] | l[15] | l[17] | l[18] | l[25] | l[26] | l[29] | l[30] | l[32] | l[35] | l[36] | l[40] | l[41] | l[42] | l[44] | l[46] | l[47] | l[48] | l[54] | l[56] | l[58] | l[59] | l[61] | l[64] | l[66] | l[67] | l[68] | l[69] | l[71] | l[74] | l[76] | l[77] | l[78] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c37 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[73] = ra[4] & rb[9];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[3] | l[6] | l[7] | l[8] | l[10] | l[12] | l[17] | l[18] | l[19] | l[21] | l[22] | l[24] | l[26] | l[27] | l[33] | l[34] | l[36] | l[37] | l[38] | l[39] | l[43] | l[44] | l[45] | l[46] | l[48] | l[53] | l[54] | l[59] | l[64] | l[65] | l[67] | l[73] | l[76] | l[77] | l[78];
+  assign w[1] = l[0] | l[2] | l[3] | l[4] | l[5] | l[9] | l[11] | l[13] | l[14] | l[15] | l[16] | l[17] | l[20] | l[24] | l[25] | l[26] | l[27] | l[28] | l[31] | l[32] | l[35] | l[36] | l[40] | l[41] | l[42] | l[43] | l[45] | l[51] | l[52] | l[54] | l[55] | l[57] | l[59] | l[60] | l[62] | l[69] | l[76];
+  assign w[2] = l[0] | l[1] | l[4] | l[7] | l[8] | l[11] | l[12] | l[14] | l[16] | l[20] | l[24] | l[25] | l[26] | l[27] | l[28] | l[31] | l[32] | l[36] | l[42] | l[44] | l[45] | l[46] | l[51] | l[52] | l[53] | l[55] | l[57] | l[64] | l[65] | l[69] | l[73];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c38 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[4] | l[5] | l[6] | l[7] | l[8] | l[11] | l[12] | l[13] | l[17] | l[20] | l[21] | l[22] | l[23] | l[25] | l[26] | l[28] | l[30] | l[33] | l[35] | l[37] | l[38] | l[39] | l[41] | l[42] | l[45] | l[54] | l[57] | l[65] | l[66] | l[67] | l[70] | l[71] | l[73] | l[77];
+  assign w[1] = l[0] | l[1] | l[2] | l[9] | l[10] | l[12] | l[13] | l[14] | l[15] | l[16] | l[20] | l[22] | l[24] | l[26] | l[27] | l[28] | l[32] | l[34] | l[36] | l[37] | l[38] | l[40] | l[44] | l[49] | l[50] | l[51] | l[55] | l[56] | l[59] | l[60] | l[61] | l[63] | l[64] | l[68] | l[69] | l[72] | l[75] | l[79];
+  assign w[2] = l[0] | l[1] | l[2] | l[4] | l[6] | l[7] | l[9] | l[10] | l[20] | l[21] | l[22] | l[24] | l[25] | l[26] | l[35] | l[38] | l[41] | l[42] | l[44] | l[55] | l[56] | l[66] | l[67] | l[68] | l[69] | l[70] | l[72] | l[77] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c39 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[3] | l[4] | l[5] | l[6] | l[8] | l[9] | l[12] | l[16] | l[17] | l[18] | l[20] | l[24] | l[26] | l[28] | l[29] | l[31] | l[32] | l[33] | l[36] | l[37] | l[39] | l[42] | l[43] | l[44] | l[45] | l[46] | l[49] | l[51] | l[55] | l[57] | l[58] | l[59] | l[60] | l[63] | l[65] | l[67] | l[69] | l[71] | l[73] | l[78] | l[79];
+  assign w[1] = l[0] | l[1] | l[10] | l[11] | l[12] | l[14] | l[15] | l[16] | l[20] | l[21] | l[23] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[35] | l[36] | l[37] | l[40] | l[41] | l[46] | l[47] | l[50] | l[52] | l[54] | l[55] | l[56] | l[60] | l[61] | l[63] | l[64] | l[65] | l[66] | l[69] | l[70] | l[72] | l[74] | l[76] | l[78];
+  assign w[2] = l[0] | l[5] | l[6] | l[8] | l[9] | l[14] | l[15] | l[17] | l[18] | l[20] | l[25] | l[27] | l[28] | l[29] | l[33] | l[35] | l[37] | l[45] | l[47] | l[50] | l[51] | l[54] | l[56] | l[57] | l[61] | l[63] | l[65] | l[66] | l[74] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c40 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[5] | l[7] | l[10] | l[11] | l[13] | l[14] | l[20] | l[23] | l[26] | l[27] | l[28] | l[36] | l[38] | l[39] | l[40] | l[42] | l[43] | l[44] | l[48] | l[49] | l[50] | l[51] | l[57] | l[59] | l[64] | l[68] | l[69] | l[70] | l[71] | l[72] | l[73] | l[74] | l[78] | l[79];
+  assign w[1] = l[0] | l[1] | l[2] | l[5] | l[6] | l[8] | l[9] | l[12] | l[14] | l[17] | l[18] | l[19] | l[21] | l[22] | l[23] | l[24] | l[25] | l[28] | l[29] | l[30] | l[32] | l[33] | l[34] | l[35] | l[36] | l[37] | l[38] | l[39] | l[42] | l[46] | l[47] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[63] | l[66] | l[74] | l[77];
+  assign w[2] = l[0] | l[1] | l[2] | l[6] | l[9] | l[10] | l[11] | l[14] | l[18] | l[19] | l[20] | l[21] | l[22] | l[23] | l[25] | l[29] | l[34] | l[39] | l[43] | l[44] | l[50] | l[52] | l[53] | l[54] | l[55] | l[58] | l[64] | l[66] | l[68] | l[69] | l[70] | l[72] | l[73] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c41 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[10] | l[12] | l[13] | l[14] | l[15] | l[16] | l[17] | l[21] | l[22] | l[23] | l[25] | l[27] | l[28] | l[31] | l[32] | l[33] | l[35] | l[38] | l[39] | l[40] | l[42] | l[44] | l[47] | l[48] | l[49] | l[50] | l[51] | l[53] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[62] | l[64] | l[65] | l[66] | l[67] | l[68] | l[69] | l[71] | l[72] | l[75] | l[77];
+  assign w[1] = l[0] | l[3] | l[5] | l[6] | l[9] | l[11] | l[14] | l[18] | l[19] | l[20] | l[21] | l[24] | l[25] | l[26] | l[27] | l[28] | l[30] | l[31] | l[32] | l[36] | l[37] | l[39] | l[40] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[54] | l[55] | l[56] | l[59] | l[61] | l[63] | l[65] | l[67] | l[70] | l[77] | l[78] | l[79];
+  assign w[2] = l[0] | l[2] | l[6] | l[11] | l[14] | l[16] | l[18] | l[19] | l[20] | l[21] | l[25] | l[26] | l[39] | l[42] | l[44] | l[45] | l[50] | l[51] | l[53] | l[54] | l[55] | l[56] | l[60] | l[64] | l[65] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[75] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c42 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[2] | l[3] | l[4] | l[5] | l[8] | l[9] | l[11] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[20] | l[21] | l[22] | l[23] | l[24] | l[27] | l[29] | l[31] | l[34] | l[37] | l[39] | l[40] | l[41] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[50] | l[53] | l[55] | l[58] | l[59] | l[60] | l[63] | l[65] | l[66] | l[69] | l[75] | l[76] | l[77] | l[78] | l[79];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[5] | l[6] | l[7] | l[8] | l[9] | l[10] | l[12] | l[13] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[22] | l[23] | l[25] | l[26] | l[28] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[36] | l[37] | l[38] | l[40] | l[42] | l[45] | l[46] | l[49] | l[50] | l[51] | l[53] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[66] | l[70] | l[71];
+  assign w[2] = l[1] | l[2] | l[4] | l[5] | l[10] | l[15] | l[16] | l[17] | l[18] | l[21] | l[22] | l[24] | l[26] | l[27] | l[30] | l[31] | l[33] | l[35] | l[36] | l[39] | l[40] | l[41] | l[42] | l[43] | l[44] | l[46] | l[47] | l[48] | l[49] | l[53] | l[59] | l[62] | l[63] | l[66] | l[71] | l[75] | l[76] | l[78] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c43 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[5] | l[6] | l[9] | l[13] | l[15] | l[17] | l[19] | l[20] | l[24] | l[25] | l[26] | l[27] | l[28] | l[31] | l[32] | l[33] | l[36] | l[37] | l[38] | l[39] | l[42] | l[44] | l[45] | l[47] | l[48] | l[49] | l[50] | l[53] | l[55] | l[56] | l[60] | l[61] | l[63] | l[64] | l[65] | l[67] | l[68] | l[72] | l[73] | l[75] | l[76] | l[77] | l[79];
+  assign w[1] = l[0] | l[1] | l[3] | l[7] | l[10] | l[11] | l[13] | l[14] | l[15] | l[16] | l[18] | l[19] | l[21] | l[22] | l[24] | l[26] | l[27] | l[29] | l[31] | l[32] | l[34] | l[35] | l[36] | l[38] | l[40] | l[41] | l[42] | l[43] | l[44] | l[46] | l[48] | l[52] | l[53] | l[55] | l[57] | l[58] | l[59] | l[62] | l[63] | l[66] | l[69] | l[74] | l[76];
+  assign w[2] = l[0] | l[1] | l[2] | l[6] | l[9] | l[17] | l[19] | l[20] | l[21] | l[22] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[31] | l[36] | l[37] | l[38] | l[39] | l[42] | l[45] | l[46] | l[50] | l[52] | l[55] | l[56] | l[57] | l[58] | l[61] | l[68] | l[69] | l[74] | l[75] | l[77] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c44 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[5] | l[12] | l[13] | l[14] | l[16] | l[17] | l[18] | l[20] | l[23] | l[26] | l[27] | l[30] | l[31] | l[32] | l[34] | l[36] | l[37] | l[38] | l[40] | l[42] | l[43] | l[44] | l[45] | l[48] | l[52] | l[53] | l[54] | l[55] | l[56] | l[58] | l[63] | l[64] | l[65] | l[67] | l[73] | l[75] | l[77];
+  assign w[1] = l[0] | l[3] | l[4] | l[5] | l[6] | l[7] | l[10] | l[11] | l[13] | l[14] | l[15] | l[20] | l[21] | l[22] | l[24] | l[25] | l[26] | l[27] | l[29] | l[33] | l[35] | l[36] | l[38] | l[39] | l[40] | l[43] | l[45] | l[46] | l[50] | l[51] | l[52] | l[53] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[62] | l[67] | l[68] | l[74] | l[79];
+  assign w[2] = l[0] | l[2] | l[6] | l[11] | l[12] | l[14] | l[18] | l[20] | l[21] | l[23] | l[24] | l[25] | l[26] | l[27] | l[29] | l[30] | l[31] | l[34] | l[36] | l[37] | l[38] | l[39] | l[42] | l[43] | l[44] | l[45] | l[50] | l[52] | l[55] | l[56] | l[60] | l[61] | l[67] | l[68] | l[73] | l[74] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c45 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[68] = ra[4] & rb[4];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[3] | l[9] | l[10] | l[11] | l[12] | l[14] | l[15] | l[17] | l[18] | l[20] | l[22] | l[23] | l[24] | l[26] | l[27] | l[28] | l[29] | l[30] | l[32] | l[33] | l[34] | l[35] | l[37] | l[43] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[54] | l[55] | l[56] | l[63] | l[64] | l[72] | l[75] | l[76];
+  assign w[1] = l[0] | l[2] | l[4] | l[7] | l[11] | l[16] | l[19] | l[20] | l[21] | l[22] | l[25] | l[27] | l[29] | l[30] | l[31] | l[36] | l[38] | l[39] | l[40] | l[41] | l[42] | l[43] | l[46] | l[47] | l[53] | l[54] | l[58] | l[61] | l[68] | l[71] | l[73] | l[79];
+  assign w[2] = l[0] | l[9] | l[10] | l[11] | l[16] | l[20] | l[23] | l[25] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[37] | l[39] | l[43] | l[47] | l[49] | l[50] | l[51] | l[52] | l[54] | l[55] | l[63];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c46 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[5] | l[6] | l[7] | l[9] | l[13] | l[15] | l[16] | l[17] | l[18] | l[25] | l[26] | l[33] | l[34] | l[35] | l[37] | l[39] | l[41] | l[42] | l[43] | l[45] | l[48] | l[49] | l[51] | l[52] | l[53] | l[54] | l[58] | l[59] | l[60] | l[61] | l[62] | l[65] | l[68] | l[72] | l[73] | l[74] | l[75] | l[78];
+  assign w[1] = l[0] | l[2] | l[4] | l[8] | l[10] | l[12] | l[15] | l[18] | l[20] | l[22] | l[25] | l[30] | l[32] | l[33] | l[35] | l[37] | l[38] | l[41] | l[42] | l[43] | l[44] | l[45] | l[46] | l[48] | l[50] | l[51] | l[52] | l[54] | l[56] | l[58] | l[62] | l[63] | l[64] | l[65] | l[69] | l[76] | l[78] | l[79];
+  assign w[2] = l[0] | l[2] | l[5] | l[7] | l[9] | l[12] | l[13] | l[15] | l[16] | l[17] | l[18] | l[20] | l[22] | l[25] | l[35] | l[37] | l[38] | l[45] | l[48] | l[50] | l[51] | l[53] | l[54] | l[61] | l[63] | l[65] | l[68] | l[69] | l[73] | l[74] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c47 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[2] | l[3] | l[4] | l[5] | l[8] | l[10] | l[11] | l[13] | l[14] | l[15] | l[17] | l[18] | l[22] | l[24] | l[25] | l[28] | l[29] | l[31] | l[32] | l[33] | l[34] | l[38] | l[39] | l[40] | l[42] | l[43] | l[48] | l[49] | l[50] | l[51] | l[52] | l[55] | l[56] | l[58] | l[59] | l[61] | l[62] | l[63] | l[64] | l[69] | l[70] | l[73] | l[77];
+  assign w[1] = l[0] | l[1] | l[3] | l[5] | l[6] | l[7] | l[9] | l[11] | l[12] | l[14] | l[15] | l[16] | l[18] | l[20] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[27] | l[31] | l[32] | l[39] | l[41] | l[43] | l[44] | l[45] | l[48] | l[49] | l[50] | l[51] | l[54] | l[55] | l[56] | l[57] | l[60] | l[65] | l[72] | l[74] | l[75] | l[77] | l[78] | l[79];
+  assign w[2] = l[0] | l[2] | l[5] | l[6] | l[8] | l[11] | l[12] | l[14] | l[18] | l[20] | l[21] | l[23] | l[24] | l[25] | l[26] | l[29] | l[31] | l[32] | l[33] | l[34] | l[38] | l[39] | l[43] | l[45] | l[49] | l[50] | l[55] | l[56] | l[57] | l[59] | l[60] | l[61] | l[62] | l[63] | l[65] | l[69] | l[75] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c48 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[3] | l[5] | l[12] | l[13] | l[15] | l[17] | l[19] | l[20] | l[23] | l[24] | l[25] | l[28] | l[31] | l[32] | l[33] | l[35] | l[36] | l[38] | l[40] | l[41] | l[43] | l[45] | l[47] | l[49] | l[52] | l[54] | l[56] | l[58] | l[59] | l[60] | l[62] | l[64] | l[67] | l[68] | l[69] | l[70] | l[71] | l[76] | l[79];
+  assign w[1] = l[2] | l[3] | l[4] | l[5] | l[7] | l[11] | l[13] | l[14] | l[16] | l[18] | l[27] | l[28] | l[30] | l[33] | l[34] | l[35] | l[36] | l[37] | l[39] | l[40] | l[42] | l[45] | l[48] | l[50] | l[51] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[65] | l[75] | l[76] | l[77] | l[78];
+  assign w[2] = l[4] | l[11] | l[12] | l[14] | l[16] | l[18] | l[20] | l[24] | l[25] | l[27] | l[28] | l[30] | l[31] | l[32] | l[34] | l[36] | l[37] | l[38] | l[42] | l[43] | l[45] | l[49] | l[50] | l[52] | l[55] | l[63] | l[65] | l[67] | l[69] | l[70] | l[71] | l[75] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c49 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign w[0] = l[0] | l[1] | l[3] | l[7] | l[8] | l[9] | l[12] | l[13] | l[17] | l[18] | l[20] | l[21] | l[24] | l[25] | l[27] | l[28] | l[29] | l[31] | l[32] | l[33] | l[34] | l[35] | l[37] | l[38] | l[41] | l[43] | l[46] | l[47] | l[48] | l[49] | l[54] | l[55] | l[62] | l[66] | l[67] | l[69] | l[71] | l[72] | l[73] | l[77];
+  assign w[1] = l[3] | l[4] | l[5] | l[6] | l[8] | l[14] | l[16] | l[17] | l[20] | l[23] | l[26] | l[27] | l[28] | l[29] | l[31] | l[32] | l[36] | l[38] | l[39] | l[40] | l[41] | l[45] | l[46] | l[50] | l[51] | l[52] | l[53] | l[57] | l[58] | l[59] | l[64] | l[68] | l[76];
+  assign w[2] = l[0] | l[4] | l[6] | l[7] | l[8] | l[9] | l[14] | l[18] | l[20] | l[21] | l[23] | l[25] | l[26] | l[27] | l[28] | l[29] | l[34] | l[35] | l[36] | l[37] | l[38] | l[39] | l[47] | l[49] | l[50] | l[51] | l[52] | l[53] | l[57] | l[58] | l[62] | l[71] | l[72] | l[73];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c50 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[4] | l[5] | l[12] | l[13] | l[16] | l[22] | l[23] | l[26] | l[28] | l[29] | l[35] | l[36] | l[37] | l[38] | l[39] | l[41] | l[42] | l[48] | l[49] | l[54] | l[62] | l[65] | l[66] | l[69] | l[72] | l[75] | l[76] | l[77] | l[79];
+  assign w[1] = l[4] | l[5] | l[6] | l[7] | l[17] | l[18] | l[19] | l[20] | l[24] | l[25] | l[27] | l[29] | l[30] | l[31] | l[32] | l[34] | l[36] | l[37] | l[38] | l[43] | l[44] | l[46] | l[47] | l[50] | l[51] | l[53] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[67] | l[68] | l[71] | l[72] | l[74] | l[77];
+  assign w[2] = l[1] | l[4] | l[6] | l[12] | l[19] | l[20] | l[22] | l[26] | l[29] | l[30] | l[31] | l[34] | l[39] | l[41] | l[43] | l[47] | l[49] | l[50] | l[51] | l[53] | l[54] | l[55] | l[58] | l[61] | l[62] | l[65] | l[66] | l[67] | l[71] | l[72] | l[75] | l[76];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c51 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[2] | l[3] | l[5] | l[8] | l[10] | l[12] | l[15] | l[16] | l[18] | l[19] | l[20] | l[21] | l[22] | l[27] | l[28] | l[29] | l[30] | l[36] | l[38] | l[39] | l[40] | l[41] | l[45] | l[47] | l[50] | l[52] | l[53] | l[55] | l[56] | l[57] | l[59] | l[61] | l[63] | l[64] | l[65] | l[66] | l[67] | l[68] | l[69] | l[74] | l[76];
+  assign w[1] = l[0] | l[1] | l[2] | l[5] | l[6] | l[8] | l[10] | l[13] | l[14] | l[15] | l[16] | l[17] | l[19] | l[22] | l[23] | l[24] | l[25] | l[26] | l[28] | l[30] | l[32] | l[33] | l[35] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[54] | l[55] | l[56] | l[57] | l[58] | l[62] | l[66] | l[72] | l[73] | l[75] | l[78];
+  assign w[2] = l[0] | l[1] | l[6] | l[8] | l[12] | l[14] | l[19] | l[20] | l[21] | l[24] | l[26] | l[28] | l[29] | l[32] | l[33] | l[39] | l[43] | l[44] | l[45] | l[46] | l[47] | l[49] | l[50] | l[51] | l[52] | l[55] | l[56] | l[57] | l[58] | l[61] | l[62] | l[63] | l[67] | l[69] | l[72] | l[75] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c52 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[11] | l[12] | l[13] | l[14] | l[15] | l[18] | l[21] | l[22] | l[27] | l[28] | l[29] | l[30] | l[31] | l[32] | l[35] | l[36] | l[38] | l[39] | l[40] | l[41] | l[45] | l[47] | l[50] | l[51] | l[53] | l[54] | l[55] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[66] | l[67] | l[68] | l[70] | l[71] | l[72] | l[73] | l[74] | l[75] | l[78] | l[79];
+  assign w[1] = l[0] | l[2] | l[3] | l[4] | l[6] | l[9] | l[10] | l[11] | l[12] | l[17] | l[18] | l[19] | l[20] | l[21] | l[23] | l[24] | l[25] | l[26] | l[27] | l[29] | l[30] | l[33] | l[35] | l[37] | l[39] | l[40] | l[42] | l[44] | l[46] | l[47] | l[48] | l[49] | l[52] | l[55] | l[57] | l[59] | l[64] | l[70] | l[71] | l[73] | l[76] | l[77];
+  assign w[2] = l[3] | l[5] | l[10] | l[13] | l[14] | l[15] | l[17] | l[28] | l[30] | l[33] | l[35] | l[36] | l[40] | l[45] | l[46] | l[47] | l[48] | l[49] | l[54] | l[55] | l[57] | l[58] | l[59] | l[60] | l[62] | l[67] | l[68] | l[74] | l[75] | l[76] | l[77] | l[78] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c53 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[11] | l[13] | l[14] | l[15] | l[16] | l[17] | l[20] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[28] | l[29] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[36] | l[38] | l[40] | l[42] | l[43] | l[44] | l[45] | l[49] | l[50] | l[51] | l[54] | l[56] | l[57] | l[58] | l[59] | l[60] | l[62] | l[64] | l[66] | l[68] | l[69] | l[70] | l[75] | l[76] | l[77];
+  assign w[1] = l[1] | l[3] | l[4] | l[8] | l[11] | l[14] | l[15] | l[17] | l[19] | l[23] | l[25] | l[26] | l[27] | l[29] | l[31] | l[33] | l[34] | l[35] | l[37] | l[41] | l[42] | l[43] | l[44] | l[45] | l[48] | l[49] | l[50] | l[51] | l[53] | l[56] | l[58] | l[62] | l[63] | l[67] | l[69] | l[74] | l[78];
+  assign w[2] = l[1] | l[4] | l[11] | l[13] | l[15] | l[17] | l[20] | l[24] | l[29] | l[30] | l[31] | l[33] | l[35] | l[41] | l[43] | l[45] | l[49] | l[54] | l[64] | l[67] | l[68] | l[69] | l[74] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c54 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[6] | l[8] | l[12] | l[13] | l[14] | l[17] | l[18] | l[19] | l[20] | l[27] | l[29] | l[31] | l[32] | l[33] | l[34] | l[38] | l[40] | l[44] | l[45] | l[46] | l[48] | l[49] | l[51] | l[52] | l[53] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[67] | l[71] | l[73] | l[75] | l[77] | l[78] | l[79];
+  assign w[1] = l[0] | l[3] | l[4] | l[6] | l[7] | l[9] | l[10] | l[11] | l[14] | l[15] | l[16] | l[21] | l[23] | l[25] | l[26] | l[28] | l[29] | l[30] | l[31] | l[35] | l[36] | l[37] | l[39] | l[40] | l[41] | l[43] | l[44] | l[46] | l[48] | l[55] | l[56] | l[59] | l[60] | l[68] | l[69] | l[70] | l[77];
+  assign w[2] = l[0] | l[4] | l[6] | l[7] | l[8] | l[9] | l[12] | l[13] | l[14] | l[16] | l[17] | l[18] | l[19] | l[23] | l[25] | l[27] | l[28] | l[29] | l[34] | l[36] | l[37] | l[39] | l[45] | l[53] | l[57] | l[61] | l[63] | l[70] | l[71] | l[73] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c55 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[6] | l[11] | l[14] | l[15] | l[19] | l[23] | l[28] | l[31] | l[33] | l[34] | l[37] | l[38] | l[40] | l[41] | l[42] | l[45] | l[47] | l[50] | l[51] | l[52] | l[56] | l[57] | l[58] | l[59] | l[62] | l[63] | l[64] | l[69] | l[71] | l[73] | l[78] | l[79];
+  assign w[1] = l[0] | l[3] | l[5] | l[7] | l[8] | l[9] | l[13] | l[17] | l[20] | l[21] | l[22] | l[23] | l[25] | l[26] | l[27] | l[28] | l[30] | l[31] | l[32] | l[36] | l[37] | l[38] | l[42] | l[43] | l[44] | l[47] | l[49] | l[50] | l[51] | l[52] | l[54] | l[55] | l[57] | l[58] | l[60] | l[61] | l[62] | l[67] | l[69] | l[70] | l[73] | l[76];
+  assign w[2] = l[0] | l[4] | l[6] | l[7] | l[8] | l[13] | l[19] | l[20] | l[21] | l[27] | l[28] | l[33] | l[37] | l[40] | l[42] | l[47] | l[49] | l[50] | l[51] | l[52] | l[56] | l[57] | l[58] | l[60] | l[61] | l[62] | l[64] | l[70] | l[71] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c56 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[3] | l[10] | l[11] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[20] | l[21] | l[23] | l[25] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[33] | l[34] | l[35] | l[36] | l[38] | l[39] | l[41] | l[44] | l[47] | l[50] | l[58] | l[59] | l[62] | l[63] | l[65] | l[68] | l[70] | l[72] | l[74] | l[75] | l[76];
+  assign w[1] = l[0] | l[1] | l[5] | l[6] | l[7] | l[8] | l[10] | l[11] | l[12] | l[13] | l[14] | l[15] | l[16] | l[19] | l[20] | l[22] | l[23] | l[24] | l[25] | l[26] | l[28] | l[29] | l[32] | l[34] | l[35] | l[36] | l[37] | l[40] | l[42] | l[45] | l[46] | l[48] | l[49] | l[51] | l[53] | l[57] | l[58] | l[61] | l[66] | l[72] | l[73] | l[75] | l[76] | l[79];
+  assign w[2] = l[3] | l[5] | l[6] | l[11] | l[12] | l[13] | l[14] | l[16] | l[17] | l[23] | l[24] | l[25] | l[26] | l[27] | l[29] | l[32] | l[33] | l[36] | l[37] | l[39] | l[41] | l[45] | l[46] | l[49] | l[59] | l[61] | l[63] | l[68] | l[70] | l[73] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c57 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign w[0] = l[0] | l[2] | l[3] | l[7] | l[10] | l[11] | l[13] | l[14] | l[17] | l[18] | l[19] | l[20] | l[24] | l[25] | l[26] | l[27] | l[30] | l[35] | l[36] | l[40] | l[41] | l[43] | l[46] | l[50] | l[53] | l[56] | l[57] | l[58] | l[60] | l[62] | l[64] | l[66] | l[69] | l[70] | l[72] | l[75] | l[76];
+  assign w[1] = l[1] | l[3] | l[5] | l[6] | l[9] | l[10] | l[12] | l[14] | l[15] | l[18] | l[21] | l[22] | l[23] | l[25] | l[28] | l[29] | l[32] | l[33] | l[34] | l[35] | l[38] | l[39] | l[40] | l[41] | l[42] | l[43] | l[45] | l[46] | l[47] | l[48] | l[49] | l[51] | l[52] | l[56] | l[61] | l[63] | l[65] | l[74] | l[77];
+  assign w[2] = l[1] | l[2] | l[6] | l[9] | l[11] | l[14] | l[18] | l[19] | l[21] | l[23] | l[24] | l[25] | l[27] | l[28] | l[29] | l[34] | l[36] | l[39] | l[43] | l[45] | l[47] | l[49] | l[50] | l[52] | l[53] | l[56] | l[58] | l[60] | l[61] | l[62] | l[64] | l[69] | l[75] | l[76];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c58 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[62] = ra[3] & rb[14];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[6] | l[7] | l[8] | l[10] | l[15] | l[16] | l[17] | l[18] | l[19] | l[20] | l[21] | l[23] | l[25] | l[26] | l[27] | l[29] | l[33] | l[34] | l[35] | l[37] | l[38] | l[40] | l[41] | l[42] | l[46] | l[47] | l[48] | l[50] | l[51] | l[54] | l[56] | l[57] | l[58] | l[65] | l[66] | l[67] | l[69] | l[70] | l[71] | l[72] | l[73] | l[76] | l[77];
+  assign w[1] = l[1] | l[2] | l[3] | l[5] | l[6] | l[8] | l[11] | l[13] | l[14] | l[20] | l[24] | l[25] | l[27] | l[28] | l[29] | l[31] | l[32] | l[36] | l[41] | l[46] | l[47] | l[49] | l[50] | l[51] | l[52] | l[53] | l[55] | l[57] | l[59] | l[62] | l[67] | l[68] | l[74] | l[75] | l[78];
+  assign w[2] = l[0] | l[6] | l[8] | l[14] | l[16] | l[18] | l[19] | l[20] | l[26] | l[27] | l[28] | l[29] | l[33] | l[34] | l[40] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[55] | l[56] | l[57] | l[58] | l[62] | l[65] | l[71] | l[72] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c59 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[1] | l[3] | l[4] | l[8] | l[12] | l[15] | l[16] | l[19] | l[20] | l[24] | l[28] | l[30] | l[32] | l[35] | l[36] | l[39] | l[40] | l[41] | l[42] | l[43] | l[44] | l[45] | l[46] | l[48] | l[49] | l[51] | l[52] | l[53] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[63] | l[64] | l[65] | l[69] | l[71] | l[72] | l[73] | l[75] | l[76] | l[77];
+  assign w[1] = l[4] | l[5] | l[6] | l[7] | l[8] | l[9] | l[10] | l[12] | l[13] | l[16] | l[17] | l[18] | l[21] | l[22] | l[23] | l[24] | l[25] | l[27] | l[29] | l[31] | l[32] | l[33] | l[36] | l[37] | l[41] | l[43] | l[44] | l[45] | l[47] | l[48] | l[49] | l[50] | l[53] | l[54] | l[56] | l[57] | l[58] | l[61] | l[62] | l[65] | l[68] | l[69] | l[72] | l[74] | l[76] | l[77] | l[78];
+  assign w[2] = l[1] | l[4] | l[5] | l[6] | l[7] | l[10] | l[12] | l[15] | l[16] | l[19] | l[20] | l[22] | l[24] | l[25] | l[27] | l[28] | l[30] | l[31] | l[32] | l[36] | l[40] | l[45] | l[47] | l[48] | l[49] | l[51] | l[57] | l[60] | l[65] | l[68] | l[69] | l[72] | l[74] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c60 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[5] | l[10] | l[11] | l[14] | l[15] | l[17] | l[18] | l[19] | l[21] | l[23] | l[25] | l[26] | l[27] | l[32] | l[33] | l[34] | l[36] | l[37] | l[43] | l[44] | l[45] | l[46] | l[48] | l[49] | l[50] | l[51] | l[52] | l[56] | l[58] | l[59] | l[62] | l[63] | l[65] | l[66] | l[71] | l[72] | l[76] | l[78] | l[79];
+  assign w[1] = l[0] | l[2] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[9] | l[10] | l[12] | l[13] | l[15] | l[16] | l[18] | l[20] | l[26] | l[27] | l[29] | l[30] | l[33] | l[34] | l[35] | l[37] | l[38] | l[39] | l[43] | l[44] | l[45] | l[46] | l[47] | l[53] | l[54] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[66] | l[67] | l[68] | l[69] | l[70] | l[74];
+  assign w[2] = l[0] | l[2] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[9] | l[10] | l[11] | l[12] | l[15] | l[16] | l[18] | l[19] | l[20] | l[21] | l[23] | l[25] | l[27] | l[32] | l[35] | l[37] | l[39] | l[48] | l[53] | l[54] | l[65] | l[66] | l[67] | l[68] | l[69] | l[70] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c61 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[2] | l[3] | l[5] | l[6] | l[7] | l[8] | l[10] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[20] | l[21] | l[22] | l[24] | l[25] | l[26] | l[28] | l[31] | l[32] | l[33] | l[35] | l[36] | l[38] | l[39] | l[40] | l[42] | l[45] | l[46] | l[47] | l[49] | l[50] | l[51] | l[53] | l[54] | l[58] | l[59] | l[63] | l[64] | l[67] | l[68] | l[69] | l[71] | l[72] | l[76] | l[78];
+  assign w[1] = l[2] | l[4] | l[5] | l[6] | l[8] | l[10] | l[11] | l[12] | l[13] | l[14] | l[15] | l[19] | l[21] | l[22] | l[23] | l[24] | l[26] | l[27] | l[29] | l[30] | l[31] | l[32] | l[34] | l[38] | l[41] | l[43] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[55] | l[56] | l[58] | l[59] | l[61] | l[62] | l[67] | l[69] | l[73] | l[75] | l[77] | l[78] | l[79];
+  assign w[2] = l[2] | l[3] | l[4] | l[5] | l[7] | l[10] | l[11] | l[12] | l[13] | l[15] | l[17] | l[18] | l[22] | l[24] | l[25] | l[27] | l[30] | l[31] | l[32] | l[33] | l[36] | l[38] | l[40] | l[41] | l[42] | l[43] | l[46] | l[47] | l[48] | l[49] | l[52] | l[53] | l[54] | l[59] | l[63] | l[67] | l[68] | l[69] | l[73] | l[77] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c62 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[4] | l[6] | l[7] | l[8] | l[9] | l[10] | l[11] | l[14] | l[15] | l[18] | l[19] | l[24] | l[25] | l[30] | l[31] | l[34] | l[35] | l[36] | l[38] | l[41] | l[42] | l[44] | l[46] | l[48] | l[55] | l[58] | l[60] | l[61] | l[63] | l[64] | l[65] | l[68] | l[72] | l[74] | l[75] | l[76] | l[78] | l[79];
+  assign w[1] = l[3] | l[4] | l[5] | l[6] | l[9] | l[11] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[21] | l[22] | l[24] | l[25] | l[26] | l[27] | l[29] | l[31] | l[32] | l[33] | l[34] | l[35] | l[36] | l[37] | l[38] | l[40] | l[43] | l[44] | l[45] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[64] | l[67] | l[69] | l[70] | l[71] | l[74] | l[77];
+  assign w[2] = l[0] | l[3] | l[4] | l[5] | l[6] | l[7] | l[9] | l[10] | l[11] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[22] | l[24] | l[31] | l[34] | l[35] | l[36] | l[37] | l[38] | l[43] | l[44] | l[46] | l[48] | l[51] | l[56] | l[57] | l[59] | l[63] | l[64] | l[65] | l[69] | l[71] | l[74] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c63 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[4] | l[7] | l[8] | l[12] | l[13] | l[14] | l[18] | l[19] | l[24] | l[26] | l[30] | l[33] | l[34] | l[35] | l[37] | l[38] | l[39] | l[41] | l[42] | l[43] | l[44] | l[50] | l[52] | l[54] | l[56] | l[57] | l[58] | l[62] | l[63] | l[64] | l[66] | l[67] | l[71] | l[72] | l[73] | l[75] | l[76] | l[77] | l[78];
+  assign w[1] = l[0] | l[2] | l[4] | l[10] | l[11] | l[15] | l[16] | l[19] | l[20] | l[22] | l[25] | l[27] | l[28] | l[30] | l[31] | l[32] | l[33] | l[36] | l[37] | l[38] | l[40] | l[42] | l[44] | l[45] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[55] | l[56] | l[57] | l[60] | l[61] | l[67] | l[68] | l[69] | l[70] | l[74] | l[79];
+  assign w[2] = l[0] | l[2] | l[3] | l[8] | l[13] | l[14] | l[15] | l[16] | l[19] | l[25] | l[26] | l[39] | l[43] | l[44] | l[47] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[56] | l[61] | l[62] | l[63] | l[64] | l[66] | l[67] | l[68] | l[69] | l[70] | l[71] | l[76] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c64 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[5] | l[7] | l[9] | l[11] | l[12] | l[14] | l[15] | l[17] | l[18] | l[21] | l[22] | l[25] | l[26] | l[27] | l[30] | l[33] | l[35] | l[38] | l[40] | l[41] | l[42] | l[44] | l[50] | l[51] | l[53] | l[55] | l[56] | l[58] | l[60] | l[62] | l[64] | l[65] | l[68] | l[71] | l[72] | l[73] | l[74] | l[76] | l[77];
+  assign w[1] = l[3] | l[4] | l[8] | l[9] | l[13] | l[16] | l[20] | l[24] | l[26] | l[28] | l[29] | l[30] | l[31] | l[36] | l[37] | l[38] | l[39] | l[43] | l[44] | l[45] | l[46] | l[47] | l[49] | l[52] | l[53] | l[55] | l[58] | l[60] | l[61] | l[62] | l[66] | l[67] | l[69] | l[70] | l[78] | l[79];
+  assign w[2] = l[5] | l[8] | l[11] | l[12] | l[13] | l[15] | l[18] | l[20] | l[21] | l[25] | l[26] | l[33] | l[35] | l[38] | l[41] | l[43] | l[44] | l[45] | l[50] | l[51] | l[55] | l[56] | l[58] | l[65] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[73] | l[74] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c65 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[6] | l[9] | l[11] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[20] | l[22] | l[26] | l[28] | l[29] | l[30] | l[35] | l[36] | l[37] | l[38] | l[39] | l[43] | l[44] | l[45] | l[49] | l[50] | l[51] | l[53] | l[54] | l[55] | l[58] | l[59] | l[62] | l[64] | l[65] | l[66] | l[67] | l[68] | l[70] | l[71] | l[74] | l[79];
+  assign w[1] = l[1] | l[3] | l[4] | l[7] | l[9] | l[13] | l[15] | l[17] | l[19] | l[20] | l[21] | l[23] | l[25] | l[27] | l[29] | l[30] | l[31] | l[32] | l[36] | l[37] | l[38] | l[41] | l[42] | l[44] | l[46] | l[53] | l[54] | l[55] | l[56] | l[57] | l[59] | l[60] | l[61] | l[65] | l[70] | l[73];
+  assign w[2] = l[0] | l[2] | l[4] | l[6] | l[9] | l[12] | l[14] | l[16] | l[17] | l[18] | l[19] | l[20] | l[22] | l[26] | l[27] | l[29] | l[30] | l[35] | l[36] | l[37] | l[38] | l[39] | l[41] | l[43] | l[45] | l[49] | l[57] | l[60] | l[61] | l[70] | l[71] | l[74];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c66 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[3] | l[4] | l[5] | l[6] | l[7] | l[10] | l[13] | l[15] | l[16] | l[19] | l[20] | l[23] | l[25] | l[29] | l[30] | l[31] | l[32] | l[34] | l[38] | l[41] | l[42] | l[46] | l[47] | l[49] | l[50] | l[52] | l[53] | l[54] | l[56] | l[58] | l[64] | l[66] | l[69] | l[70] | l[71] | l[72] | l[75] | l[77] | l[78] | l[79];
+  assign w[1] = l[0] | l[2] | l[5] | l[8] | l[12] | l[14] | l[15] | l[17] | l[18] | l[21] | l[22] | l[24] | l[26] | l[27] | l[28] | l[33] | l[34] | l[35] | l[36] | l[37] | l[38] | l[39] | l[40] | l[41] | l[43] | l[44] | l[45] | l[46] | l[50] | l[51] | l[52] | l[54] | l[55] | l[57] | l[59] | l[60] | l[65] | l[67] | l[74] | l[77];
+  assign w[2] = l[0] | l[2] | l[5] | l[13] | l[14] | l[15] | l[16] | l[17] | l[18] | l[20] | l[21] | l[23] | l[24] | l[25] | l[29] | l[31] | l[34] | l[35] | l[39] | l[43] | l[44] | l[50] | l[52] | l[54] | l[55] | l[56] | l[60] | l[65] | l[67] | l[69] | l[72] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c67 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[1] | l[2] | l[4] | l[10] | l[12] | l[13] | l[15] | l[16] | l[17] | l[18] | l[19] | l[20] | l[24] | l[26] | l[27] | l[29] | l[30] | l[31] | l[33] | l[36] | l[37] | l[38] | l[40] | l[41] | l[42] | l[44] | l[47] | l[50] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[66] | l[67] | l[68] | l[69] | l[72] | l[74] | l[76];
+  assign w[1] = l[0] | l[4] | l[5] | l[7] | l[10] | l[11] | l[13] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[22] | l[23] | l[24] | l[25] | l[29] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[36] | l[37] | l[38] | l[43] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[55] | l[56] | l[57] | l[58] | l[60] | l[65] | l[66] | l[67] | l[70] | l[71] | l[73] | l[74] | l[76] | l[77] | l[78];
+  assign w[2] = l[4] | l[5] | l[10] | l[11] | l[12] | l[15] | l[16] | l[17] | l[18] | l[22] | l[24] | l[30] | l[31] | l[34] | l[35] | l[36] | l[37] | l[38] | l[40] | l[41] | l[45] | l[46] | l[54] | l[59] | l[65] | l[66] | l[74] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c68 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[4] | l[5] | l[6] | l[7] | l[11] | l[12] | l[13] | l[14] | l[15] | l[17] | l[18] | l[19] | l[22] | l[23] | l[24] | l[28] | l[29] | l[34] | l[39] | l[40] | l[44] | l[45] | l[46] | l[49] | l[50] | l[51] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[64] | l[65] | l[67] | l[70] | l[72] | l[73] | l[74] | l[75] | l[76] | l[78];
+  assign w[1] = l[0] | l[3] | l[4] | l[6] | l[8] | l[10] | l[14] | l[15] | l[16] | l[17] | l[19] | l[20] | l[21] | l[22] | l[26] | l[30] | l[31] | l[32] | l[33] | l[38] | l[40] | l[41] | l[42] | l[43] | l[47] | l[48] | l[51] | l[55] | l[58] | l[59] | l[60] | l[62] | l[63] | l[69] | l[71] | l[75] | l[76];
+  assign w[2] = l[0] | l[3] | l[4] | l[6] | l[8] | l[12] | l[13] | l[14] | l[16] | l[19] | l[20] | l[21] | l[22] | l[23] | l[26] | l[28] | l[29] | l[38] | l[39] | l[42] | l[45] | l[50] | l[51] | l[55] | l[56] | l[57] | l[58] | l[63] | l[64] | l[67] | l[69] | l[72] | l[73] | l[74];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c69 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[5] | l[8] | l[9] | l[11] | l[12] | l[13] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[22] | l[24] | l[27] | l[29] | l[30] | l[31] | l[34] | l[39] | l[40] | l[44] | l[45] | l[46] | l[49] | l[50] | l[51] | l[52] | l[55] | l[56] | l[57] | l[59] | l[62] | l[64] | l[65] | l[66] | l[67] | l[68] | l[69] | l[71] | l[72] | l[73] | l[74] | l[76] | l[77] | l[78];
+  assign w[1] = l[0] | l[2] | l[3] | l[4] | l[6] | l[7] | l[10] | l[11] | l[13] | l[14] | l[17] | l[18] | l[19] | l[20] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[31] | l[32] | l[33] | l[34] | l[35] | l[37] | l[40] | l[41] | l[42] | l[43] | l[44] | l[47] | l[48] | l[50] | l[51] | l[53] | l[54] | l[56] | l[57] | l[61] | l[62] | l[68] | l[70] | l[75] | l[77] | l[79];
+  assign w[2] = l[0] | l[1] | l[2] | l[3] | l[4] | l[6] | l[7] | l[10] | l[11] | l[15] | l[17] | l[18] | l[20] | l[22] | l[23] | l[24] | l[27] | l[29] | l[30] | l[31] | l[32] | l[40] | l[41] | l[42] | l[53] | l[54] | l[55] | l[59] | l[62] | l[71] | l[72] | l[74] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c70 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[67] = ra[4] & rb[3];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[4] | l[5] | l[6] | l[10] | l[11] | l[12] | l[14] | l[17] | l[19] | l[20] | l[22] | l[25] | l[26] | l[32] | l[35] | l[36] | l[38] | l[40] | l[41] | l[46] | l[49] | l[50] | l[52] | l[53] | l[54] | l[55] | l[57] | l[60] | l[61] | l[62] | l[63] | l[64] | l[72] | l[73] | l[74] | l[77] | l[79];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[6] | l[7] | l[8] | l[9] | l[13] | l[15] | l[16] | l[18] | l[19] | l[21] | l[22] | l[23] | l[24] | l[28] | l[29] | l[33] | l[39] | l[41] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[50] | l[51] | l[52] | l[54] | l[55] | l[56] | l[62] | l[67] | l[70] | l[71] | l[75] | l[77];
+  assign w[2] = l[1] | l[5] | l[6] | l[9] | l[11] | l[13] | l[17] | l[18] | l[19] | l[20] | l[21] | l[23] | l[24] | l[25] | l[26] | l[29] | l[33] | l[36] | l[39] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[61] | l[62] | l[67] | l[70] | l[74] | l[75] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c71 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[5] | l[8] | l[10] | l[12] | l[13] | l[14] | l[15] | l[17] | l[18] | l[19] | l[20] | l[21] | l[23] | l[24] | l[26] | l[27] | l[31] | l[32] | l[36] | l[40] | l[41] | l[42] | l[43] | l[44] | l[45] | l[49] | l[50] | l[51] | l[52] | l[55] | l[57] | l[59] | l[60] | l[62] | l[63] | l[65] | l[69] | l[70] | l[73] | l[74] | l[76] | l[78] | l[79];
+  assign w[1] = l[0] | l[3] | l[4] | l[5] | l[6] | l[11] | l[12] | l[13] | l[14] | l[15] | l[17] | l[18] | l[23] | l[24] | l[26] | l[28] | l[29] | l[30] | l[32] | l[33] | l[35] | l[36] | l[37] | l[40] | l[41] | l[42] | l[43] | l[45] | l[47] | l[48] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[64] | l[66] | l[69] | l[72] | l[76] | l[77] | l[78];
+  assign w[2] = l[0] | l[1] | l[4] | l[6] | l[8] | l[11] | l[12] | l[14] | l[20] | l[21] | l[24] | l[26] | l[27] | l[28] | l[32] | l[36] | l[42] | l[45] | l[47] | l[48] | l[50] | l[51] | l[52] | l[55] | l[56] | l[57] | l[58] | l[62] | l[63] | l[65] | l[69] | l[70] | l[72] | l[73] | l[74];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c72 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[4] | l[6] | l[7] | l[8] | l[9] | l[10] | l[12] | l[13] | l[16] | l[18] | l[19] | l[20] | l[21] | l[24] | l[25] | l[26] | l[28] | l[29] | l[31] | l[32] | l[35] | l[39] | l[40] | l[41] | l[42] | l[43] | l[45] | l[46] | l[50] | l[51] | l[53] | l[55] | l[57] | l[60] | l[63] | l[66] | l[67] | l[70] | l[72] | l[79];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[9] | l[11] | l[13] | l[15] | l[17] | l[20] | l[22] | l[23] | l[24] | l[26] | l[29] | l[33] | l[34] | l[38] | l[40] | l[41] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[55] | l[56] | l[57] | l[58] | l[60] | l[61] | l[62] | l[65] | l[68] | l[69] | l[70] | l[73] | l[74] | l[75] | l[77];
+  assign w[2] = l[0] | l[1] | l[2] | l[8] | l[10] | l[11] | l[13] | l[17] | l[18] | l[20] | l[21] | l[22] | l[31] | l[32] | l[33] | l[38] | l[41] | l[43] | l[44] | l[45] | l[46] | l[58] | l[61] | l[65] | l[66] | l[70] | l[72] | l[73] | l[74] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c73 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[6] | l[10] | l[12] | l[14] | l[15] | l[17] | l[20] | l[23] | l[24] | l[27] | l[28] | l[30] | l[31] | l[33] | l[37] | l[38] | l[39] | l[41] | l[42] | l[43] | l[44] | l[46] | l[49] | l[50] | l[51] | l[52] | l[53] | l[56] | l[60] | l[61] | l[63] | l[66] | l[68] | l[69] | l[71] | l[73] | l[78];
+  assign w[1] = l[0] | l[2] | l[4] | l[5] | l[6] | l[7] | l[8] | l[9] | l[10] | l[13] | l[14] | l[17] | l[21] | l[26] | l[27] | l[29] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[40] | l[41] | l[44] | l[46] | l[47] | l[48] | l[53] | l[55] | l[59] | l[60] | l[64] | l[67] | l[70] | l[74] | l[75] | l[76] | l[77] | l[79];
+  assign w[2] = l[0] | l[1] | l[2] | l[4] | l[6] | l[7] | l[8] | l[9] | l[12] | l[14] | l[15] | l[21] | l[23] | l[24] | l[27] | l[28] | l[29] | l[34] | l[42] | l[43] | l[47] | l[49] | l[50] | l[51] | l[53] | l[56] | l[61] | l[63] | l[64] | l[67] | l[69] | l[70] | l[71] | l[73] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c74 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[4] | l[6] | l[7] | l[11] | l[12] | l[14] | l[17] | l[20] | l[22] | l[23] | l[26] | l[28] | l[29] | l[33] | l[34] | l[39] | l[41] | l[42] | l[46] | l[48] | l[49] | l[52] | l[55] | l[57] | l[58] | l[63] | l[64] | l[68] | l[69] | l[70] | l[71] | l[74] | l[76] | l[78];
+  assign w[1] = l[0] | l[8] | l[10] | l[13] | l[15] | l[19] | l[21] | l[25] | l[27] | l[28] | l[29] | l[30] | l[31] | l[35] | l[38] | l[40] | l[43] | l[44] | l[45] | l[46] | l[53] | l[54] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[62] | l[64] | l[65] | l[66] | l[67] | l[68] | l[72] | l[75] | l[78] | l[79];
+  assign w[2] = l[1] | l[2] | l[4] | l[8] | l[12] | l[13] | l[14] | l[19] | l[22] | l[23] | l[25] | l[27] | l[28] | l[29] | l[31] | l[33] | l[34] | l[39] | l[42] | l[43] | l[45] | l[46] | l[49] | l[54] | l[56] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[66] | l[70] | l[71] | l[74] | l[75] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c75 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[5] | l[6] | l[7] | l[8] | l[15] | l[19] | l[20] | l[21] | l[22] | l[25] | l[26] | l[27] | l[29] | l[31] | l[32] | l[34] | l[35] | l[36] | l[37] | l[38] | l[40] | l[43] | l[45] | l[46] | l[48] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[57] | l[58] | l[59] | l[60] | l[61] | l[63] | l[64] | l[66] | l[67] | l[68] | l[69] | l[71] | l[72] | l[73] | l[79];
+  assign w[1] = l[2] | l[3] | l[4] | l[6] | l[7] | l[10] | l[11] | l[12] | l[14] | l[17] | l[22] | l[23] | l[24] | l[25] | l[28] | l[29] | l[30] | l[33] | l[36] | l[37] | l[38] | l[39] | l[40] | l[41] | l[42] | l[43] | l[44] | l[46] | l[47] | l[49] | l[50] | l[54] | l[56] | l[62] | l[68] | l[74] | l[75] | l[77] | l[78];
+  assign w[2] = l[0] | l[1] | l[2] | l[4] | l[5] | l[6] | l[11] | l[14] | l[20] | l[21] | l[23] | l[24] | l[25] | l[27] | l[28] | l[29] | l[30] | l[31] | l[34] | l[39] | l[43] | l[44] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[56] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[66] | l[71] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c76 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[9] | l[10] | l[12] | l[14] | l[15] | l[16] | l[17] | l[19] | l[20] | l[23] | l[24] | l[27] | l[28] | l[31] | l[32] | l[36] | l[37] | l[43] | l[44] | l[45] | l[50] | l[52] | l[54] | l[55] | l[57] | l[58] | l[60] | l[61] | l[63] | l[66] | l[68] | l[69] | l[70] | l[71] | l[74] | l[75] | l[76] | l[77];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[5] | l[6] | l[8] | l[14] | l[16] | l[22] | l[24] | l[25] | l[26] | l[28] | l[29] | l[30] | l[32] | l[33] | l[36] | l[37] | l[38] | l[40] | l[41] | l[42] | l[45] | l[46] | l[48] | l[54] | l[59] | l[62] | l[63] | l[64] | l[65] | l[67] | l[72] | l[75] | l[76] | l[78];
+  assign w[2] = l[0] | l[1] | l[3] | l[4] | l[5] | l[6] | l[7] | l[12] | l[15] | l[16] | l[19] | l[20] | l[22] | l[23] | l[24] | l[25] | l[26] | l[30] | l[31] | l[32] | l[33] | l[36] | l[38] | l[40] | l[41] | l[42] | l[46] | l[48] | l[50] | l[54] | l[58] | l[59] | l[60] | l[61] | l[62] | l[64] | l[65] | l[69] | l[71] | l[74] | l[76] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c77 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[2] | l[3] | l[6] | l[8] | l[9] | l[10] | l[11] | l[12] | l[14] | l[16] | l[18] | l[19] | l[23] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[32] | l[33] | l[34] | l[36] | l[41] | l[44] | l[47] | l[49] | l[51] | l[52] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[62] | l[65] | l[67] | l[69] | l[72] | l[75] | l[79];
+  assign w[1] = l[0] | l[1] | l[5] | l[7] | l[15] | l[17] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[30] | l[32] | l[33] | l[35] | l[37] | l[38] | l[39] | l[40] | l[42] | l[44] | l[45] | l[47] | l[48] | l[51] | l[52] | l[53] | l[54] | l[57] | l[58] | l[61] | l[63] | l[64] | l[68] | l[72] | l[73] | l[76] | l[77];
+  assign w[2] = l[0] | l[2] | l[3] | l[6] | l[7] | l[9] | l[10] | l[11] | l[12] | l[15] | l[16] | l[17] | l[18] | l[19] | l[23] | l[24] | l[29] | l[30] | l[32] | l[34] | l[35] | l[36] | l[39] | l[40] | l[44] | l[52] | l[54] | l[55] | l[59] | l[61] | l[62] | l[65] | l[67] | l[68] | l[69] | l[72];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c78 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[2] | l[3] | l[4] | l[5] | l[7] | l[9] | l[12] | l[14] | l[15] | l[19] | l[21] | l[22] | l[24] | l[25] | l[31] | l[33] | l[37] | l[38] | l[40] | l[41] | l[42] | l[45] | l[46] | l[48] | l[51] | l[53] | l[54] | l[55] | l[56] | l[58] | l[63] | l[66] | l[67] | l[68] | l[71] | l[73] | l[74] | l[76] | l[79];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[10] | l[11] | l[13] | l[14] | l[16] | l[17] | l[20] | l[21] | l[23] | l[25] | l[26] | l[27] | l[28] | l[29] | l[32] | l[33] | l[34] | l[35] | l[36] | l[38] | l[39] | l[40] | l[42] | l[44] | l[46] | l[47] | l[49] | l[50] | l[51] | l[53] | l[54] | l[55] | l[58] | l[59] | l[60] | l[61] | l[62] | l[65] | l[69] | l[74] | l[75] | l[77];
+  assign w[2] = l[1] | l[3] | l[4] | l[7] | l[15] | l[17] | l[19] | l[20] | l[24] | l[29] | l[31] | l[33] | l[35] | l[39] | l[40] | l[42] | l[45] | l[47] | l[48] | l[50] | l[51] | l[53] | l[54] | l[55] | l[56] | l[58] | l[62] | l[63] | l[65] | l[76] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c79 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[3] | l[4] | l[5] | l[7] | l[8] | l[10] | l[11] | l[12] | l[13] | l[18] | l[19] | l[22] | l[24] | l[25] | l[27] | l[29] | l[30] | l[31] | l[32] | l[33] | l[35] | l[40] | l[41] | l[42] | l[47] | l[48] | l[49] | l[56] | l[60] | l[61] | l[63] | l[65] | l[68] | l[69] | l[70] | l[72] | l[76] | l[77] | l[79];
+  assign w[1] = l[0] | l[2] | l[9] | l[11] | l[12] | l[13] | l[16] | l[17] | l[20] | l[21] | l[22] | l[23] | l[24] | l[26] | l[31] | l[32] | l[36] | l[37] | l[38] | l[42] | l[44] | l[46] | l[49] | l[51] | l[53] | l[55] | l[56] | l[57] | l[58] | l[64] | l[65] | l[73] | l[77] | l[78];
+  assign w[2] = l[0] | l[1] | l[2] | l[3] | l[4] | l[5] | l[7] | l[9] | l[11] | l[12] | l[19] | l[20] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[31] | l[32] | l[36] | l[38] | l[41] | l[42] | l[44] | l[46] | l[47] | l[48] | l[51] | l[53] | l[55] | l[56] | l[57] | l[58] | l[61] | l[63] | l[68] | l[69] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c80 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[7] | l[8] | l[10] | l[11] | l[12] | l[13] | l[14] | l[15] | l[19] | l[21] | l[24] | l[25] | l[26] | l[27] | l[29] | l[30] | l[31] | l[32] | l[33] | l[35] | l[36] | l[37] | l[39] | l[40] | l[44] | l[45] | l[47] | l[49] | l[54] | l[55] | l[60] | l[63] | l[65] | l[66] | l[68] | l[70] | l[78];
+  assign w[1] = l[0] | l[4] | l[5] | l[7] | l[11] | l[13] | l[14] | l[16] | l[18] | l[20] | l[21] | l[23] | l[25] | l[29] | l[30] | l[33] | l[37] | l[38] | l[40] | l[41] | l[43] | l[44] | l[45] | l[46] | l[49] | l[50] | l[51] | l[53] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[64] | l[67] | l[73] | l[74] | l[76] | l[77] | l[79];
+  assign w[2] = l[0] | l[1] | l[7] | l[8] | l[11] | l[14] | l[16] | l[18] | l[20] | l[21] | l[23] | l[25] | l[26] | l[44] | l[45] | l[47] | l[50] | l[51] | l[53] | l[55] | l[56] | l[58] | l[63] | l[65] | l[66] | l[67] | l[68] | l[73] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c81 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[6] | l[7] | l[11] | l[14] | l[15] | l[16] | l[17] | l[22] | l[23] | l[24] | l[26] | l[27] | l[28] | l[29] | l[30] | l[32] | l[34] | l[35] | l[37] | l[38] | l[40] | l[43] | l[46] | l[48] | l[50] | l[52] | l[53] | l[56] | l[61] | l[65] | l[71] | l[72] | l[74] | l[78];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[5] | l[6] | l[9] | l[10] | l[12] | l[16] | l[17] | l[19] | l[21] | l[22] | l[23] | l[24] | l[25] | l[28] | l[31] | l[32] | l[33] | l[34] | l[40] | l[41] | l[43] | l[45] | l[47] | l[48] | l[50] | l[51] | l[52] | l[53] | l[57] | l[58] | l[60] | l[62] | l[66] | l[67] | l[73] | l[75] | l[76] | l[77] | l[78] | l[79];
+  assign w[2] = l[2] | l[5] | l[7] | l[10] | l[11] | l[14] | l[15] | l[16] | l[17] | l[22] | l[23] | l[25] | l[27] | l[29] | l[30] | l[33] | l[34] | l[38] | l[40] | l[41] | l[43] | l[45] | l[58] | l[60] | l[73] | l[75] | l[76] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c82 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[2] | l[3] | l[4] | l[5] | l[7] | l[8] | l[9] | l[10] | l[11] | l[12] | l[13] | l[14] | l[15] | l[17] | l[18] | l[19] | l[23] | l[24] | l[26] | l[28] | l[29] | l[30] | l[32] | l[34] | l[36] | l[39] | l[40] | l[41] | l[42] | l[45] | l[47] | l[49] | l[50] | l[52] | l[56] | l[57] | l[58] | l[60] | l[62] | l[63] | l[64] | l[65] | l[66] | l[67] | l[70] | l[71] | l[72] | l[74] | l[77];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[5] | l[7] | l[9] | l[11] | l[13] | l[14] | l[15] | l[17] | l[18] | l[19] | l[21] | l[22] | l[23] | l[24] | l[25] | l[27] | l[29] | l[32] | l[34] | l[36] | l[37] | l[38] | l[39] | l[40] | l[42] | l[45] | l[46] | l[47] | l[49] | l[51] | l[53] | l[58] | l[61] | l[62] | l[63] | l[66] | l[68] | l[69] | l[73] | l[78];
+  assign w[2] = l[0] | l[1] | l[3] | l[4] | l[5] | l[7] | l[9] | l[17] | l[22] | l[23] | l[24] | l[25] | l[26] | l[27] | l[28] | l[32] | l[36] | l[37] | l[40] | l[42] | l[52] | l[56] | l[57] | l[58] | l[60] | l[62] | l[63] | l[71] | l[72] | l[73] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c83 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[3] | l[7] | l[10] | l[11] | l[12] | l[14] | l[17] | l[18] | l[24] | l[25] | l[26] | l[28] | l[29] | l[34] | l[36] | l[37] | l[41] | l[43] | l[47] | l[48] | l[49] | l[50] | l[55] | l[56] | l[60] | l[62] | l[65] | l[66] | l[67] | l[71] | l[72] | l[73] | l[74] | l[77] | l[78];
+  assign w[1] = l[0] | l[1] | l[4] | l[5] | l[8] | l[11] | l[12] | l[19] | l[20] | l[27] | l[30] | l[31] | l[34] | l[37] | l[38] | l[42] | l[44] | l[46] | l[48] | l[51] | l[52] | l[53] | l[56] | l[57] | l[58] | l[59] | l[61] | l[64] | l[68] | l[70] | l[75];
+  assign w[2] = l[0] | l[5] | l[8] | l[12] | l[14] | l[17] | l[18] | l[19] | l[20] | l[26] | l[27] | l[28] | l[29] | l[37] | l[38] | l[41] | l[42] | l[44] | l[46] | l[49] | l[50] | l[51] | l[52] | l[57] | l[58] | l[60] | l[61] | l[64] | l[65] | l[66] | l[67] | l[68] | l[70] | l[71] | l[72] | l[74] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c84 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[7] | l[12] | l[14] | l[15] | l[18] | l[19] | l[21] | l[24] | l[29] | l[34] | l[35] | l[38] | l[39] | l[40] | l[42] | l[43] | l[44] | l[47] | l[49] | l[52] | l[53] | l[58] | l[62] | l[64] | l[66] | l[67] | l[68] | l[69] | l[70] | l[72] | l[74] | l[75] | l[76] | l[77] | l[78] | l[79];
+  assign w[1] = l[1] | l[3] | l[4] | l[5] | l[8] | l[9] | l[10] | l[11] | l[14] | l[16] | l[19] | l[20] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[27] | l[28] | l[31] | l[32] | l[33] | l[34] | l[37] | l[38] | l[39] | l[41] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[52] | l[53] | l[54] | l[57] | l[58] | l[59] | l[65] | l[68];
+  assign w[2] = l[5] | l[10] | l[14] | l[15] | l[16] | l[18] | l[22] | l[25] | l[26] | l[34] | l[35] | l[38] | l[41] | l[43] | l[44] | l[45] | l[47] | l[48] | l[57] | l[58] | l[59] | l[64] | l[67] | l[68] | l[69] | l[70] | l[74] | l[78] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c85 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[2] | l[3] | l[5] | l[6] | l[13] | l[14] | l[18] | l[20] | l[21] | l[24] | l[25] | l[26] | l[28] | l[29] | l[31] | l[33] | l[34] | l[38] | l[41] | l[42] | l[43] | l[44] | l[46] | l[49] | l[51] | l[58] | l[59] | l[62] | l[65] | l[66] | l[70] | l[73] | l[75] | l[76] | l[78];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[4] | l[6] | l[8] | l[9] | l[12] | l[15] | l[19] | l[21] | l[23] | l[24] | l[25] | l[28] | l[30] | l[31] | l[32] | l[33] | l[35] | l[36] | l[37] | l[39] | l[41] | l[44] | l[46] | l[49] | l[50] | l[52] | l[55] | l[57] | l[58] | l[59] | l[62] | l[63] | l[64] | l[67] | l[68] | l[69] | l[70] | l[71] | l[74] | l[75];
+  assign w[2] = l[2] | l[3] | l[12] | l[13] | l[18] | l[19] | l[21] | l[23] | l[25] | l[26] | l[41] | l[42] | l[43] | l[44] | l[46] | l[51] | l[55] | l[58] | l[64] | l[67] | l[69] | l[70] | l[71] | l[73] | l[75];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c86 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[2] | l[3] | l[7] | l[8] | l[9] | l[11] | l[12] | l[14] | l[15] | l[16] | l[19] | l[21] | l[23] | l[24] | l[27] | l[28] | l[29] | l[32] | l[33] | l[36] | l[38] | l[43] | l[46] | l[49] | l[50] | l[51] | l[52] | l[54] | l[55] | l[58] | l[61] | l[62] | l[63] | l[66] | l[67] | l[69] | l[70] | l[72] | l[74] | l[75] | l[76] | l[78] | l[79];
+  assign w[1] = l[0] | l[2] | l[4] | l[5] | l[6] | l[8] | l[13] | l[16] | l[17] | l[18] | l[22] | l[24] | l[25] | l[26] | l[27] | l[28] | l[30] | l[31] | l[34] | l[36] | l[37] | l[38] | l[40] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[53] | l[54] | l[55] | l[56] | l[60] | l[64] | l[65] | l[66] | l[68] | l[71] | l[72] | l[73];
+  assign w[2] = l[0] | l[6] | l[7] | l[8] | l[9] | l[11] | l[12] | l[13] | l[14] | l[19] | l[27] | l[28] | l[29] | l[34] | l[43] | l[47] | l[49] | l[50] | l[52] | l[53] | l[58] | l[61] | l[63] | l[64] | l[65] | l[70] | l[71] | l[72] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c87 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[5] | l[6] | l[7] | l[8] | l[9] | l[11] | l[12] | l[14] | l[15] | l[17] | l[18] | l[19] | l[20] | l[22] | l[23] | l[24] | l[27] | l[33] | l[34] | l[35] | l[38] | l[41] | l[43] | l[44] | l[45] | l[46] | l[51] | l[55] | l[56] | l[57] | l[59] | l[60] | l[61] | l[63] | l[64] | l[65] | l[67] | l[69] | l[70] | l[73] | l[74] | l[75] | l[77] | l[79];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[6] | l[8] | l[10] | l[12] | l[13] | l[16] | l[19] | l[21] | l[22] | l[27] | l[28] | l[30] | l[31] | l[33] | l[37] | l[38] | l[39] | l[43] | l[44] | l[47] | l[50] | l[52] | l[53] | l[54] | l[55] | l[58] | l[59] | l[62] | l[66] | l[67] | l[76] | l[77];
+  assign w[2] = l[0] | l[1] | l[4] | l[5] | l[6] | l[7] | l[8] | l[13] | l[14] | l[15] | l[16] | l[17] | l[19] | l[21] | l[24] | l[28] | l[30] | l[33] | l[35] | l[39] | l[45] | l[50] | l[51] | l[52] | l[54] | l[55] | l[57] | l[62] | l[63] | l[64] | l[65] | l[66] | l[67] | l[70] | l[73] | l[75] | l[76] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c88 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[2] | l[3] | l[4] | l[7] | l[8] | l[10] | l[12] | l[13] | l[14] | l[16] | l[18] | l[19] | l[20] | l[21] | l[22] | l[23] | l[24] | l[26] | l[29] | l[30] | l[31] | l[33] | l[34] | l[36] | l[37] | l[38] | l[39] | l[41] | l[42] | l[47] | l[48] | l[49] | l[50] | l[52] | l[54] | l[56] | l[57] | l[58] | l[61] | l[63] | l[65] | l[66] | l[67] | l[68] | l[69] | l[70] | l[72] | l[75] | l[77] | l[78] | l[79];
+  assign w[1] = l[0] | l[1] | l[2] | l[5] | l[6] | l[9] | l[10] | l[11] | l[14] | l[17] | l[18] | l[19] | l[21] | l[22] | l[25] | l[26] | l[27] | l[28] | l[31] | l[32] | l[34] | l[35] | l[39] | l[40] | l[41] | l[43] | l[44] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[54] | l[56] | l[57] | l[60] | l[65] | l[66] | l[71] | l[72] | l[73] | l[74] | l[76];
+  assign w[2] = l[0] | l[5] | l[7] | l[8] | l[9] | l[10] | l[11] | l[14] | l[17] | l[18] | l[20] | l[30] | l[31] | l[34] | l[37] | l[38] | l[40] | l[41] | l[43] | l[44] | l[56] | l[57] | l[60] | l[63] | l[67] | l[68] | l[71] | l[73] | l[75] | l[77] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c89 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[2] | l[3] | l[4] | l[7] | l[9] | l[11] | l[13] | l[14] | l[16] | l[17] | l[19] | l[20] | l[24] | l[25] | l[27] | l[28] | l[29] | l[30] | l[34] | l[35] | l[37] | l[38] | l[40] | l[41] | l[43] | l[46] | l[50] | l[52] | l[53] | l[55] | l[57] | l[58] | l[62] | l[63] | l[64] | l[68] | l[69] | l[76] | l[77] | l[78];
+  assign w[1] = l[0] | l[2] | l[6] | l[8] | l[10] | l[12] | l[14] | l[16] | l[18] | l[22] | l[23] | l[25] | l[29] | l[31] | l[32] | l[33] | l[36] | l[38] | l[39] | l[42] | l[43] | l[44] | l[45] | l[48] | l[49] | l[50] | l[52] | l[54] | l[56] | l[57] | l[59] | l[60] | l[65] | l[70] | l[71] | l[72] | l[73] | l[74] | l[75] | l[76];
+  assign w[2] = l[2] | l[9] | l[11] | l[14] | l[16] | l[18] | l[19] | l[23] | l[25] | l[29] | l[30] | l[36] | l[39] | l[43] | l[44] | l[45] | l[49] | l[50] | l[52] | l[54] | l[55] | l[56] | l[58] | l[60] | l[62] | l[64] | l[68] | l[69] | l[71] | l[75] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c90 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[0] | l[2] | l[3] | l[6] | l[10] | l[13] | l[18] | l[19] | l[20] | l[21] | l[23] | l[24] | l[26] | l[27] | l[28] | l[34] | l[36] | l[44] | l[45] | l[49] | l[50] | l[51] | l[56] | l[58] | l[59] | l[62] | l[64] | l[65] | l[68] | l[70] | l[71] | l[73] | l[74] | l[76] | l[78] | l[79];
+  assign w[1] = l[1] | l[8] | l[10] | l[11] | l[12] | l[13] | l[14] | l[15] | l[16] | l[21] | l[22] | l[24] | l[27] | l[29] | l[30] | l[31] | l[33] | l[35] | l[37] | l[38] | l[39] | l[40] | l[41] | l[42] | l[48] | l[49] | l[51] | l[52] | l[53] | l[55] | l[57] | l[58] | l[60] | l[61] | l[63] | l[67] | l[68] | l[69] | l[72] | l[75];
+  assign w[2] = l[3] | l[6] | l[8] | l[12] | l[13] | l[14] | l[19] | l[26] | l[27] | l[28] | l[29] | l[33] | l[34] | l[37] | l[39] | l[42] | l[49] | l[50] | l[51] | l[52] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[70] | l[71] | l[72] | l[75] | l[76] | l[78] | l[79];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c91 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[9] | l[10] | l[11] | l[13] | l[19] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[30] | l[32] | l[33] | l[35] | l[36] | l[38] | l[41] | l[42] | l[46] | l[47] | l[49] | l[50] | l[52] | l[55] | l[56] | l[57] | l[60] | l[61] | l[63] | l[64] | l[65] | l[66] | l[69] | l[73] | l[74] | l[75] | l[77] | l[79];
+  assign w[1] = l[0] | l[2] | l[4] | l[5] | l[15] | l[18] | l[22] | l[28] | l[31] | l[33] | l[35] | l[36] | l[37] | l[39] | l[40] | l[43] | l[44] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[59] | l[62] | l[71] | l[72] | l[73];
+  assign w[2] = l[1] | l[11] | l[13] | l[15] | l[18] | l[19] | l[23] | l[28] | l[29] | l[30] | l[31] | l[32] | l[33] | l[35] | l[39] | l[40] | l[43] | l[44] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[54] | l[55] | l[56] | l[57] | l[60] | l[62] | l[63] | l[65] | l[72] | l[74] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c92 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign w[0] = l[2] | l[3] | l[5] | l[6] | l[7] | l[8] | l[10] | l[11] | l[13] | l[14] | l[16] | l[19] | l[20] | l[21] | l[22] | l[26] | l[28] | l[31] | l[32] | l[34] | l[37] | l[38] | l[43] | l[44] | l[47] | l[48] | l[53] | l[54] | l[62] | l[64] | l[65] | l[68] | l[69] | l[70] | l[76] | l[77];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[11] | l[14] | l[15] | l[17] | l[18] | l[19] | l[20] | l[22] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[33] | l[35] | l[36] | l[39] | l[40] | l[41] | l[45] | l[48] | l[49] | l[54] | l[55] | l[56] | l[58] | l[63] | l[66] | l[73] | l[74];
+  assign w[2] = l[0] | l[1] | l[6] | l[8] | l[11] | l[13] | l[14] | l[16] | l[19] | l[20] | l[21] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[33] | l[34] | l[36] | l[37] | l[39] | l[43] | l[45] | l[47] | l[49] | l[53] | l[54] | l[55] | l[56] | l[58] | l[62] | l[63] | l[64] | l[65] | l[66] | l[77];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c93 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[4] | l[5] | l[6] | l[9] | l[11] | l[13] | l[14] | l[15] | l[19] | l[20] | l[22] | l[23] | l[24] | l[26] | l[28] | l[29] | l[30] | l[31] | l[32] | l[36] | l[37] | l[40] | l[43] | l[44] | l[45] | l[46] | l[48] | l[49] | l[50] | l[52] | l[56] | l[57] | l[58] | l[60] | l[64] | l[66] | l[67] | l[68] | l[69] | l[70] | l[73] | l[74] | l[77] | l[78];
+  assign w[1] = l[0] | l[2] | l[3] | l[7] | l[8] | l[10] | l[11] | l[13] | l[15] | l[16] | l[17] | l[18] | l[20] | l[21] | l[22] | l[24] | l[26] | l[27] | l[31] | l[32] | l[33] | l[36] | l[38] | l[41] | l[42] | l[43] | l[49] | l[51] | l[54] | l[55] | l[56] | l[59] | l[61] | l[62] | l[65] | l[73] | l[76];
+  assign w[2] = l[0] | l[2] | l[3] | l[4] | l[6] | l[7] | l[8] | l[9] | l[11] | l[19] | l[20] | l[21] | l[22] | l[24] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[32] | l[36] | l[40] | l[41] | l[42] | l[44] | l[45] | l[46] | l[50] | l[51] | l[52] | l[55] | l[56] | l[58] | l[61] | l[64] | l[65] | l[67] | l[68] | l[69] | l[70] | l[73] | l[74] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c94 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[5] | l[7] | l[8] | l[9] | l[13] | l[14] | l[16] | l[18] | l[19] | l[21] | l[22] | l[23] | l[25] | l[26] | l[31] | l[32] | l[34] | l[36] | l[37] | l[42] | l[43] | l[46] | l[47] | l[48] | l[49] | l[52] | l[54] | l[55] | l[56] | l[57] | l[58] | l[60] | l[61] | l[62] | l[65] | l[66] | l[69] | l[70] | l[76] | l[78];
+  assign w[1] = l[1] | l[2] | l[3] | l[6] | l[7] | l[8] | l[10] | l[11] | l[14] | l[15] | l[20] | l[21] | l[22] | l[24] | l[27] | l[28] | l[30] | l[31] | l[33] | l[34] | l[37] | l[38] | l[41] | l[43] | l[44] | l[45] | l[49] | l[50] | l[51] | l[55] | l[58] | l[59] | l[63] | l[66] | l[68];
+  assign w[2] = l[1] | l[2] | l[4] | l[5] | l[10] | l[11] | l[13] | l[15] | l[18] | l[20] | l[21] | l[22] | l[30] | l[31] | l[33] | l[38] | l[41] | l[43] | l[45] | l[46] | l[47] | l[49] | l[52] | l[54] | l[59] | l[61] | l[62] | l[63] | l[65] | l[66] | l[69] | l[70] | l[76] | l[78];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r1_c95 (input wire [4:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [79:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign w[0] = l[0] | l[1] | l[3] | l[7] | l[8] | l[9] | l[11] | l[12] | l[16] | l[17] | l[18] | l[19] | l[22] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[30] | l[32] | l[33] | l[36] | l[40] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[51] | l[52] | l[54] | l[55] | l[56] | l[58] | l[59] | l[60] | l[62] | l[63] | l[67] | l[70] | l[71] | l[74] | l[75] | l[76] | l[77];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[11] | l[14] | l[15] | l[16] | l[18] | l[21] | l[23] | l[24] | l[26] | l[27] | l[32] | l[34] | l[36] | l[37] | l[38] | l[42] | l[43] | l[51] | l[53] | l[55] | l[56] | l[57] | l[58] | l[64] | l[65] | l[66] | l[68] | l[69] | l[72] | l[73] | l[74] | l[75] | l[78];
+  assign w[2] = l[0] | l[1] | l[3] | l[9] | l[12] | l[17] | l[19] | l[21] | l[22] | l[23] | l[24] | l[26] | l[27] | l[29] | l[30] | l[32] | l[36] | l[37] | l[38] | l[42] | l[44] | l[46] | l[49] | l[51] | l[52] | l[54] | l[55] | l[56] | l[57] | l[58] | l[63] | l[67] | l[70] | l[71] | l[72] | l[74] | l[75] | l[77];
+endmodule
+module neat_fb_rom_l1 (input wire [4:0] ra, input wire [15:0] rb, output wire [287:0] w);
+  neat_fb_r1_c0 u0 (.ra(ra), .rb(rb), .w(w[2:0]));
+  neat_fb_r1_c1 u1 (.ra(ra), .rb(rb), .w(w[5:3]));
+  neat_fb_r1_c2 u2 (.ra(ra), .rb(rb), .w(w[8:6]));
+  neat_fb_r1_c3 u3 (.ra(ra), .rb(rb), .w(w[11:9]));
+  neat_fb_r1_c4 u4 (.ra(ra), .rb(rb), .w(w[14:12]));
+  neat_fb_r1_c5 u5 (.ra(ra), .rb(rb), .w(w[17:15]));
+  neat_fb_r1_c6 u6 (.ra(ra), .rb(rb), .w(w[20:18]));
+  neat_fb_r1_c7 u7 (.ra(ra), .rb(rb), .w(w[23:21]));
+  neat_fb_r1_c8 u8 (.ra(ra), .rb(rb), .w(w[26:24]));
+  neat_fb_r1_c9 u9 (.ra(ra), .rb(rb), .w(w[29:27]));
+  neat_fb_r1_c10 u10 (.ra(ra), .rb(rb), .w(w[32:30]));
+  neat_fb_r1_c11 u11 (.ra(ra), .rb(rb), .w(w[35:33]));
+  neat_fb_r1_c12 u12 (.ra(ra), .rb(rb), .w(w[38:36]));
+  neat_fb_r1_c13 u13 (.ra(ra), .rb(rb), .w(w[41:39]));
+  neat_fb_r1_c14 u14 (.ra(ra), .rb(rb), .w(w[44:42]));
+  neat_fb_r1_c15 u15 (.ra(ra), .rb(rb), .w(w[47:45]));
+  neat_fb_r1_c16 u16 (.ra(ra), .rb(rb), .w(w[50:48]));
+  neat_fb_r1_c17 u17 (.ra(ra), .rb(rb), .w(w[53:51]));
+  neat_fb_r1_c18 u18 (.ra(ra), .rb(rb), .w(w[56:54]));
+  neat_fb_r1_c19 u19 (.ra(ra), .rb(rb), .w(w[59:57]));
+  neat_fb_r1_c20 u20 (.ra(ra), .rb(rb), .w(w[62:60]));
+  neat_fb_r1_c21 u21 (.ra(ra), .rb(rb), .w(w[65:63]));
+  neat_fb_r1_c22 u22 (.ra(ra), .rb(rb), .w(w[68:66]));
+  neat_fb_r1_c23 u23 (.ra(ra), .rb(rb), .w(w[71:69]));
+  neat_fb_r1_c24 u24 (.ra(ra), .rb(rb), .w(w[74:72]));
+  neat_fb_r1_c25 u25 (.ra(ra), .rb(rb), .w(w[77:75]));
+  neat_fb_r1_c26 u26 (.ra(ra), .rb(rb), .w(w[80:78]));
+  neat_fb_r1_c27 u27 (.ra(ra), .rb(rb), .w(w[83:81]));
+  neat_fb_r1_c28 u28 (.ra(ra), .rb(rb), .w(w[86:84]));
+  neat_fb_r1_c29 u29 (.ra(ra), .rb(rb), .w(w[89:87]));
+  neat_fb_r1_c30 u30 (.ra(ra), .rb(rb), .w(w[92:90]));
+  neat_fb_r1_c31 u31 (.ra(ra), .rb(rb), .w(w[95:93]));
+  neat_fb_r1_c32 u32 (.ra(ra), .rb(rb), .w(w[98:96]));
+  neat_fb_r1_c33 u33 (.ra(ra), .rb(rb), .w(w[101:99]));
+  neat_fb_r1_c34 u34 (.ra(ra), .rb(rb), .w(w[104:102]));
+  neat_fb_r1_c35 u35 (.ra(ra), .rb(rb), .w(w[107:105]));
+  neat_fb_r1_c36 u36 (.ra(ra), .rb(rb), .w(w[110:108]));
+  neat_fb_r1_c37 u37 (.ra(ra), .rb(rb), .w(w[113:111]));
+  neat_fb_r1_c38 u38 (.ra(ra), .rb(rb), .w(w[116:114]));
+  neat_fb_r1_c39 u39 (.ra(ra), .rb(rb), .w(w[119:117]));
+  neat_fb_r1_c40 u40 (.ra(ra), .rb(rb), .w(w[122:120]));
+  neat_fb_r1_c41 u41 (.ra(ra), .rb(rb), .w(w[125:123]));
+  neat_fb_r1_c42 u42 (.ra(ra), .rb(rb), .w(w[128:126]));
+  neat_fb_r1_c43 u43 (.ra(ra), .rb(rb), .w(w[131:129]));
+  neat_fb_r1_c44 u44 (.ra(ra), .rb(rb), .w(w[134:132]));
+  neat_fb_r1_c45 u45 (.ra(ra), .rb(rb), .w(w[137:135]));
+  neat_fb_r1_c46 u46 (.ra(ra), .rb(rb), .w(w[140:138]));
+  neat_fb_r1_c47 u47 (.ra(ra), .rb(rb), .w(w[143:141]));
+  neat_fb_r1_c48 u48 (.ra(ra), .rb(rb), .w(w[146:144]));
+  neat_fb_r1_c49 u49 (.ra(ra), .rb(rb), .w(w[149:147]));
+  neat_fb_r1_c50 u50 (.ra(ra), .rb(rb), .w(w[152:150]));
+  neat_fb_r1_c51 u51 (.ra(ra), .rb(rb), .w(w[155:153]));
+  neat_fb_r1_c52 u52 (.ra(ra), .rb(rb), .w(w[158:156]));
+  neat_fb_r1_c53 u53 (.ra(ra), .rb(rb), .w(w[161:159]));
+  neat_fb_r1_c54 u54 (.ra(ra), .rb(rb), .w(w[164:162]));
+  neat_fb_r1_c55 u55 (.ra(ra), .rb(rb), .w(w[167:165]));
+  neat_fb_r1_c56 u56 (.ra(ra), .rb(rb), .w(w[170:168]));
+  neat_fb_r1_c57 u57 (.ra(ra), .rb(rb), .w(w[173:171]));
+  neat_fb_r1_c58 u58 (.ra(ra), .rb(rb), .w(w[176:174]));
+  neat_fb_r1_c59 u59 (.ra(ra), .rb(rb), .w(w[179:177]));
+  neat_fb_r1_c60 u60 (.ra(ra), .rb(rb), .w(w[182:180]));
+  neat_fb_r1_c61 u61 (.ra(ra), .rb(rb), .w(w[185:183]));
+  neat_fb_r1_c62 u62 (.ra(ra), .rb(rb), .w(w[188:186]));
+  neat_fb_r1_c63 u63 (.ra(ra), .rb(rb), .w(w[191:189]));
+  neat_fb_r1_c64 u64 (.ra(ra), .rb(rb), .w(w[194:192]));
+  neat_fb_r1_c65 u65 (.ra(ra), .rb(rb), .w(w[197:195]));
+  neat_fb_r1_c66 u66 (.ra(ra), .rb(rb), .w(w[200:198]));
+  neat_fb_r1_c67 u67 (.ra(ra), .rb(rb), .w(w[203:201]));
+  neat_fb_r1_c68 u68 (.ra(ra), .rb(rb), .w(w[206:204]));
+  neat_fb_r1_c69 u69 (.ra(ra), .rb(rb), .w(w[209:207]));
+  neat_fb_r1_c70 u70 (.ra(ra), .rb(rb), .w(w[212:210]));
+  neat_fb_r1_c71 u71 (.ra(ra), .rb(rb), .w(w[215:213]));
+  neat_fb_r1_c72 u72 (.ra(ra), .rb(rb), .w(w[218:216]));
+  neat_fb_r1_c73 u73 (.ra(ra), .rb(rb), .w(w[221:219]));
+  neat_fb_r1_c74 u74 (.ra(ra), .rb(rb), .w(w[224:222]));
+  neat_fb_r1_c75 u75 (.ra(ra), .rb(rb), .w(w[227:225]));
+  neat_fb_r1_c76 u76 (.ra(ra), .rb(rb), .w(w[230:228]));
+  neat_fb_r1_c77 u77 (.ra(ra), .rb(rb), .w(w[233:231]));
+  neat_fb_r1_c78 u78 (.ra(ra), .rb(rb), .w(w[236:234]));
+  neat_fb_r1_c79 u79 (.ra(ra), .rb(rb), .w(w[239:237]));
+  neat_fb_r1_c80 u80 (.ra(ra), .rb(rb), .w(w[242:240]));
+  neat_fb_r1_c81 u81 (.ra(ra), .rb(rb), .w(w[245:243]));
+  neat_fb_r1_c82 u82 (.ra(ra), .rb(rb), .w(w[248:246]));
+  neat_fb_r1_c83 u83 (.ra(ra), .rb(rb), .w(w[251:249]));
+  neat_fb_r1_c84 u84 (.ra(ra), .rb(rb), .w(w[254:252]));
+  neat_fb_r1_c85 u85 (.ra(ra), .rb(rb), .w(w[257:255]));
+  neat_fb_r1_c86 u86 (.ra(ra), .rb(rb), .w(w[260:258]));
+  neat_fb_r1_c87 u87 (.ra(ra), .rb(rb), .w(w[263:261]));
+  neat_fb_r1_c88 u88 (.ra(ra), .rb(rb), .w(w[266:264]));
+  neat_fb_r1_c89 u89 (.ra(ra), .rb(rb), .w(w[269:267]));
+  neat_fb_r1_c90 u90 (.ra(ra), .rb(rb), .w(w[272:270]));
+  neat_fb_r1_c91 u91 (.ra(ra), .rb(rb), .w(w[275:273]));
+  neat_fb_r1_c92 u92 (.ra(ra), .rb(rb), .w(w[278:276]));
+  neat_fb_r1_c93 u93 (.ra(ra), .rb(rb), .w(w[281:279]));
+  neat_fb_r1_c94 u94 (.ra(ra), .rb(rb), .w(w[284:282]));
+  neat_fb_r1_c95 u95 (.ra(ra), .rb(rb), .w(w[287:285]));
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c0 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[4] | l[5] | l[9] | l[10] | l[11] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[22] | l[23] | l[26] | l[27] | l[28] | l[34] | l[37] | l[39] | l[40] | l[45] | l[47] | l[49] | l[53] | l[55] | l[58] | l[59] | l[62] | l[68] | l[69] | l[70] | l[73] | l[74] | l[75] | l[76] | l[77] | l[79] | l[80] | l[83] | l[84] | l[85] | l[86] | l[87] | l[88] | l[89] | l[90] | l[92] | l[95];
+  assign w[1] = l[0] | l[1] | l[2] | l[6] | l[7] | l[9] | l[10] | l[13] | l[18] | l[19] | l[20] | l[21] | l[23] | l[25] | l[28] | l[29] | l[33] | l[34] | l[36] | l[41] | l[44] | l[45] | l[47] | l[48] | l[57] | l[61] | l[63] | l[64] | l[67] | l[69] | l[72] | l[76] | l[78] | l[79] | l[81] | l[82] | l[83] | l[87] | l[88] | l[91] | l[93] | l[94];
+  assign w[2] = l[0] | l[6] | l[7] | l[10] | l[11] | l[13] | l[17] | l[22] | l[23] | l[25] | l[28] | l[33] | l[36] | l[41] | l[47] | l[61] | l[63] | l[67] | l[69] | l[70] | l[74] | l[75] | l[76] | l[77] | l[79] | l[80] | l[82] | l[84] | l[85] | l[87] | l[88] | l[89] | l[91] | l[93];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c1 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[88] = ra[5] & rb[8];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[2] | l[3] | l[4] | l[7] | l[9] | l[11] | l[14] | l[23] | l[24] | l[26] | l[29] | l[30] | l[31] | l[32] | l[34] | l[35] | l[37] | l[39] | l[40] | l[43] | l[45] | l[48] | l[49] | l[51] | l[53] | l[54] | l[55] | l[56] | l[57] | l[59] | l[61] | l[62] | l[66] | l[68] | l[69] | l[71] | l[73] | l[75] | l[76] | l[77] | l[78] | l[83] | l[85] | l[88] | l[91] | l[92] | l[93];
+  assign w[1] = l[0] | l[1] | l[5] | l[6] | l[8] | l[10] | l[13] | l[16] | l[17] | l[19] | l[21] | l[23] | l[26] | l[27] | l[30] | l[31] | l[33] | l[36] | l[37] | l[38] | l[41] | l[42] | l[43] | l[44] | l[45] | l[46] | l[50] | l[51] | l[52] | l[56] | l[60] | l[61] | l[62] | l[63] | l[65] | l[66] | l[67] | l[69] | l[70] | l[72] | l[73] | l[74] | l[75] | l[77] | l[80] | l[81] | l[84] | l[86] | l[88] | l[90] | l[91] | l[95];
+  assign w[2] = l[0] | l[3] | l[4] | l[7] | l[8] | l[10] | l[13] | l[17] | l[23] | l[24] | l[30] | l[31] | l[33] | l[36] | l[40] | l[48] | l[50] | l[51] | l[52] | l[55] | l[57] | l[61] | l[62] | l[63] | l[66] | l[72] | l[73] | l[74] | l[75] | l[76] | l[77] | l[80] | l[81] | l[83] | l[84] | l[86] | l[88] | l[90] | l[91];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c2 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign w[0] = l[4] | l[6] | l[9] | l[10] | l[12] | l[13] | l[14] | l[15] | l[17] | l[21] | l[22] | l[27] | l[28] | l[29] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[36] | l[37] | l[38] | l[41] | l[42] | l[44] | l[45] | l[46] | l[48] | l[49] | l[50] | l[55] | l[56] | l[58] | l[59] | l[60] | l[61] | l[62] | l[63] | l[64] | l[67] | l[69] | l[70] | l[73] | l[74] | l[76] | l[77] | l[82] | l[83] | l[84] | l[88] | l[90] | l[92];
+  assign w[1] = l[0] | l[1] | l[2] | l[5] | l[7] | l[8] | l[10] | l[11] | l[12] | l[13] | l[16] | l[18] | l[19] | l[22] | l[24] | l[25] | l[26] | l[27] | l[35] | l[36] | l[38] | l[39] | l[42] | l[46] | l[47] | l[48] | l[49] | l[50] | l[51] | l[53] | l[54] | l[56] | l[57] | l[59] | l[60] | l[61] | l[62] | l[66] | l[67] | l[69] | l[72] | l[74] | l[75] | l[76] | l[77] | l[78] | l[80] | l[81] | l[82] | l[84] | l[85] | l[87] | l[88] | l[89] | l[90] | l[93];
+  assign w[2] = l[0] | l[2] | l[5] | l[6] | l[7] | l[8] | l[9] | l[12] | l[22] | l[27] | l[28] | l[31] | l[33] | l[34] | l[35] | l[36] | l[37] | l[38] | l[39] | l[41] | l[42] | l[45] | l[46] | l[50] | l[53] | l[59] | l[60] | l[61] | l[62] | l[64] | l[66] | l[67] | l[69] | l[72] | l[76] | l[77] | l[82] | l[84] | l[87] | l[88] | l[93];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c3 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[5] | l[6] | l[9] | l[10] | l[12] | l[15] | l[16] | l[20] | l[25] | l[28] | l[31] | l[32] | l[34] | l[35] | l[36] | l[38] | l[39] | l[41] | l[46] | l[47] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[58] | l[59] | l[60] | l[61] | l[63] | l[65] | l[66] | l[67] | l[68] | l[69] | l[70] | l[72] | l[76] | l[77] | l[81] | l[82] | l[83] | l[85] | l[87] | l[94];
+  assign w[1] = l[0] | l[1] | l[5] | l[6] | l[9] | l[11] | l[14] | l[16] | l[17] | l[18] | l[19] | l[20] | l[21] | l[23] | l[26] | l[27] | l[28] | l[29] | l[30] | l[32] | l[35] | l[36] | l[37] | l[42] | l[44] | l[45] | l[48] | l[50] | l[51] | l[52] | l[57] | l[58] | l[59] | l[60] | l[61] | l[62] | l[64] | l[65] | l[67] | l[68] | l[70] | l[72] | l[74] | l[75] | l[76] | l[78] | l[79] | l[82] | l[83] | l[84] | l[85] | l[88] | l[90] | l[91] | l[93];
+  assign w[2] = l[0] | l[1] | l[6] | l[9] | l[10] | l[11] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[20] | l[23] | l[25] | l[26] | l[28] | l[30] | l[31] | l[32] | l[35] | l[36] | l[37] | l[38] | l[42] | l[46] | l[48] | l[53] | l[54] | l[56] | l[59] | l[60] | l[61] | l[62] | l[64] | l[65] | l[67] | l[69] | l[72] | l[74] | l[77] | l[79] | l[81] | l[82] | l[83] | l[84] | l[85] | l[88] | l[93] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c4 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[91] = ra[5] & rb[11];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[3] | l[4] | l[5] | l[8] | l[11] | l[14] | l[15] | l[16] | l[18] | l[21] | l[23] | l[29] | l[30] | l[33] | l[38] | l[39] | l[41] | l[42] | l[44] | l[46] | l[47] | l[49] | l[51] | l[52] | l[55] | l[58] | l[60] | l[61] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[75] | l[76] | l[77] | l[78] | l[79] | l[81] | l[82] | l[84] | l[86] | l[88] | l[93] | l[94];
+  assign w[1] = l[0] | l[5] | l[6] | l[7] | l[8] | l[9] | l[11] | l[12] | l[13] | l[17] | l[19] | l[23] | l[24] | l[26] | l[27] | l[28] | l[31] | l[32] | l[33] | l[34] | l[36] | l[39] | l[42] | l[43] | l[44] | l[45] | l[50] | l[52] | l[54] | l[56] | l[59] | l[60] | l[61] | l[62] | l[64] | l[65] | l[66] | l[67] | l[69] | l[71] | l[74] | l[75] | l[76] | l[80] | l[82] | l[83] | l[85] | l[86] | l[87] | l[88] | l[89] | l[91] | l[93] | l[95];
+  assign w[2] = l[0] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[13] | l[14] | l[23] | l[27] | l[28] | l[33] | l[34] | l[36] | l[39] | l[42] | l[46] | l[47] | l[50] | l[52] | l[54] | l[55] | l[59] | l[60] | l[61] | l[62] | l[66] | l[67] | l[69] | l[72] | l[75] | l[76] | l[78] | l[82] | l[86] | l[87] | l[88] | l[91] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c5 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[7] | l[8] | l[11] | l[12] | l[13] | l[15] | l[16] | l[18] | l[19] | l[20] | l[22] | l[23] | l[25] | l[29] | l[30] | l[32] | l[35] | l[38] | l[39] | l[42] | l[44] | l[45] | l[47] | l[49] | l[50] | l[51] | l[52] | l[53] | l[55] | l[56] | l[58] | l[61] | l[62] | l[63] | l[65] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[76] | l[77] | l[79] | l[80] | l[83] | l[88] | l[89] | l[90] | l[92] | l[93] | l[94] | l[95];
+  assign w[1] = l[0] | l[1] | l[4] | l[5] | l[6] | l[9] | l[10] | l[13] | l[14] | l[15] | l[20] | l[21] | l[23] | l[24] | l[25] | l[34] | l[37] | l[38] | l[40] | l[42] | l[43] | l[46] | l[48] | l[49] | l[52] | l[53] | l[54] | l[56] | l[57] | l[59] | l[62] | l[64] | l[65] | l[72] | l[74] | l[75] | l[76] | l[79] | l[80] | l[83] | l[84] | l[85] | l[88] | l[91] | l[92] | l[93] | l[94];
+  assign w[2] = l[0] | l[1] | l[5] | l[7] | l[9] | l[12] | l[13] | l[14] | l[16] | l[18] | l[20] | l[21] | l[22] | l[23] | l[29] | l[32] | l[34] | l[35] | l[37] | l[38] | l[39] | l[42] | l[43] | l[46] | l[48] | l[52] | l[53] | l[58] | l[59] | l[61] | l[62] | l[64] | l[65] | l[67] | l[70] | l[71] | l[72] | l[76] | l[79] | l[80] | l[83] | l[84] | l[88] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c6 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[81] = ra[5] & rb[1];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[16] | l[18] | l[19] | l[22] | l[23] | l[25] | l[28] | l[30] | l[32] | l[36] | l[38] | l[43] | l[44] | l[46] | l[49] | l[50] | l[51] | l[54] | l[55] | l[56] | l[58] | l[61] | l[62] | l[63] | l[66] | l[67] | l[72] | l[73] | l[74] | l[79] | l[83] | l[84] | l[85] | l[87] | l[89] | l[90] | l[91] | l[92] | l[93] | l[95];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[6] | l[7] | l[9] | l[10] | l[12] | l[13] | l[14] | l[17] | l[19] | l[21] | l[24] | l[25] | l[27] | l[28] | l[29] | l[33] | l[34] | l[35] | l[37] | l[38] | l[40] | l[43] | l[44] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[60] | l[62] | l[65] | l[66] | l[71] | l[73] | l[74] | l[75] | l[76] | l[78] | l[81] | l[84] | l[88] | l[94];
+  assign w[2] = l[1] | l[3] | l[4] | l[6] | l[7] | l[8] | l[9] | l[16] | l[17] | l[19] | l[23] | l[25] | l[28] | l[30] | l[33] | l[37] | l[48] | l[49] | l[51] | l[52] | l[54] | l[55] | l[56] | l[57] | l[58] | l[62] | l[63] | l[66] | l[67] | l[71] | l[72] | l[73] | l[74] | l[75] | l[83] | l[88] | l[89] | l[90] | l[91] | l[92] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c7 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[2] | l[3] | l[6] | l[7] | l[8] | l[9] | l[10] | l[13] | l[15] | l[16] | l[18] | l[19] | l[22] | l[24] | l[25] | l[28] | l[29] | l[30] | l[36] | l[38] | l[39] | l[41] | l[42] | l[43] | l[45] | l[46] | l[48] | l[49] | l[50] | l[51] | l[54] | l[56] | l[57] | l[60] | l[61] | l[62] | l[63] | l[64] | l[67] | l[68] | l[72] | l[76] | l[77] | l[78] | l[79] | l[82] | l[83] | l[85] | l[86] | l[87] | l[88] | l[90] | l[91] | l[93] | l[94];
+  assign w[1] = l[1] | l[7] | l[9] | l[10] | l[14] | l[15] | l[17] | l[18] | l[20] | l[21] | l[22] | l[25] | l[26] | l[27] | l[28] | l[34] | l[35] | l[36] | l[38] | l[39] | l[40] | l[41] | l[42] | l[43] | l[44] | l[47] | l[48] | l[52] | l[53] | l[54] | l[58] | l[64] | l[65] | l[67] | l[68] | l[70] | l[71] | l[74] | l[75] | l[80] | l[86] | l[87] | l[89] | l[90] | l[92] | l[94] | l[95];
+  assign w[2] = l[0] | l[1] | l[3] | l[6] | l[8] | l[9] | l[10] | l[15] | l[18] | l[20] | l[21] | l[24] | l[26] | l[36] | l[39] | l[40] | l[42] | l[46] | l[47] | l[48] | l[49] | l[50] | l[52] | l[53] | l[54] | l[56] | l[57] | l[58] | l[60] | l[62] | l[63] | l[67] | l[72] | l[75] | l[78] | l[83] | l[85] | l[86] | l[89] | l[90] | l[91] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c8 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[4] | l[5] | l[6] | l[7] | l[9] | l[12] | l[14] | l[16] | l[17] | l[21] | l[22] | l[23] | l[25] | l[28] | l[31] | l[33] | l[35] | l[36] | l[37] | l[38] | l[41] | l[42] | l[46] | l[47] | l[48] | l[50] | l[52] | l[55] | l[56] | l[57] | l[59] | l[60] | l[61] | l[63] | l[64] | l[67] | l[69] | l[70] | l[71] | l[73] | l[74] | l[76] | l[77] | l[82] | l[84] | l[86] | l[87] | l[88] | l[89] | l[95];
+  assign w[1] = l[1] | l[7] | l[8] | l[10] | l[12] | l[13] | l[18] | l[19] | l[20] | l[21] | l[23] | l[24] | l[26] | l[28] | l[29] | l[31] | l[34] | l[35] | l[36] | l[37] | l[41] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[49] | l[51] | l[52] | l[54] | l[55] | l[58] | l[61] | l[62] | l[65] | l[66] | l[67] | l[68] | l[69] | l[71] | l[76] | l[77] | l[78] | l[82] | l[83] | l[87] | l[88] | l[90] | l[91] | l[92] | l[94] | l[95];
+  assign w[2] = l[4] | l[7] | l[8] | l[9] | l[10] | l[12] | l[16] | l[22] | l[23] | l[24] | l[25] | l[28] | l[31] | l[33] | l[35] | l[36] | l[41] | l[42] | l[47] | l[52] | l[60] | l[61] | l[62] | l[63] | l[64] | l[66] | l[67] | l[69] | l[70] | l[76] | l[77] | l[82] | l[84] | l[87] | l[88] | l[89] | l[91] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c9 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[83] = ra[5] & rb[3];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[15] | l[16] | l[23] | l[24] | l[25] | l[26] | l[29] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[38] | l[40] | l[45] | l[47] | l[48] | l[49] | l[50] | l[53] | l[54] | l[59] | l[60] | l[63] | l[65] | l[67] | l[69] | l[70] | l[72] | l[73] | l[74] | l[75] | l[78] | l[79] | l[80] | l[86] | l[88] | l[90] | l[91] | l[93] | l[94] | l[95];
+  assign w[1] = l[0] | l[2] | l[5] | l[8] | l[9] | l[11] | l[12] | l[13] | l[15] | l[16] | l[17] | l[18] | l[19] | l[22] | l[23] | l[24] | l[27] | l[28] | l[35] | l[37] | l[41] | l[42] | l[43] | l[44] | l[46] | l[48] | l[51] | l[52] | l[53] | l[55] | l[56] | l[59] | l[60] | l[61] | l[62] | l[64] | l[67] | l[68] | l[69] | l[71] | l[76] | l[77] | l[78] | l[81] | l[83] | l[87] | l[88] | l[93];
+  assign w[2] = l[2] | l[3] | l[4] | l[5] | l[7] | l[8] | l[12] | l[13] | l[16] | l[22] | l[23] | l[25] | l[26] | l[27] | l[28] | l[33] | l[35] | l[37] | l[41] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[52] | l[53] | l[56] | l[59] | l[62] | l[65] | l[67] | l[69] | l[70] | l[71] | l[72] | l[75] | l[76] | l[77] | l[78] | l[79] | l[80] | l[81] | l[87] | l[88] | l[91] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c10 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign w[0] = l[2] | l[4] | l[5] | l[6] | l[13] | l[18] | l[19] | l[20] | l[23] | l[28] | l[33] | l[36] | l[37] | l[38] | l[39] | l[42] | l[45] | l[50] | l[52] | l[53] | l[54] | l[55] | l[56] | l[58] | l[59] | l[60] | l[61] | l[62] | l[63] | l[68] | l[71] | l[72] | l[73] | l[75] | l[79] | l[82] | l[84] | l[87] | l[89] | l[90] | l[94];
+  assign w[1] = l[0] | l[3] | l[8] | l[9] | l[10] | l[12] | l[14] | l[15] | l[16] | l[17] | l[21] | l[22] | l[24] | l[26] | l[27] | l[31] | l[35] | l[36] | l[37] | l[41] | l[42] | l[43] | l[44] | l[48] | l[49] | l[51] | l[52] | l[57] | l[60] | l[61] | l[62] | l[63] | l[64] | l[67] | l[68] | l[71] | l[74] | l[76] | l[77] | l[78] | l[80] | l[81] | l[83] | l[84] | l[86] | l[92] | l[93] | l[94];
+  assign w[2] = l[0] | l[2] | l[3] | l[4] | l[5] | l[6] | l[9] | l[12] | l[16] | l[20] | l[21] | l[23] | l[24] | l[27] | l[31] | l[35] | l[36] | l[38] | l[41] | l[42] | l[50] | l[52] | l[53] | l[61] | l[62] | l[63] | l[67] | l[76] | l[77] | l[82] | l[83] | l[84] | l[86] | l[89] | l[90] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c11 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[5] | l[7] | l[8] | l[10] | l[12] | l[13] | l[14] | l[16] | l[19] | l[20] | l[24] | l[25] | l[27] | l[28] | l[30] | l[33] | l[36] | l[37] | l[38] | l[40] | l[41] | l[42] | l[43] | l[44] | l[46] | l[48] | l[52] | l[53] | l[54] | l[56] | l[57] | l[64] | l[65] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[73] | l[77] | l[79] | l[82] | l[84] | l[85] | l[91] | l[94] | l[95];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[10] | l[14] | l[15] | l[16] | l[17] | l[18] | l[21] | l[23] | l[26] | l[28] | l[31] | l[32] | l[33] | l[36] | l[39] | l[40] | l[41] | l[42] | l[45] | l[48] | l[50] | l[51] | l[52] | l[53] | l[59] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[66] | l[67] | l[70] | l[72] | l[75] | l[76] | l[78] | l[80] | l[81] | l[82] | l[84] | l[87] | l[88] | l[89] | l[92] | l[93] | l[94] | l[95];
+  assign w[2] = l[0] | l[1] | l[5] | l[7] | l[10] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[20] | l[23] | l[26] | l[28] | l[32] | l[36] | l[42] | l[43] | l[46] | l[48] | l[51] | l[52] | l[53] | l[59] | l[61] | l[62] | l[64] | l[65] | l[67] | l[69] | l[71] | l[72] | l[73] | l[78] | l[81] | l[82] | l[84] | l[85] | l[88] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c12 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[7] | l[8] | l[9] | l[10] | l[14] | l[16] | l[17] | l[23] | l[24] | l[31] | l[32] | l[33] | l[34] | l[35] | l[36] | l[42] | l[44] | l[47] | l[49] | l[51] | l[52] | l[54] | l[55] | l[56] | l[57] | l[58] | l[60] | l[61] | l[62] | l[64] | l[65] | l[68] | l[69] | l[73] | l[74] | l[75] | l[76] | l[77] | l[78] | l[80] | l[82] | l[85] | l[86] | l[90] | l[92] | l[95];
+  assign w[1] = l[3] | l[5] | l[6] | l[7] | l[10] | l[13] | l[14] | l[18] | l[21] | l[22] | l[24] | l[25] | l[27] | l[29] | l[30] | l[31] | l[35] | l[37] | l[40] | l[41] | l[42] | l[43] | l[45] | l[46] | l[47] | l[48] | l[49] | l[54] | l[57] | l[58] | l[59] | l[61] | l[63] | l[64] | l[65] | l[71] | l[72] | l[74] | l[75] | l[76] | l[81] | l[82] | l[84] | l[87] | l[88] | l[89] | l[91] | l[92] | l[93];
+  assign w[2] = l[0] | l[6] | l[7] | l[8] | l[9] | l[16] | l[21] | l[23] | l[24] | l[25] | l[27] | l[29] | l[30] | l[31] | l[35] | l[36] | l[41] | l[42] | l[46] | l[52] | l[59] | l[60] | l[61] | l[62] | l[63] | l[64] | l[69] | l[71] | l[72] | l[76] | l[78] | l[80] | l[82] | l[84] | l[85] | l[87] | l[88] | l[93] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c13 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[94] = ra[5] & rb[14];
+  assign w[0] = l[1] | l[5] | l[6] | l[7] | l[9] | l[10] | l[11] | l[13] | l[15] | l[17] | l[23] | l[26] | l[30] | l[31] | l[32] | l[33] | l[35] | l[36] | l[40] | l[41] | l[42] | l[43] | l[44] | l[47] | l[48] | l[49] | l[50] | l[53] | l[55] | l[57] | l[59] | l[60] | l[61] | l[62] | l[65] | l[66] | l[67] | l[68] | l[71] | l[74] | l[75] | l[76] | l[79] | l[80] | l[83] | l[84] | l[85] | l[86] | l[87] | l[88] | l[89];
+  assign w[1] = l[0] | l[1] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[13] | l[15] | l[19] | l[21] | l[23] | l[25] | l[27] | l[28] | l[29] | l[30] | l[35] | l[37] | l[39] | l[41] | l[44] | l[45] | l[46] | l[47] | l[51] | l[52] | l[53] | l[54] | l[56] | l[58] | l[59] | l[61] | l[62] | l[64] | l[66] | l[67] | l[69] | l[70] | l[71] | l[72] | l[75] | l[77] | l[78] | l[82] | l[84] | l[88] | l[91] | l[92] | l[94];
+  assign w[2] = l[0] | l[1] | l[6] | l[7] | l[9] | l[15] | l[19] | l[21] | l[23] | l[27] | l[29] | l[30] | l[31] | l[32] | l[35] | l[36] | l[41] | l[42] | l[46] | l[48] | l[50] | l[51] | l[52] | l[53] | l[59] | l[61] | l[62] | l[64] | l[67] | l[71] | l[72] | l[76] | l[80] | l[83] | l[84] | l[85] | l[86] | l[87] | l[88];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c14 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[93] = ra[5] & rb[13];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[4] | l[5] | l[7] | l[8] | l[10] | l[11] | l[12] | l[15] | l[17] | l[18] | l[19] | l[20] | l[21] | l[23] | l[25] | l[27] | l[28] | l[31] | l[32] | l[33] | l[34] | l[35] | l[36] | l[37] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[49] | l[50] | l[53] | l[55] | l[56] | l[57] | l[61] | l[62] | l[63] | l[66] | l[68] | l[73] | l[74] | l[75] | l[76] | l[77] | l[78] | l[80] | l[81] | l[82] | l[84] | l[85] | l[86] | l[87] | l[88] | l[90] | l[93];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[5] | l[6] | l[7] | l[9] | l[10] | l[11] | l[12] | l[13] | l[16] | l[18] | l[19] | l[20] | l[21] | l[23] | l[24] | l[26] | l[27] | l[28] | l[29] | l[31] | l[35] | l[36] | l[37] | l[39] | l[40] | l[41] | l[42] | l[43] | l[44] | l[46] | l[47] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[58] | l[59] | l[60] | l[61] | l[63] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[75] | l[76] | l[77] | l[78] | l[79] | l[82] | l[83] | l[84] | l[85] | l[87] | l[88] | l[89] | l[91] | l[93] | l[95];
+  assign w[2] = l[2] | l[3] | l[4] | l[5] | l[7] | l[8] | l[10] | l[12] | l[13] | l[15] | l[16] | l[23] | l[25] | l[27] | l[28] | l[31] | l[33] | l[34] | l[35] | l[36] | l[41] | l[42] | l[47] | l[50] | l[51] | l[52] | l[53] | l[59] | l[61] | l[63] | l[66] | l[67] | l[69] | l[70] | l[74] | l[75] | l[76] | l[77] | l[78] | l[79] | l[81] | l[82] | l[84] | l[87] | l[88] | l[89] | l[91] | l[93];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c15 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[6] | l[7] | l[8] | l[9] | l[13] | l[15] | l[16] | l[18] | l[20] | l[21] | l[22] | l[23] | l[24] | l[25] | l[27] | l[28] | l[31] | l[33] | l[34] | l[35] | l[36] | l[39] | l[41] | l[42] | l[46] | l[47] | l[48] | l[49] | l[52] | l[54] | l[55] | l[56] | l[61] | l[62] | l[65] | l[66] | l[67] | l[68] | l[70] | l[72] | l[74] | l[75] | l[76] | l[77] | l[81] | l[85] | l[86] | l[87] | l[90] | l[92] | l[93];
+  assign w[1] = l[0] | l[1] | l[4] | l[5] | l[10] | l[11] | l[12] | l[17] | l[18] | l[20] | l[23] | l[24] | l[26] | l[28] | l[30] | l[31] | l[32] | l[36] | l[37] | l[39] | l[40] | l[41] | l[42] | l[44] | l[45] | l[46] | l[47] | l[50] | l[51] | l[52] | l[53] | l[59] | l[62] | l[63] | l[64] | l[67] | l[69] | l[71] | l[73] | l[77] | l[82] | l[83] | l[84] | l[88] | l[89] | l[91] | l[92] | l[94] | l[95];
+  assign w[2] = l[0] | l[1] | l[2] | l[5] | l[8] | l[9] | l[12] | l[13] | l[16] | l[17] | l[18] | l[20] | l[21] | l[22] | l[23] | l[26] | l[27] | l[28] | l[34] | l[35] | l[36] | l[37] | l[39] | l[42] | l[45] | l[46] | l[48] | l[52] | l[53] | l[54] | l[55] | l[59] | l[62] | l[64] | l[65] | l[67] | l[69] | l[71] | l[72] | l[73] | l[75] | l[76] | l[81] | l[82] | l[83] | l[84] | l[86] | l[88] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c16 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[6] | l[7] | l[11] | l[12] | l[14] | l[15] | l[17] | l[18] | l[20] | l[23] | l[27] | l[29] | l[30] | l[35] | l[36] | l[38] | l[39] | l[40] | l[42] | l[43] | l[44] | l[46] | l[50] | l[54] | l[56] | l[57] | l[58] | l[61] | l[62] | l[63] | l[68] | l[71] | l[75] | l[76] | l[78] | l[79] | l[80] | l[84] | l[85] | l[87] | l[91];
+  assign w[1] = l[1] | l[2] | l[4] | l[8] | l[9] | l[10] | l[13] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[28] | l[31] | l[35] | l[36] | l[38] | l[39] | l[42] | l[45] | l[49] | l[51] | l[53] | l[59] | l[62] | l[66] | l[67] | l[69] | l[70] | l[71] | l[72] | l[73] | l[74] | l[76] | l[77] | l[79] | l[81] | l[83] | l[84] | l[85] | l[86] | l[88] | l[90] | l[92] | l[93] | l[94] | l[95];
+  assign w[2] = l[0] | l[1] | l[2] | l[6] | l[7] | l[9] | l[11] | l[18] | l[20] | l[21] | l[23] | l[24] | l[27] | l[29] | l[30] | l[31] | l[35] | l[36] | l[38] | l[40] | l[42] | l[46] | l[53] | l[57] | l[59] | l[61] | l[62] | l[63] | l[66] | l[67] | l[71] | l[73] | l[77] | l[79] | l[80] | l[83] | l[84] | l[85] | l[87] | l[88] | l[93] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c17 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[2] | l[4] | l[5] | l[6] | l[7] | l[8] | l[11] | l[13] | l[14] | l[15] | l[16] | l[21] | l[22] | l[23] | l[24] | l[25] | l[26] | l[28] | l[30] | l[32] | l[37] | l[38] | l[42] | l[43] | l[45] | l[46] | l[47] | l[48] | l[49] | l[52] | l[53] | l[55] | l[56] | l[60] | l[61] | l[63] | l[66] | l[68] | l[71] | l[72] | l[73] | l[74] | l[75] | l[76] | l[77] | l[78] | l[79] | l[80] | l[83] | l[84] | l[86] | l[87] | l[91] | l[92] | l[93] | l[95];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[11] | l[12] | l[13] | l[14] | l[16] | l[17] | l[19] | l[22] | l[26] | l[28] | l[31] | l[32] | l[33] | l[37] | l[39] | l[40] | l[41] | l[43] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[52] | l[53] | l[54] | l[57] | l[59] | l[60] | l[61] | l[65] | l[67] | l[69] | l[70] | l[73] | l[76] | l[78] | l[79] | l[80] | l[81] | l[82] | l[83] | l[84] | l[85] | l[88] | l[89] | l[91] | l[93] | l[94] | l[95];
+  assign w[2] = l[1] | l[3] | l[5] | l[6] | l[7] | l[8] | l[12] | l[13] | l[14] | l[15] | l[16] | l[19] | l[22] | l[23] | l[26] | l[28] | l[31] | l[32] | l[37] | l[38] | l[42] | l[43] | l[45] | l[47] | l[48] | l[52] | l[53] | l[56] | l[59] | l[61] | l[65] | l[67] | l[70] | l[71] | l[72] | l[74] | l[76] | l[78] | l[79] | l[81] | l[82] | l[84] | l[87] | l[91] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c18 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[80] = ra[5] & rb[0];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[2] | l[5] | l[6] | l[7] | l[8] | l[10] | l[13] | l[14] | l[16] | l[17] | l[19] | l[20] | l[21] | l[22] | l[26] | l[27] | l[32] | l[33] | l[35] | l[37] | l[38] | l[39] | l[41] | l[42] | l[44] | l[45] | l[46] | l[47] | l[49] | l[50] | l[53] | l[54] | l[56] | l[57] | l[58] | l[60] | l[66] | l[69] | l[70] | l[71] | l[72] | l[75] | l[77] | l[80] | l[84] | l[85] | l[86] | l[87] | l[88] | l[89] | l[91] | l[92] | l[95];
+  assign w[1] = l[2] | l[3] | l[5] | l[6] | l[9] | l[11] | l[13] | l[17] | l[23] | l[25] | l[26] | l[34] | l[36] | l[39] | l[40] | l[43] | l[47] | l[48] | l[51] | l[52] | l[54] | l[56] | l[59] | l[60] | l[61] | l[62] | l[63] | l[65] | l[67] | l[68] | l[72] | l[74] | l[76] | l[78] | l[82] | l[83] | l[84] | l[85] | l[86] | l[87] | l[88] | l[90] | l[93] | l[94];
+  assign w[2] = l[1] | l[6] | l[8] | l[9] | l[11] | l[16] | l[19] | l[20] | l[21] | l[22] | l[23] | l[25] | l[26] | l[32] | l[33] | l[35] | l[36] | l[39] | l[42] | l[46] | l[48] | l[49] | l[50] | l[52] | l[54] | l[56] | l[59] | l[60] | l[62] | l[63] | l[65] | l[66] | l[67] | l[71] | l[72] | l[74] | l[76] | l[77] | l[82] | l[84] | l[85] | l[86] | l[88] | l[90] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c19 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[3] | l[5] | l[8] | l[10] | l[12] | l[13] | l[14] | l[15] | l[16] | l[17] | l[19] | l[21] | l[22] | l[23] | l[24] | l[27] | l[28] | l[30] | l[31] | l[33] | l[34] | l[35] | l[36] | l[37] | l[42] | l[44] | l[45] | l[47] | l[48] | l[50] | l[51] | l[53] | l[55] | l[56] | l[59] | l[60] | l[61] | l[62] | l[63] | l[64] | l[67] | l[68] | l[69] | l[73] | l[78] | l[80] | l[81] | l[82] | l[83] | l[87] | l[88] | l[89] | l[91] | l[93] | l[94] | l[95];
+  assign w[1] = l[1] | l[2] | l[3] | l[5] | l[6] | l[7] | l[9] | l[10] | l[11] | l[13] | l[16] | l[19] | l[20] | l[21] | l[25] | l[32] | l[34] | l[36] | l[37] | l[39] | l[41] | l[44] | l[46] | l[47] | l[49] | l[51] | l[52] | l[54] | l[56] | l[57] | l[58] | l[59] | l[60] | l[62] | l[65] | l[67] | l[70] | l[71] | l[74] | l[77] | l[78] | l[79] | l[85] | l[90] | l[91] | l[95];
+  assign w[2] = l[0] | l[6] | l[8] | l[9] | l[11] | l[12] | l[15] | l[16] | l[19] | l[20] | l[24] | l[25] | l[28] | l[30] | l[31] | l[32] | l[35] | l[36] | l[37] | l[39] | l[46] | l[48] | l[49] | l[54] | l[55] | l[56] | l[59] | l[60] | l[61] | l[62] | l[65] | l[67] | l[69] | l[71] | l[73] | l[74] | l[77] | l[79] | l[82] | l[85] | l[88] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c20 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[5] | l[7] | l[10] | l[11] | l[15] | l[16] | l[17] | l[19] | l[20] | l[28] | l[33] | l[34] | l[38] | l[39] | l[41] | l[42] | l[43] | l[47] | l[48] | l[51] | l[53] | l[56] | l[59] | l[60] | l[61] | l[62] | l[64] | l[66] | l[67] | l[68] | l[69] | l[71] | l[72] | l[75] | l[78] | l[80] | l[81] | l[83] | l[84] | l[88] | l[89] | l[90] | l[92] | l[93] | l[94] | l[95];
+  assign w[1] = l[0] | l[1] | l[4] | l[5] | l[6] | l[8] | l[9] | l[10] | l[11] | l[12] | l[14] | l[15] | l[18] | l[22] | l[23] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[32] | l[34] | l[35] | l[36] | l[37] | l[38] | l[39] | l[41] | l[42] | l[44] | l[46] | l[47] | l[48] | l[49] | l[50] | l[52] | l[53] | l[54] | l[55] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[64] | l[67] | l[69] | l[72] | l[73] | l[77] | l[78] | l[82] | l[84] | l[85] | l[86] | l[89] | l[91] | l[94];
+  assign w[2] = l[0] | l[1] | l[5] | l[6] | l[7] | l[8] | l[9] | l[14] | l[15] | l[17] | l[18] | l[20] | l[23] | l[26] | l[28] | l[30] | l[32] | l[34] | l[39] | l[42] | l[46] | l[48] | l[50] | l[52] | l[53] | l[54] | l[55] | l[56] | l[58] | l[59] | l[60] | l[61] | l[62] | l[67] | l[69] | l[71] | l[72] | l[73] | l[78] | l[82] | l[83] | l[86] | l[88] | l[92] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c21 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[94] = ra[5] & rb[14];
+  assign w[0] = l[2] | l[6] | l[7] | l[9] | l[10] | l[14] | l[15] | l[16] | l[18] | l[19] | l[21] | l[25] | l[26] | l[28] | l[29] | l[31] | l[33] | l[34] | l[37] | l[42] | l[46] | l[47] | l[48] | l[50] | l[51] | l[52] | l[54] | l[55] | l[56] | l[57] | l[60] | l[63] | l[66] | l[67] | l[69] | l[73] | l[74] | l[75] | l[76] | l[77] | l[81] | l[82] | l[84] | l[87] | l[89] | l[91];
+  assign w[1] = l[1] | l[3] | l[4] | l[5] | l[8] | l[9] | l[11] | l[12] | l[13] | l[16] | l[18] | l[20] | l[21] | l[22] | l[27] | l[28] | l[34] | l[37] | l[38] | l[39] | l[40] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[52] | l[56] | l[58] | l[59] | l[60] | l[61] | l[63] | l[64] | l[65] | l[66] | l[67] | l[70] | l[71] | l[72] | l[74] | l[76] | l[79] | l[83] | l[84] | l[86] | l[87] | l[88] | l[92] | l[94];
+  assign w[2] = l[2] | l[4] | l[6] | l[8] | l[10] | l[13] | l[15] | l[16] | l[22] | l[25] | l[27] | l[28] | l[29] | l[31] | l[37] | l[42] | l[43] | l[47] | l[48] | l[49] | l[51] | l[52] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[65] | l[67] | l[69] | l[70] | l[74] | l[75] | l[76] | l[77] | l[79] | l[82] | l[87] | l[88] | l[89] | l[92];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c22 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[4] | l[8] | l[9] | l[10] | l[13] | l[14] | l[16] | l[17] | l[19] | l[22] | l[23] | l[26] | l[27] | l[28] | l[29] | l[30] | l[33] | l[34] | l[35] | l[36] | l[37] | l[40] | l[43] | l[45] | l[47] | l[48] | l[49] | l[50] | l[52] | l[53] | l[54] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[67] | l[68] | l[71] | l[72] | l[74] | l[76] | l[79] | l[81] | l[82] | l[83] | l[84] | l[85] | l[86] | l[87] | l[88] | l[89] | l[90] | l[92] | l[93] | l[94];
+  assign w[1] = l[1] | l[3] | l[5] | l[6] | l[8] | l[10] | l[11] | l[12] | l[13] | l[15] | l[16] | l[18] | l[20] | l[21] | l[22] | l[23] | l[24] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[32] | l[35] | l[37] | l[40] | l[41] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[51] | l[52] | l[53] | l[55] | l[59] | l[60] | l[61] | l[62] | l[65] | l[67] | l[68] | l[69] | l[70] | l[73] | l[75] | l[76] | l[77] | l[78] | l[79] | l[80] | l[82] | l[88] | l[91] | l[93] | l[94] | l[95];
+  assign w[2] = l[1] | l[3] | l[5] | l[8] | l[9] | l[10] | l[13] | l[14] | l[16] | l[17] | l[20] | l[21] | l[22] | l[23] | l[26] | l[27] | l[28] | l[35] | l[36] | l[37] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[51] | l[52] | l[53] | l[55] | l[56] | l[58] | l[59] | l[61] | l[62] | l[65] | l[67] | l[69] | l[70] | l[71] | l[72] | l[76] | l[78] | l[79] | l[82] | l[83] | l[84] | l[87] | l[88] | l[91] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c23 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[2] | l[3] | l[5] | l[6] | l[7] | l[8] | l[9] | l[11] | l[12] | l[13] | l[14] | l[16] | l[17] | l[19] | l[22] | l[23] | l[25] | l[27] | l[28] | l[29] | l[30] | l[32] | l[41] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[51] | l[55] | l[57] | l[58] | l[61] | l[62] | l[63] | l[64] | l[66] | l[67] | l[68] | l[76] | l[79] | l[81] | l[82] | l[84] | l[86] | l[87] | l[88] | l[90] | l[92] | l[94] | l[95];
+  assign w[1] = l[0] | l[1] | l[5] | l[7] | l[8] | l[14] | l[18] | l[20] | l[22] | l[23] | l[25] | l[26] | l[27] | l[29] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[37] | l[38] | l[39] | l[43] | l[44] | l[48] | l[53] | l[54] | l[56] | l[57] | l[58] | l[61] | l[65] | l[66] | l[68] | l[71] | l[72] | l[73] | l[74] | l[75] | l[76] | l[77] | l[78] | l[80] | l[81] | l[82] | l[85] | l[87] | l[91] | l[94] | l[95];
+  assign w[2] = l[2] | l[3] | l[5] | l[6] | l[7] | l[8] | l[11] | l[12] | l[13] | l[14] | l[16] | l[17] | l[18] | l[19] | l[20] | l[22] | l[23] | l[25] | l[27] | l[28] | l[29] | l[30] | l[31] | l[33] | l[34] | l[35] | l[37] | l[41] | l[43] | l[49] | l[51] | l[55] | l[58] | l[61] | l[64] | l[66] | l[68] | l[71] | l[76] | l[78] | l[79] | l[85] | l[86] | l[87] | l[90] | l[91] | l[92] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c24 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[2] | l[3] | l[4] | l[6] | l[9] | l[13] | l[16] | l[17] | l[18] | l[19] | l[20] | l[23] | l[30] | l[33] | l[35] | l[36] | l[38] | l[39] | l[41] | l[44] | l[46] | l[51] | l[53] | l[57] | l[59] | l[60] | l[61] | l[62] | l[65] | l[71] | l[74] | l[77] | l[78] | l[79] | l[80] | l[81] | l[83] | l[84] | l[85] | l[87] | l[89] | l[90] | l[91] | l[92] | l[95];
+  assign w[1] = l[0] | l[1] | l[2] | l[5] | l[8] | l[9] | l[10] | l[11] | l[12] | l[14] | l[16] | l[18] | l[19] | l[21] | l[23] | l[24] | l[25] | l[27] | l[28] | l[31] | l[33] | l[35] | l[36] | l[37] | l[38] | l[39] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[64] | l[66] | l[68] | l[69] | l[71] | l[72] | l[73] | l[74] | l[75] | l[76] | l[77] | l[79] | l[80] | l[82] | l[83] | l[84] | l[86] | l[87] | l[88] | l[90] | l[91] | l[94] | l[95];
+  assign w[2] = l[2] | l[3] | l[4] | l[5] | l[10] | l[12] | l[16] | l[23] | l[27] | l[28] | l[31] | l[33] | l[35] | l[36] | l[37] | l[38] | l[41] | l[42] | l[43] | l[44] | l[46] | l[47] | l[48] | l[50] | l[51] | l[52] | l[53] | l[57] | l[59] | l[61] | l[62] | l[64] | l[65] | l[66] | l[71] | l[73] | l[76] | l[77] | l[79] | l[80] | l[82] | l[84] | l[87] | l[88] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c25 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[93] = ra[5] & rb[13];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[5] | l[6] | l[8] | l[9] | l[12] | l[19] | l[21] | l[23] | l[24] | l[26] | l[29] | l[36] | l[37] | l[38] | l[43] | l[44] | l[46] | l[48] | l[49] | l[54] | l[56] | l[60] | l[61] | l[62] | l[63] | l[65] | l[66] | l[67] | l[69] | l[70] | l[75] | l[79] | l[80] | l[82] | l[84] | l[89] | l[90] | l[91] | l[93];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[6] | l[9] | l[10] | l[13] | l[14] | l[16] | l[17] | l[19] | l[20] | l[23] | l[26] | l[29] | l[31] | l[32] | l[34] | l[35] | l[36] | l[39] | l[40] | l[41] | l[42] | l[45] | l[46] | l[48] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[67] | l[68] | l[70] | l[71] | l[73] | l[77] | l[78] | l[83] | l[86] | l[87] | l[88] | l[90] | l[95];
+  assign w[2] = l[0] | l[1] | l[3] | l[5] | l[6] | l[8] | l[9] | l[10] | l[16] | l[19] | l[20] | l[21] | l[23] | l[26] | l[36] | l[37] | l[39] | l[42] | l[45] | l[46] | l[48] | l[49] | l[52] | l[54] | l[55] | l[56] | l[58] | l[59] | l[60] | l[62] | l[66] | l[67] | l[71] | l[73] | l[75] | l[77] | l[79] | l[82] | l[86] | l[88] | l[89] | l[90] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c26 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[84] = ra[5] & rb[4];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[5] | l[6] | l[7] | l[8] | l[10] | l[12] | l[13] | l[16] | l[17] | l[18] | l[20] | l[24] | l[25] | l[32] | l[33] | l[36] | l[38] | l[39] | l[40] | l[42] | l[43] | l[45] | l[49] | l[50] | l[53] | l[55] | l[56] | l[57] | l[59] | l[61] | l[62] | l[63] | l[65] | l[66] | l[67] | l[68] | l[71] | l[73] | l[74] | l[76] | l[78] | l[82] | l[84] | l[87] | l[88] | l[92] | l[95];
+  assign w[1] = l[0] | l[3] | l[4] | l[5] | l[9] | l[11] | l[14] | l[15] | l[16] | l[18] | l[19] | l[20] | l[22] | l[23] | l[26] | l[27] | l[28] | l[31] | l[32] | l[33] | l[34] | l[35] | l[36] | l[40] | l[41] | l[44] | l[46] | l[47] | l[48] | l[51] | l[52] | l[57] | l[58] | l[59] | l[61] | l[62] | l[64] | l[65] | l[67] | l[68] | l[69] | l[70] | l[72] | l[75] | l[76] | l[77] | l[80] | l[81] | l[82] | l[84] | l[88] | l[89] | l[90] | l[91] | l[94] | l[95];
+  assign w[2] = l[0] | l[1] | l[7] | l[8] | l[9] | l[11] | l[14] | l[15] | l[16] | l[18] | l[19] | l[20] | l[22] | l[23] | l[25] | l[26] | l[28] | l[31] | l[32] | l[35] | l[36] | l[38] | l[39] | l[42] | l[43] | l[46] | l[48] | l[49] | l[52] | l[53] | l[55] | l[56] | l[59] | l[61] | l[62] | l[64] | l[65] | l[67] | l[71] | l[72] | l[74] | l[76] | l[81] | l[82] | l[84] | l[88] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c27 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[5] | l[8] | l[11] | l[14] | l[15] | l[16] | l[18] | l[21] | l[23] | l[24] | l[25] | l[26] | l[27] | l[32] | l[34] | l[37] | l[39] | l[41] | l[42] | l[43] | l[47] | l[48] | l[49] | l[51] | l[52] | l[53] | l[54] | l[56] | l[59] | l[60] | l[64] | l[67] | l[72] | l[75] | l[76] | l[80] | l[81] | l[82] | l[85] | l[88] | l[89] | l[90] | l[92] | l[93] | l[94];
+  assign w[1] = l[4] | l[6] | l[7] | l[9] | l[12] | l[14] | l[20] | l[23] | l[25] | l[28] | l[29] | l[30] | l[33] | l[35] | l[37] | l[38] | l[40] | l[42] | l[50] | l[53] | l[55] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[64] | l[65] | l[66] | l[71] | l[72] | l[73] | l[76] | l[79] | l[82] | l[84] | l[87] | l[91] | l[93] | l[94] | l[95];
+  assign w[2] = l[1] | l[5] | l[7] | l[8] | l[9] | l[12] | l[14] | l[18] | l[20] | l[21] | l[23] | l[26] | l[27] | l[28] | l[29] | l[32] | l[35] | l[37] | l[38] | l[41] | l[42] | l[43] | l[48] | l[52] | l[53] | l[59] | l[60] | l[61] | l[62] | l[64] | l[65] | l[67] | l[71] | l[72] | l[76] | l[79] | l[80] | l[82] | l[84] | l[88] | l[91] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c28 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[91] = ra[5] & rb[11];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[3] | l[5] | l[6] | l[8] | l[9] | l[10] | l[13] | l[15] | l[16] | l[17] | l[20] | l[22] | l[23] | l[25] | l[26] | l[28] | l[29] | l[34] | l[38] | l[39] | l[42] | l[44] | l[45] | l[46] | l[47] | l[48] | l[50] | l[51] | l[58] | l[59] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[66] | l[68] | l[69] | l[70] | l[72] | l[75] | l[78] | l[79] | l[80] | l[82] | l[85] | l[87] | l[88] | l[91] | l[93] | l[94] | l[95];
+  assign w[1] = l[1] | l[4] | l[5] | l[6] | l[9] | l[11] | l[12] | l[15] | l[17] | l[18] | l[19] | l[22] | l[24] | l[28] | l[31] | l[32] | l[33] | l[35] | l[36] | l[37] | l[38] | l[39] | l[41] | l[43] | l[45] | l[46] | l[49] | l[51] | l[53] | l[55] | l[59] | l[61] | l[62] | l[64] | l[67] | l[69] | l[71] | l[76] | l[79] | l[81] | l[83] | l[84] | l[85] | l[87] | l[88] | l[93] | l[94];
+  assign w[2] = l[3] | l[5] | l[8] | l[10] | l[12] | l[13] | l[18] | l[22] | l[23] | l[26] | l[28] | l[32] | l[33] | l[36] | l[37] | l[38] | l[39] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[53] | l[59] | l[61] | l[62] | l[65] | l[66] | l[67] | l[69] | l[70] | l[71] | l[72] | l[75] | l[76] | l[78] | l[79] | l[81] | l[82] | l[84] | l[88] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c29 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[6] | l[7] | l[8] | l[10] | l[11] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[19] | l[22] | l[23] | l[24] | l[25] | l[26] | l[27] | l[29] | l[31] | l[33] | l[37] | l[44] | l[46] | l[47] | l[48] | l[53] | l[54] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[70] | l[75] | l[79] | l[82] | l[84] | l[86] | l[87] | l[88] | l[90] | l[91] | l[93] | l[95];
+  assign w[1] = l[0] | l[5] | l[6] | l[7] | l[13] | l[14] | l[21] | l[22] | l[23] | l[24] | l[25] | l[28] | l[30] | l[34] | l[35] | l[36] | l[38] | l[41] | l[42] | l[43] | l[44] | l[45] | l[49] | l[50] | l[51] | l[52] | l[55] | l[59] | l[62] | l[65] | l[66] | l[67] | l[68] | l[71] | l[73] | l[75] | l[78] | l[81] | l[82] | l[83] | l[85] | l[92] | l[94];
+  assign w[2] = l[6] | l[7] | l[8] | l[11] | l[17] | l[19] | l[22] | l[23] | l[24] | l[25] | l[28] | l[30] | l[33] | l[35] | l[36] | l[46] | l[51] | l[54] | l[55] | l[59] | l[60] | l[61] | l[62] | l[63] | l[64] | l[66] | l[67] | l[68] | l[70] | l[71] | l[79] | l[82] | l[84] | l[85] | l[87] | l[88];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c30 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[88] = ra[5] & rb[8];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[5] | l[6] | l[7] | l[9] | l[11] | l[13] | l[14] | l[16] | l[18] | l[19] | l[20] | l[23] | l[24] | l[26] | l[28] | l[29] | l[30] | l[31] | l[34] | l[35] | l[36] | l[39] | l[43] | l[45] | l[46] | l[47] | l[49] | l[50] | l[51] | l[52] | l[53] | l[54] | l[56] | l[58] | l[59] | l[60] | l[61] | l[62] | l[67] | l[70] | l[71] | l[73] | l[74] | l[76] | l[77] | l[78] | l[80] | l[81] | l[83] | l[84] | l[85] | l[86] | l[90] | l[91] | l[93] | l[94] | l[95];
+  assign w[1] = l[1] | l[3] | l[7] | l[10] | l[11] | l[13] | l[14] | l[16] | l[17] | l[18] | l[21] | l[23] | l[24] | l[25] | l[26] | l[28] | l[30] | l[33] | l[34] | l[35] | l[37] | l[40] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[51] | l[52] | l[53] | l[54] | l[55] | l[57] | l[60] | l[61] | l[62] | l[63] | l[65] | l[66] | l[67] | l[68] | l[69] | l[70] | l[73] | l[75] | l[78] | l[79] | l[82] | l[84] | l[88] | l[91] | l[92] | l[95];
+  assign w[2] = l[1] | l[3] | l[7] | l[10] | l[13] | l[14] | l[16] | l[17] | l[21] | l[23] | l[26] | l[28] | l[35] | l[36] | l[37] | l[43] | l[44] | l[45] | l[47] | l[48] | l[50] | l[51] | l[52] | l[53] | l[55] | l[56] | l[58] | l[59] | l[61] | l[62] | l[65] | l[67] | l[70] | l[74] | l[76] | l[77] | l[78] | l[79] | l[81] | l[82] | l[83] | l[84] | l[86] | l[88] | l[91] | l[92] | l[93] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c31 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[89] = ra[5] & rb[9];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[3] | l[4] | l[5] | l[6] | l[8] | l[12] | l[13] | l[15] | l[16] | l[19] | l[21] | l[22] | l[23] | l[25] | l[26] | l[28] | l[31] | l[32] | l[34] | l[36] | l[39] | l[40] | l[42] | l[46] | l[47] | l[48] | l[49] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[64] | l[65] | l[66] | l[67] | l[69] | l[73] | l[74] | l[75] | l[76] | l[77] | l[81] | l[83] | l[86] | l[87] | l[92] | l[95];
+  assign w[1] = l[0] | l[1] | l[3] | l[6] | l[7] | l[8] | l[9] | l[10] | l[11] | l[14] | l[15] | l[17] | l[18] | l[19] | l[21] | l[23] | l[24] | l[25] | l[26] | l[27] | l[30] | l[32] | l[33] | l[36] | l[38] | l[40] | l[41] | l[43] | l[44] | l[45] | l[46] | l[48] | l[49] | l[52] | l[54] | l[55] | l[56] | l[58] | l[59] | l[62] | l[65] | l[66] | l[67] | l[68] | l[70] | l[71] | l[72] | l[77] | l[80] | l[82] | l[85] | l[89] | l[91] | l[93];
+  assign w[2] = l[0] | l[1] | l[3] | l[4] | l[6] | l[7] | l[8] | l[9] | l[10] | l[13] | l[19] | l[21] | l[23] | l[25] | l[26] | l[27] | l[28] | l[33] | l[36] | l[39] | l[42] | l[45] | l[46] | l[47] | l[48] | l[49] | l[52] | l[54] | l[55] | l[56] | l[58] | l[59] | l[61] | l[62] | l[63] | l[65] | l[66] | l[67] | l[71] | l[73] | l[75] | l[76] | l[77] | l[82] | l[91] | l[92];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c32 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign w[0] = l[1] | l[4] | l[8] | l[12] | l[15] | l[16] | l[17] | l[19] | l[21] | l[22] | l[25] | l[28] | l[37] | l[39] | l[40] | l[42] | l[43] | l[45] | l[50] | l[51] | l[54] | l[57] | l[58] | l[60] | l[63] | l[64] | l[65] | l[68] | l[69] | l[72] | l[73] | l[74] | l[75] | l[77] | l[79] | l[80] | l[81] | l[82] | l[88] | l[90] | l[91] | l[92] | l[93];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[6] | l[7] | l[9] | l[10] | l[11] | l[13] | l[14] | l[20] | l[21] | l[23] | l[24] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[32] | l[33] | l[35] | l[36] | l[44] | l[45] | l[49] | l[53] | l[55] | l[56] | l[59] | l[61] | l[62] | l[65] | l[66] | l[67] | l[69] | l[71] | l[78] | l[80] | l[81] | l[82] | l[83] | l[85] | l[87] | l[88] | l[90] | l[93] | l[94];
+  assign w[2] = l[2] | l[3] | l[4] | l[7] | l[8] | l[10] | l[13] | l[14] | l[15] | l[17] | l[23] | l[25] | l[28] | l[30] | l[33] | l[37] | l[50] | l[51] | l[57] | l[59] | l[61] | l[62] | l[63] | l[66] | l[67] | l[68] | l[69] | l[71] | l[72] | l[73] | l[75] | l[77] | l[78] | l[79] | l[80] | l[81] | l[82] | l[87] | l[88] | l[91] | l[93];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c33 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[2] | l[5] | l[6] | l[9] | l[10] | l[12] | l[13] | l[14] | l[16] | l[17] | l[18] | l[19] | l[20] | l[22] | l[23] | l[28] | l[29] | l[31] | l[32] | l[36] | l[37] | l[38] | l[40] | l[41] | l[45] | l[46] | l[47] | l[49] | l[51] | l[53] | l[55] | l[56] | l[57] | l[59] | l[61] | l[62] | l[63] | l[66] | l[69] | l[70] | l[73] | l[74] | l[76] | l[78] | l[79] | l[80] | l[81] | l[82] | l[83] | l[85] | l[88] | l[90] | l[93] | l[94];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[4] | l[5] | l[8] | l[9] | l[10] | l[11] | l[12] | l[15] | l[16] | l[19] | l[22] | l[23] | l[24] | l[25] | l[26] | l[27] | l[28] | l[30] | l[33] | l[34] | l[36] | l[38] | l[41] | l[42] | l[48] | l[51] | l[53] | l[58] | l[59] | l[60] | l[61] | l[62] | l[65] | l[67] | l[68] | l[69] | l[71] | l[72] | l[74] | l[76] | l[77] | l[78] | l[79] | l[80] | l[82] | l[83] | l[84] | l[87] | l[88] | l[89] | l[90] | l[91] | l[93] | l[94] | l[95];
+  assign w[2] = l[2] | l[3] | l[4] | l[5] | l[8] | l[10] | l[12] | l[14] | l[16] | l[22] | l[23] | l[27] | l[28] | l[31] | l[32] | l[33] | l[36] | l[37] | l[38] | l[41] | l[42] | l[46] | l[47] | l[48] | l[53] | l[57] | l[59] | l[61] | l[62] | l[66] | l[67] | l[69] | l[70] | l[71] | l[72] | l[76] | l[77] | l[78] | l[79] | l[80] | l[81] | l[82] | l[84] | l[87] | l[88] | l[89] | l[91] | l[93] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c34 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[3] | l[6] | l[7] | l[8] | l[9] | l[10] | l[11] | l[12] | l[13] | l[15] | l[16] | l[19] | l[22] | l[28] | l[29] | l[31] | l[33] | l[34] | l[36] | l[37] | l[38] | l[39] | l[41] | l[43] | l[44] | l[45] | l[48] | l[51] | l[52] | l[53] | l[54] | l[56] | l[59] | l[62] | l[63] | l[64] | l[66] | l[67] | l[69] | l[70] | l[71] | l[72] | l[75] | l[78] | l[79] | l[80] | l[81] | l[82] | l[83] | l[85] | l[87] | l[88] | l[89] | l[93] | l[95];
+  assign w[1] = l[0] | l[1] | l[3] | l[5] | l[7] | l[11] | l[12] | l[13] | l[14] | l[15] | l[16] | l[18] | l[21] | l[23] | l[24] | l[26] | l[27] | l[28] | l[33] | l[35] | l[36] | l[37] | l[38] | l[40] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[49] | l[51] | l[52] | l[55] | l[57] | l[59] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[67] | l[68] | l[70] | l[71] | l[73] | l[74] | l[84] | l[85] | l[90] | l[91] | l[92] | l[93] | l[95];
+  assign w[2] = l[1] | l[3] | l[5] | l[7] | l[8] | l[9] | l[10] | l[13] | l[15] | l[16] | l[19] | l[26] | l[28] | l[37] | l[39] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[51] | l[52] | l[53] | l[55] | l[56] | l[59] | l[61] | l[62] | l[65] | l[67] | l[70] | l[71] | l[72] | l[74] | l[82] | l[84] | l[87] | l[90] | l[91] | l[92] | l[93] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c35 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[2] | l[6] | l[7] | l[9] | l[15] | l[17] | l[19] | l[20] | l[21] | l[22] | l[23] | l[27] | l[28] | l[29] | l[32] | l[34] | l[35] | l[36] | l[37] | l[38] | l[39] | l[40] | l[41] | l[46] | l[47] | l[48] | l[49] | l[50] | l[56] | l[57] | l[58] | l[59] | l[62] | l[65] | l[67] | l[69] | l[70] | l[79] | l[81] | l[82] | l[84] | l[87] | l[89] | l[93] | l[95];
+  assign w[1] = l[0] | l[1] | l[5] | l[6] | l[7] | l[8] | l[10] | l[14] | l[16] | l[17] | l[18] | l[20] | l[22] | l[23] | l[24] | l[25] | l[30] | l[31] | l[32] | l[35] | l[36] | l[38] | l[39] | l[42] | l[43] | l[44] | l[45] | l[47] | l[48] | l[51] | l[52] | l[55] | l[58] | l[59] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[67] | l[68] | l[71] | l[73] | l[74] | l[75] | l[76] | l[77] | l[78] | l[79] | l[80] | l[82] | l[83] | l[84] | l[85] | l[86] | l[88] | l[90] | l[91] | l[93] | l[94];
+  assign w[2] = l[7] | l[10] | l[15] | l[16] | l[18] | l[22] | l[23] | l[24] | l[28] | l[29] | l[31] | l[32] | l[35] | l[36] | l[37] | l[38] | l[41] | l[42] | l[43] | l[44] | l[47] | l[48] | l[56] | l[59] | l[61] | l[62] | l[64] | l[65] | l[67] | l[71] | l[76] | l[77] | l[79] | l[81] | l[82] | l[84] | l[85] | l[87] | l[88] | l[89] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c36 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[5] | l[7] | l[9] | l[12] | l[14] | l[15] | l[20] | l[21] | l[23] | l[25] | l[27] | l[28] | l[29] | l[30] | l[32] | l[33] | l[34] | l[36] | l[39] | l[41] | l[42] | l[49] | l[51] | l[52] | l[53] | l[55] | l[58] | l[61] | l[62] | l[64] | l[65] | l[66] | l[67] | l[68] | l[69] | l[70] | l[72] | l[73] | l[75] | l[77] | l[78] | l[79] | l[80] | l[81] | l[82] | l[86] | l[87] | l[88] | l[92] | l[93] | l[94];
+  assign w[1] = l[0] | l[1] | l[2] | l[4] | l[6] | l[10] | l[11] | l[12] | l[14] | l[16] | l[18] | l[19] | l[20] | l[22] | l[23] | l[26] | l[27] | l[28] | l[29] | l[31] | l[32] | l[33] | l[37] | l[38] | l[40] | l[41] | l[42] | l[43] | l[45] | l[46] | l[47] | l[48] | l[52] | l[53] | l[56] | l[59] | l[60] | l[62] | l[63] | l[66] | l[67] | l[68] | l[71] | l[72] | l[74] | l[80] | l[81] | l[82] | l[83] | l[84] | l[87] | l[88] | l[89] | l[91] | l[92] | l[94] | l[95];
+  assign w[2] = l[0] | l[1] | l[9] | l[10] | l[12] | l[14] | l[16] | l[18] | l[19] | l[20] | l[22] | l[23] | l[26] | l[28] | l[32] | l[34] | l[36] | l[37] | l[39] | l[42] | l[43] | l[46] | l[48] | l[52] | l[53] | l[55] | l[56] | l[59] | l[61] | l[62] | l[64] | l[65] | l[67] | l[69] | l[71] | l[72] | l[74] | l[78] | l[79] | l[81] | l[82] | l[83] | l[84] | l[88] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c37 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[88] = ra[5] & rb[8];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[1] | l[2] | l[4] | l[6] | l[7] | l[8] | l[9] | l[13] | l[14] | l[16] | l[17] | l[18] | l[20] | l[23] | l[25] | l[26] | l[28] | l[35] | l[39] | l[42] | l[43] | l[44] | l[45] | l[47] | l[49] | l[51] | l[52] | l[54] | l[61] | l[62] | l[63] | l[64] | l[65] | l[67] | l[69] | l[71] | l[76] | l[80] | l[81] | l[83] | l[85] | l[86] | l[90] | l[92] | l[94] | l[95];
+  assign w[1] = l[3] | l[5] | l[8] | l[11] | l[12] | l[13] | l[15] | l[16] | l[22] | l[24] | l[25] | l[26] | l[27] | l[28] | l[29] | l[31] | l[32] | l[33] | l[35] | l[36] | l[38] | l[39] | l[41] | l[42] | l[45] | l[46] | l[47] | l[48] | l[49] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[64] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[73] | l[75] | l[76] | l[78] | l[80] | l[82] | l[84] | l[86] | l[88] | l[90] | l[91] | l[93] | l[94] | l[95];
+  assign w[2] = l[1] | l[3] | l[4] | l[5] | l[8] | l[13] | l[14] | l[15] | l[16] | l[18] | l[23] | l[25] | l[26] | l[27] | l[28] | l[32] | l[33] | l[36] | l[39] | l[42] | l[43] | l[45] | l[47] | l[48] | l[49] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[65] | l[67] | l[69] | l[70] | l[72] | l[73] | l[75] | l[76] | l[78] | l[81] | l[82] | l[83] | l[86] | l[88] | l[90] | l[91] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c38 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign w[0] = l[1] | l[2] | l[10] | l[13] | l[15] | l[16] | l[21] | l[23] | l[24] | l[26] | l[27] | l[30] | l[31] | l[33] | l[34] | l[35] | l[36] | l[40] | l[42] | l[43] | l[45] | l[51] | l[52] | l[53] | l[54] | l[55] | l[56] | l[57] | l[61] | l[62] | l[64] | l[65] | l[66] | l[67] | l[69] | l[71] | l[72] | l[73] | l[75] | l[77] | l[78] | l[79] | l[80] | l[83] | l[85] | l[86] | l[87] | l[88] | l[89] | l[90] | l[92] | l[93];
+  assign w[1] = l[0] | l[2] | l[3] | l[6] | l[7] | l[8] | l[9] | l[10] | l[11] | l[12] | l[14] | l[15] | l[18] | l[19] | l[20] | l[21] | l[22] | l[24] | l[26] | l[27] | l[29] | l[30] | l[32] | l[33] | l[37] | l[38] | l[39] | l[41] | l[42] | l[44] | l[46] | l[47] | l[48] | l[49] | l[50] | l[51] | l[52] | l[57] | l[58] | l[60] | l[61] | l[62] | l[63] | l[64] | l[66] | l[67] | l[68] | l[71] | l[74] | l[76] | l[77] | l[78] | l[80] | l[82] | l[86] | l[87] | l[88] | l[90] | l[94];
+  assign w[2] = l[0] | l[6] | l[8] | l[12] | l[13] | l[14] | l[15] | l[16] | l[18] | l[20] | l[21] | l[24] | l[26] | l[30] | l[31] | l[32] | l[34] | l[35] | l[36] | l[39] | l[40] | l[42] | l[49] | l[50] | l[52] | l[53] | l[55] | l[56] | l[58] | l[60] | l[61] | l[62] | l[67] | l[69] | l[72] | l[73] | l[74] | l[76] | l[78] | l[82] | l[83] | l[86] | l[87] | l[88] | l[90] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c39 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[4] | l[5] | l[9] | l[12] | l[13] | l[14] | l[17] | l[19] | l[20] | l[22] | l[23] | l[24] | l[26] | l[28] | l[30] | l[32] | l[37] | l[38] | l[39] | l[41] | l[42] | l[44] | l[45] | l[46] | l[47] | l[49] | l[50] | l[52] | l[53] | l[56] | l[57] | l[59] | l[60] | l[61] | l[62] | l[64] | l[65] | l[66] | l[70] | l[71] | l[76] | l[77] | l[78] | l[79] | l[80] | l[81] | l[82] | l[85] | l[86] | l[90] | l[91] | l[92] | l[93] | l[94] | l[95];
+  assign w[1] = l[1] | l[4] | l[5] | l[6] | l[7] | l[10] | l[11] | l[12] | l[15] | l[16] | l[17] | l[18] | l[22] | l[23] | l[25] | l[29] | l[30] | l[31] | l[32] | l[33] | l[34] | l[35] | l[37] | l[38] | l[42] | l[43] | l[44] | l[47] | l[48] | l[51] | l[59] | l[60] | l[62] | l[63] | l[65] | l[67] | l[68] | l[69] | l[71] | l[73] | l[75] | l[76] | l[79] | l[81] | l[82] | l[84] | l[86] | l[87] | l[88] | l[89] | l[90] | l[93] | l[94] | l[95];
+  assign w[2] = l[1] | l[5] | l[7] | l[9] | l[10] | l[12] | l[13] | l[14] | l[18] | l[19] | l[20] | l[22] | l[23] | l[24] | l[26] | l[28] | l[32] | l[34] | l[35] | l[37] | l[38] | l[39] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[53] | l[56] | l[59] | l[61] | l[62] | l[64] | l[65] | l[67] | l[69] | l[71] | l[76] | l[78] | l[79] | l[81] | l[82] | l[84] | l[88] | l[89] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c40 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign w[0] = l[0] | l[2] | l[3] | l[6] | l[7] | l[10] | l[11] | l[12] | l[16] | l[17] | l[19] | l[20] | l[22] | l[31] | l[33] | l[36] | l[38] | l[39] | l[43] | l[46] | l[47] | l[48] | l[50] | l[52] | l[55] | l[56] | l[57] | l[58] | l[59] | l[60] | l[62] | l[65] | l[67] | l[74] | l[77] | l[80] | l[83] | l[84] | l[85] | l[87] | l[88] | l[89] | l[90] | l[93];
+  assign w[1] = l[0] | l[1] | l[5] | l[6] | l[9] | l[10] | l[11] | l[13] | l[17] | l[18] | l[19] | l[20] | l[21] | l[23] | l[25] | l[26] | l[33] | l[34] | l[35] | l[36] | l[39] | l[42] | l[45] | l[51] | l[53] | l[54] | l[55] | l[57] | l[59] | l[60] | l[61] | l[62] | l[64] | l[65] | l[66] | l[67] | l[70] | l[71] | l[72] | l[73] | l[75] | l[76] | l[77] | l[80] | l[81] | l[82] | l[83] | l[84] | l[86] | l[87] | l[88] | l[90] | l[92] | l[94];
+  assign w[2] = l[0] | l[3] | l[6] | l[7] | l[9] | l[11] | l[16] | l[18] | l[19] | l[20] | l[22] | l[23] | l[25] | l[33] | l[35] | l[36] | l[38] | l[39] | l[42] | l[43] | l[46] | l[54] | l[55] | l[59] | l[60] | l[61] | l[62] | l[64] | l[65] | l[66] | l[67] | l[71] | l[72] | l[74] | l[76] | l[77] | l[81] | l[82] | l[83] | l[84] | l[85] | l[87] | l[88];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c41 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[67] = ra[4] & rb[3];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[3] | l[5] | l[9] | l[10] | l[12] | l[13] | l[14] | l[17] | l[19] | l[21] | l[22] | l[23] | l[24] | l[27] | l[28] | l[31] | l[32] | l[36] | l[39] | l[42] | l[43] | l[44] | l[46] | l[47] | l[48] | l[52] | l[54] | l[55] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[64] | l[67] | l[70] | l[72] | l[73] | l[74] | l[76] | l[77] | l[78] | l[80] | l[81] | l[84] | l[85] | l[87] | l[88] | l[91] | l[93];
+  assign w[1] = l[0] | l[1] | l[6] | l[8] | l[10] | l[15] | l[16] | l[20] | l[23] | l[25] | l[26] | l[28] | l[34] | l[37] | l[38] | l[39] | l[41] | l[42] | l[43] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[51] | l[53] | l[54] | l[56] | l[57] | l[61] | l[62] | l[65] | l[67] | l[69] | l[71] | l[72] | l[75] | l[79] | l[81] | l[82] | l[84] | l[85] | l[86] | l[88] | l[92] | l[94] | l[95];
+  assign w[2] = l[0] | l[1] | l[6] | l[9] | l[12] | l[14] | l[15] | l[16] | l[17] | l[19] | l[20] | l[22] | l[23] | l[32] | l[36] | l[39] | l[42] | l[46] | l[48] | l[50] | l[52] | l[53] | l[54] | l[55] | l[58] | l[59] | l[62] | l[64] | l[67] | l[69] | l[71] | l[72] | l[73] | l[74] | l[77] | l[78] | l[80] | l[81] | l[84] | l[85] | l[86] | l[88];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c42 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[2] | l[4] | l[6] | l[10] | l[11] | l[12] | l[15] | l[18] | l[19] | l[20] | l[23] | l[24] | l[26] | l[27] | l[28] | l[31] | l[33] | l[35] | l[36] | l[37] | l[38] | l[39] | l[41] | l[42] | l[44] | l[45] | l[48] | l[49] | l[51] | l[52] | l[56] | l[58] | l[59] | l[60] | l[61] | l[62] | l[63] | l[68] | l[69] | l[70] | l[71] | l[73] | l[76] | l[77] | l[80] | l[81] | l[82] | l[83] | l[84] | l[87] | l[88] | l[89] | l[90] | l[92] | l[93] | l[94] | l[95];
+  assign w[1] = l[1] | l[5] | l[8] | l[9] | l[10] | l[12] | l[14] | l[15] | l[18] | l[19] | l[27] | l[28] | l[29] | l[31] | l[32] | l[34] | l[36] | l[37] | l[41] | l[42] | l[43] | l[46] | l[47] | l[48] | l[50] | l[52] | l[54] | l[57] | l[60] | l[61] | l[63] | l[66] | l[67] | l[68] | l[69] | l[71] | l[74] | l[76] | l[77] | l[78] | l[82] | l[84] | l[86] | l[87] | l[88] | l[91] | l[94];
+  assign w[2] = l[0] | l[2] | l[4] | l[5] | l[6] | l[8] | l[9] | l[10] | l[11] | l[12] | l[23] | l[24] | l[27] | l[28] | l[31] | l[33] | l[35] | l[36] | l[41] | l[42] | l[46] | l[47] | l[50] | l[52] | l[60] | l[61] | l[62] | l[63] | l[66] | l[67] | l[69] | l[70] | l[76] | l[77] | l[78] | l[81] | l[82] | l[83] | l[84] | l[86] | l[87] | l[88] | l[89] | l[91] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c43 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[3] | l[9] | l[10] | l[13] | l[14] | l[17] | l[20] | l[22] | l[26] | l[29] | l[34] | l[35] | l[36] | l[38] | l[39] | l[43] | l[45] | l[46] | l[51] | l[53] | l[55] | l[56] | l[62] | l[63] | l[64] | l[65] | l[67] | l[70] | l[72] | l[73] | l[76] | l[80] | l[84] | l[85] | l[86] | l[87] | l[89] | l[90] | l[91] | l[95];
+  assign w[1] = l[1] | l[4] | l[5] | l[6] | l[7] | l[8] | l[11] | l[17] | l[19] | l[20] | l[21] | l[23] | l[24] | l[25] | l[26] | l[28] | l[29] | l[30] | l[32] | l[33] | l[36] | l[37] | l[40] | l[42] | l[43] | l[44] | l[46] | l[47] | l[48] | l[49] | l[52] | l[53] | l[56] | l[57] | l[58] | l[59] | l[60] | l[61] | l[62] | l[63] | l[66] | l[67] | l[68] | l[69] | l[71] | l[72] | l[74] | l[75] | l[77] | l[81] | l[82] | l[83] | l[86] | l[88] | l[89] | l[92] | l[93] | l[94] | l[95];
+  assign w[2] = l[1] | l[5] | l[7] | l[8] | l[9] | l[17] | l[20] | l[21] | l[22] | l[23] | l[26] | l[28] | l[29] | l[34] | l[35] | l[37] | l[38] | l[39] | l[43] | l[45] | l[46] | l[48] | l[49] | l[51] | l[53] | l[55] | l[58] | l[59] | l[62] | l[64] | l[65] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[76] | l[80] | l[83] | l[86] | l[87] | l[91] | l[92] | l[93] | l[94] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c44 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign w[0] = l[4] | l[6] | l[8] | l[10] | l[11] | l[12] | l[13] | l[14] | l[15] | l[18] | l[19] | l[25] | l[27] | l[28] | l[29] | l[30] | l[31] | l[32] | l[33] | l[36] | l[37] | l[39] | l[41] | l[42] | l[45] | l[46] | l[47] | l[48] | l[49] | l[50] | l[52] | l[53] | l[56] | l[58] | l[59] | l[60] | l[61] | l[64] | l[65] | l[66] | l[67] | l[69] | l[71] | l[72] | l[73] | l[74] | l[75] | l[78] | l[80] | l[82] | l[83] | l[84] | l[85] | l[86] | l[87] | l[90] | l[91];
+  assign w[1] = l[0] | l[1] | l[2] | l[3] | l[5] | l[6] | l[7] | l[8] | l[12] | l[13] | l[14] | l[16] | l[17] | l[19] | l[21] | l[22] | l[24] | l[26] | l[27] | l[28] | l[29] | l[30] | l[31] | l[33] | l[36] | l[37] | l[38] | l[39] | l[40] | l[41] | l[42] | l[43] | l[44] | l[46] | l[48] | l[49] | l[50] | l[51] | l[52] | l[56] | l[57] | l[60] | l[61] | l[62] | l[63] | l[66] | l[67] | l[68] | l[69] | l[71] | l[72] | l[76] | l[77] | l[78] | l[79] | l[80] | l[82] | l[84] | l[85] | l[86] | l[87] | l[88] | l[89] | l[91] | l[92] | l[93] | l[94];
+  assign w[2] = l[0] | l[2] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[11] | l[12] | l[13] | l[14] | l[15] | l[22] | l[24] | l[27] | l[28] | l[30] | l[31] | l[32] | l[33] | l[36] | l[38] | l[39] | l[40] | l[41] | l[42] | l[45] | l[46] | l[47] | l[50] | l[52] | l[53] | l[60] | l[61] | l[62] | l[63] | l[64] | l[65] | l[66] | l[67] | l[69] | l[72] | l[76] | l[77] | l[78] | l[82] | l[83] | l[84] | l[86] | l[87] | l[88] | l[91] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c45 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[8] = ra[0] & rb[8];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[33] = ra[2] & rb[1];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[73] = ra[4] & rb[9];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[80] = ra[5] & rb[0];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[85] = ra[5] & rb[5];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[0] | l[1] | l[2] | l[3] | l[6] | l[9] | l[11] | l[16] | l[17] | l[18] | l[19] | l[21] | l[22] | l[23] | l[24] | l[27] | l[28] | l[29] | l[31] | l[35] | l[36] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[50] | l[51] | l[52] | l[53] | l[54] | l[57] | l[59] | l[60] | l[61] | l[62] | l[65] | l[66] | l[67] | l[68] | l[70] | l[71] | l[73] | l[78] | l[79] | l[80] | l[85] | l[87] | l[88] | l[91] | l[92] | l[93] | l[95];
+  assign w[1] = l[1] | l[4] | l[5] | l[7] | l[8] | l[10] | l[11] | l[12] | l[14] | l[15] | l[16] | l[17] | l[18] | l[20] | l[23] | l[24] | l[26] | l[28] | l[30] | l[31] | l[33] | l[35] | l[37] | l[38] | l[39] | l[40] | l[41] | l[43] | l[44] | l[45] | l[47] | l[48] | l[51] | l[52] | l[55] | l[56] | l[58] | l[59] | l[60] | l[62] | l[64] | l[67] | l[70] | l[71] | l[76] | l[77] | l[79] | l[81] | l[82] | l[85] | l[95];
+  assign w[2] = l[0] | l[1] | l[3] | l[4] | l[5] | l[6] | l[7] | l[8] | l[10] | l[15] | l[16] | l[17] | l[22] | l[23] | l[26] | l[28] | l[37] | l[39] | l[42] | l[43] | l[44] | l[45] | l[46] | l[47] | l[48] | l[51] | l[52] | l[53] | l[55] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[65] | l[67] | l[70] | l[71] | l[76] | l[77] | l[78] | l[79] | l[82] | l[87] | l[88] | l[91] | l[92] | l[93] | l[95];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c46 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[4] = ra[0] & rb[4];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[9] = ra[0] & rb[9];
+  assign l[10] = ra[0] & rb[10];
+  assign l[11] = ra[0] & rb[11];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[15] = ra[0] & rb[15];
+  assign l[16] = ra[1] & rb[0];
+  assign l[17] = ra[1] & rb[1];
+  assign l[19] = ra[1] & rb[3];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[27] = ra[1] & rb[11];
+  assign l[28] = ra[1] & rb[12];
+  assign l[29] = ra[1] & rb[13];
+  assign l[30] = ra[1] & rb[14];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[38] = ra[2] & rb[6];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[47] = ra[2] & rb[15];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[51] = ra[3] & rb[3];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[56] = ra[3] & rb[8];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[70] = ra[4] & rb[6];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[74] = ra[4] & rb[10];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[78] = ra[4] & rb[14];
+  assign l[79] = ra[4] & rb[15];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[85] = ra[5] & rb[5];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign w[0] = l[0] | l[3] | l[5] | l[6] | l[10] | l[12] | l[13] | l[14] | l[16] | l[19] | l[21] | l[23] | l[26] | l[29] | l[30] | l[32] | l[33] | l[34] | l[36] | l[37] | l[38] | l[39] | l[40] | l[43] | l[47] | l[48] | l[49] | l[50] | l[54] | l[56] | l[59] | l[60] | l[62] | l[64] | l[65] | l[66] | l[67] | l[68] | l[69] | l[70] | l[71] | l[72] | l[73] | l[79] | l[81] | l[82] | l[84] | l[85] | l[89] | l[90] | l[92];
+  assign w[1] = l[1] | l[2] | l[3] | l[4] | l[5] | l[9] | l[10] | l[11] | l[15] | l[17] | l[22] | l[23] | l[25] | l[27] | l[28] | l[29] | l[33] | l[34] | l[36] | l[39] | l[41] | l[42] | l[44] | l[45] | l[48] | l[51] | l[52] | l[53] | l[54] | l[56] | l[57] | l[58] | l[61] | l[62] | l[63] | l[67] | l[68] | l[69] | l[74] | l[75] | l[76] | l[78] | l[82] | l[83] | l[86] | l[87] | l[88] | l[93] | l[94];
+  assign w[2] = l[0] | l[1] | l[3] | l[4] | l[10] | l[12] | l[19] | l[21] | l[23] | l[25] | l[26] | l[28] | l[30] | l[32] | l[33] | l[36] | l[37] | l[39] | l[42] | l[45] | l[47] | l[48] | l[49] | l[52] | l[54] | l[56] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[66] | l[67] | l[72] | l[74] | l[75] | l[76] | l[81] | l[82] | l[84] | l[86] | l[88] | l[89] | l[90] | l[92] | l[94];
+endmodule
+(* keep_hierarchy *)
+module neat_fb_r2_c47 (input wire [5:0] ra, input wire [15:0] rb, output wire [2:0] w);
+  wire [95:0] l;
+  assign l[0] = ra[0] & rb[0];
+  assign l[1] = ra[0] & rb[1];
+  assign l[2] = ra[0] & rb[2];
+  assign l[3] = ra[0] & rb[3];
+  assign l[5] = ra[0] & rb[5];
+  assign l[6] = ra[0] & rb[6];
+  assign l[7] = ra[0] & rb[7];
+  assign l[12] = ra[0] & rb[12];
+  assign l[13] = ra[0] & rb[13];
+  assign l[14] = ra[0] & rb[14];
+  assign l[16] = ra[1] & rb[0];
+  assign l[18] = ra[1] & rb[2];
+  assign l[19] = ra[1] & rb[3];
+  assign l[20] = ra[1] & rb[4];
+  assign l[21] = ra[1] & rb[5];
+  assign l[22] = ra[1] & rb[6];
+  assign l[23] = ra[1] & rb[7];
+  assign l[24] = ra[1] & rb[8];
+  assign l[25] = ra[1] & rb[9];
+  assign l[26] = ra[1] & rb[10];
+  assign l[28] = ra[1] & rb[12];
+  assign l[30] = ra[1] & rb[14];
+  assign l[31] = ra[1] & rb[15];
+  assign l[32] = ra[2] & rb[0];
+  assign l[33] = ra[2] & rb[1];
+  assign l[34] = ra[2] & rb[2];
+  assign l[35] = ra[2] & rb[3];
+  assign l[36] = ra[2] & rb[4];
+  assign l[37] = ra[2] & rb[5];
+  assign l[39] = ra[2] & rb[7];
+  assign l[40] = ra[2] & rb[8];
+  assign l[41] = ra[2] & rb[9];
+  assign l[42] = ra[2] & rb[10];
+  assign l[43] = ra[2] & rb[11];
+  assign l[44] = ra[2] & rb[12];
+  assign l[45] = ra[2] & rb[13];
+  assign l[46] = ra[2] & rb[14];
+  assign l[48] = ra[3] & rb[0];
+  assign l[49] = ra[3] & rb[1];
+  assign l[50] = ra[3] & rb[2];
+  assign l[52] = ra[3] & rb[4];
+  assign l[53] = ra[3] & rb[5];
+  assign l[54] = ra[3] & rb[6];
+  assign l[55] = ra[3] & rb[7];
+  assign l[57] = ra[3] & rb[9];
+  assign l[58] = ra[3] & rb[10];
+  assign l[59] = ra[3] & rb[11];
+  assign l[60] = ra[3] & rb[12];
+  assign l[61] = ra[3] & rb[13];
+  assign l[62] = ra[3] & rb[14];
+  assign l[63] = ra[3] & rb[15];
+  assign l[64] = ra[4] & rb[0];
+  assign l[65] = ra[4] & rb[1];
+  assign l[66] = ra[4] & rb[2];
+  assign l[67] = ra[4] & rb[3];
+  assign l[68] = ra[4] & rb[4];
+  assign l[69] = ra[4] & rb[5];
+  assign l[71] = ra[4] & rb[7];
+  assign l[72] = ra[4] & rb[8];
+  assign l[73] = ra[4] & rb[9];
+  assign l[75] = ra[4] & rb[11];
+  assign l[76] = ra[4] & rb[12];
+  assign l[77] = ra[4] & rb[13];
+  assign l[79] = ra[4] & rb[15];
+  assign l[81] = ra[5] & rb[1];
+  assign l[82] = ra[5] & rb[2];
+  assign l[83] = ra[5] & rb[3];
+  assign l[84] = ra[5] & rb[4];
+  assign l[86] = ra[5] & rb[6];
+  assign l[87] = ra[5] & rb[7];
+  assign l[88] = ra[5] & rb[8];
+  assign l[89] = ra[5] & rb[9];
+  assign l[90] = ra[5] & rb[10];
+  assign l[91] = ra[5] & rb[11];
+  assign l[92] = ra[5] & rb[12];
+  assign l[93] = ra[5] & rb[13];
+  assign l[94] = ra[5] & rb[14];
+  assign l[95] = ra[5] & rb[15];
+  assign w[0] = l[2] | l[3] | l[5] | l[6] | l[7] | l[12] | l[14] | l[16] | l[19] | l[20] | l[22] | l[23] | l[24] | l[25] | l[26] | l[28] | l[30] | l[32] | l[33] | l[34] | l[35] | l[36] | l[41] | l[42] | l[43] | l[44] | l[45] | l[50] | l[53] | l[57] | l[60] | l[61] | l[62] | l[67] | l[68] | l[69] | l[71] | l[72] | l[73] | l[75] | l[76] | l[77] | l[79] | l[81] | l[82] | l[83] | l[86] | l[88] | l[91] | l[93] | l[95];
+  assign w[1] = l[0] | l[1] | l[12] | l[13] | l[14] | l[16] | l[18] | l[21] | l[22] | l[23] | l[31] | l[35] | l[37] | l[39] | l[40] | l[42] | l[46] | l[48] | l[49] | l[52] | l[53] | l[54] | l[55] | l[57] | l[58] | l[59] | l[61] | l[62] | l[63] | l[64] | l[65] | l[66] | l[67] | l[71] | l[72] | l[73] | l[75] | l[76] | l[79] | l[82] | l[84] | l[87] | l[88] | l[89] | l[90] | l[92] | l[93] | l[94] | l[95];
+  assign w[2] = l[0] | l[1] | l[3] | l[5] | l[7] | l[12] | l[14] | l[16] | l[21] | l[22] | l[23] | l[26] | l[28] | l[30] | l[31] | l[35] | l[36] | l[37] | l[41] | l[42] | l[43] | l[44] | l[46] | l[48] | l[52] | l[53] | l[59] | l[61] | l[62] | l[64] | l[65] | l[67] | l[69] | l[71] | l[72] | l[76] | l[77] | l[79] | l[81] | l[82] | l[83] | l[84] | l[86] | l[87] | l[88] | l[91] | l[93] | l[94] | l[95];
+endmodule
+module neat_fb_rom_l2 (input wire [5:0] ra, input wire [15:0] rb, output wire [143:0] w);
+  neat_fb_r2_c0 u0 (.ra(ra), .rb(rb), .w(w[2:0]));
+  neat_fb_r2_c1 u1 (.ra(ra), .rb(rb), .w(w[5:3]));
+  neat_fb_r2_c2 u2 (.ra(ra), .rb(rb), .w(w[8:6]));
+  neat_fb_r2_c3 u3 (.ra(ra), .rb(rb), .w(w[11:9]));
+  neat_fb_r2_c4 u4 (.ra(ra), .rb(rb), .w(w[14:12]));
+  neat_fb_r2_c5 u5 (.ra(ra), .rb(rb), .w(w[17:15]));
+  neat_fb_r2_c6 u6 (.ra(ra), .rb(rb), .w(w[20:18]));
+  neat_fb_r2_c7 u7 (.ra(ra), .rb(rb), .w(w[23:21]));
+  neat_fb_r2_c8 u8 (.ra(ra), .rb(rb), .w(w[26:24]));
+  neat_fb_r2_c9 u9 (.ra(ra), .rb(rb), .w(w[29:27]));
+  neat_fb_r2_c10 u10 (.ra(ra), .rb(rb), .w(w[32:30]));
+  neat_fb_r2_c11 u11 (.ra(ra), .rb(rb), .w(w[35:33]));
+  neat_fb_r2_c12 u12 (.ra(ra), .rb(rb), .w(w[38:36]));
+  neat_fb_r2_c13 u13 (.ra(ra), .rb(rb), .w(w[41:39]));
+  neat_fb_r2_c14 u14 (.ra(ra), .rb(rb), .w(w[44:42]));
+  neat_fb_r2_c15 u15 (.ra(ra), .rb(rb), .w(w[47:45]));
+  neat_fb_r2_c16 u16 (.ra(ra), .rb(rb), .w(w[50:48]));
+  neat_fb_r2_c17 u17 (.ra(ra), .rb(rb), .w(w[53:51]));
+  neat_fb_r2_c18 u18 (.ra(ra), .rb(rb), .w(w[56:54]));
+  neat_fb_r2_c19 u19 (.ra(ra), .rb(rb), .w(w[59:57]));
+  neat_fb_r2_c20 u20 (.ra(ra), .rb(rb), .w(w[62:60]));
+  neat_fb_r2_c21 u21 (.ra(ra), .rb(rb), .w(w[65:63]));
+  neat_fb_r2_c22 u22 (.ra(ra), .rb(rb), .w(w[68:66]));
+  neat_fb_r2_c23 u23 (.ra(ra), .rb(rb), .w(w[71:69]));
+  neat_fb_r2_c24 u24 (.ra(ra), .rb(rb), .w(w[74:72]));
+  neat_fb_r2_c25 u25 (.ra(ra), .rb(rb), .w(w[77:75]));
+  neat_fb_r2_c26 u26 (.ra(ra), .rb(rb), .w(w[80:78]));
+  neat_fb_r2_c27 u27 (.ra(ra), .rb(rb), .w(w[83:81]));
+  neat_fb_r2_c28 u28 (.ra(ra), .rb(rb), .w(w[86:84]));
+  neat_fb_r2_c29 u29 (.ra(ra), .rb(rb), .w(w[89:87]));
+  neat_fb_r2_c30 u30 (.ra(ra), .rb(rb), .w(w[92:90]));
+  neat_fb_r2_c31 u31 (.ra(ra), .rb(rb), .w(w[95:93]));
+  neat_fb_r2_c32 u32 (.ra(ra), .rb(rb), .w(w[98:96]));
+  neat_fb_r2_c33 u33 (.ra(ra), .rb(rb), .w(w[101:99]));
+  neat_fb_r2_c34 u34 (.ra(ra), .rb(rb), .w(w[104:102]));
+  neat_fb_r2_c35 u35 (.ra(ra), .rb(rb), .w(w[107:105]));
+  neat_fb_r2_c36 u36 (.ra(ra), .rb(rb), .w(w[110:108]));
+  neat_fb_r2_c37 u37 (.ra(ra), .rb(rb), .w(w[113:111]));
+  neat_fb_r2_c38 u38 (.ra(ra), .rb(rb), .w(w[116:114]));
+  neat_fb_r2_c39 u39 (.ra(ra), .rb(rb), .w(w[119:117]));
+  neat_fb_r2_c40 u40 (.ra(ra), .rb(rb), .w(w[122:120]));
+  neat_fb_r2_c41 u41 (.ra(ra), .rb(rb), .w(w[125:123]));
+  neat_fb_r2_c42 u42 (.ra(ra), .rb(rb), .w(w[128:126]));
+  neat_fb_r2_c43 u43 (.ra(ra), .rb(rb), .w(w[131:129]));
+  neat_fb_r2_c44 u44 (.ra(ra), .rb(rb), .w(w[134:132]));
+  neat_fb_r2_c45 u45 (.ra(ra), .rb(rb), .w(w[137:135]));
+  neat_fb_r2_c46 u46 (.ra(ra), .rb(rb), .w(w[140:138]));
+  neat_fb_r2_c47 u47 (.ra(ra), .rb(rb), .w(w[143:141]));
 endmodule

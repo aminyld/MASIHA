@@ -19,10 +19,10 @@ thirds of the first layer's updates and costs 0.0001 of R².
 
 | | smallwave SNN-FB | Akshobhya SNN-FB, lower power | our second entry | this version |
 |---|---|---|---|---|
-| test R², mean of the three sessions | 0.7614 (their README) | 0.7614 (the same outputs) | 0.7628 | **0.7625** |
+| test R², mean of the three sessions | 0.7614 (official) | 0.7614 (the same outputs) | 0.7628 (official) | **0.7625** |
 | cells after synthesis (Yosys, section 5.2) | 211 401 | | 189 139 | 162 027 |
-| cells after layout | 280 977 (Akshobhya's layout) | 271 643 (their layout) | 264 639 (our layout) | layout running |
-| average power | 8.69 µW (Akshobhya's measurement) | 7.56 µW (their measurement) | 8.83 µW (our layout, first 1000 test bins; about 8.5 µW for the official window) | to be measured; 43 % less switching energy than our second entry in a comparison of the netlists (section 5.3) |
+| cells after layout | 280 978 (official) | 271 643 (their layout) | 265 819 (official) | 239 692 (our layout) |
+| average power | 8.69 µW (official) | 7.56 µW (their measurement) | 8.63 µW (official) | being measured; 43 % less switching energy than our second entry in a comparison of the netlists (section 5.3) |
 
 **This repository** holds every design of the team. `main` is the newest, the fourth version of the hybrid. The
 others are kept as they were:
@@ -30,14 +30,14 @@ others are kept as they were:
 | design | where | state |
 |---|---|---|
 | first entry: three sparse spiking networks | branch `entry-1` (commit `c5b35c0`; `v1` is the same commit) | evaluated by the organisers: R² 0.7383, 3.61 µW, 162 388 cells, eligible, no record |
-| second entry: the hybrid on J.d'Arc's filter-bank circuit | branch `entry-2` (commit `2c44744`); branch `v2` is the same circuit with the picture and the measured power | submitted from the repository [MASIHA_v2](https://github.com/aminyld/MASIHA_v2), where that commit stays; in review |
+| second entry: the hybrid on J.d'Arc's filter-bank circuit | branch `entry-2` (commit `2c44744`); branch `v2` is the same circuit with the picture and the measured power | submitted from the repository [MASIHA_v2](https://github.com/aminyld/MASIHA_v2), where that commit stays; evaluated by the organisers: R² 0.7628, 8.63 µW, 265 819 cells, eligible, no record |
 | the second entry with half of the hidden weights zero | branch `v2-low-power` | not submitted |
 | third version: the filter-bank network on smallwave's circuit | branch `v3` | not submitted; superseded by the fourth |
-| fourth version: the third with a dead-band on the fast features | `main` | this description |
+| fourth version: the third with a dead-band on the fast features | `main` | third entry (commit `0829bdd`), in evaluation; this description |
 
 The accuracy of our versions is that of their integer models, which the Verilog matches bit for bit (section 5.1).
-The numbers of the two other entries are those of their repositories; when this was written the organisers had not
-published their evaluations.
+"Official" marks the organisers' evaluations, published on 7 December; the numbers of Akshobhya's entry are those of
+their repository, its evaluation was not finished when this was written.
 
 ![The routed core of the second entry](docs/masiha_v2_core_sky130.png)
 
@@ -45,11 +45,11 @@ published their evaluations.
 violet, metal 3 teal, metal 4 orange, metal 5 yellow. The two spiking networks are on the left, the filter-bank
 network on the right and at the bottom.*
 
-**Status, 7 December 2026, 00:20.** Pipeline, integer model and Verilog of the fourth version are finished. Two layouts
-with the first form of its configuration store were stopped: at 25 % utilisation the global router did not finish,
-at 20 % it did, but needed hours in the steps after it (section 5.3). The store was rebuilt without changing what
-the circuit computes, and the layout at 20 % was started on 7 December 2026 at 00:09; its power is measured
-after that. Our second entry is commit `2c44744` (branch `entry-2`); the organisers list it as "in review".
+**Status, 7 December 2026, 05:30.** This version is the team's third entry: commit `0829bdd`, received by the
+organisers on 7 December at 00:34 UTC and in evaluation. Our own layout of it at 20 % utilisation is finished:
+239 692 cells, no routing violations, setup and hold met at all nine corners (section 5.3). Its power is being
+measured. Our second entry (commit `2c44744`, branch `entry-2`) was evaluated: R² 0.7628 at 8.63 µW, eligible, no
+record; the record is smallwave's SNN-FB, 0.7614 at 8.69 µW, which arrived earlier.
 
 **Versions.**
 
@@ -60,7 +60,7 @@ after that. Our second entry is commit `2c44744` (branch `entry-2`); the organis
 | cells after synthesis (Yosys) | 198 404 | 189 139 | 187 564 | 161 159 | 162 027 |
 | flip-flops | 39 485 | 35 645 | 35 645 | 30 899 | 30 948 |
 | clock cycles per bin (indy_20160622_01 / indy_20160630_01, first 5000 test bins) | 90 / 72 | 90 / 73 | 90 / 73 | 74 / 60 | 62 / 48 |
-| our layout | hold time failed | 264 639 cells, 8.83 µW on the first 1000 test bins | none | stopped for the fourth version | running |
+| our layout | hold time failed | 264 639 cells, 8.83 µW on the first 1000 test bins | none | stopped for the fourth version | 239 692 cells, power being measured |
 
 ## 1. Introduction
 
@@ -293,7 +293,9 @@ Synthesis with Yosys alone (sky130 high-density cells, flattened, no layout), as
 | this version | 162 027 | 30 948 | 666 |
 
 The layout adds buffers for timing and the clock trees: the second entry grew from 189 139 to 264 639 cells.
-By the same factor this version comes to about 227 000, against the limit of 300 000.
+The challenge's flow counts 175 073 cells after its own synthesis of this version, where each of the 10 048
+flip-flops with an enable becomes a flip-flop and a multiplexer, and the layout has 239 692, against the limit of
+300 000.
 
 ### 5.3 Layout and power
 
@@ -335,8 +337,12 @@ The leakage of the netlist falls from 0.66 to 0.58 µW. This window starts at re
 than later. If the layout scales the netlist of this version as it scaled that of the second entry, the power over the
 official window is 5.0 to 5.5 µW (6.2 to 6.5 µW for the third version). The layout decides.
 
-**This version: layout.** We declare 20 % utilisation. The layout of this version was started on
-7 December 2026 at 00:09; results follow here.
+**This version: layout.** We declare 20 % utilisation. Our layout with the challenge's `flow/harden.sh`, session
+indy_20160630_01, five hours on a laptop: 239 692 cells (112 815 tap cells not counted), die 7.99 mm² (2.82 mm x
+2.83 mm), no routing violations. Setup slack is 113.4 ns or more and hold slack 0.21 ns or more at the nine corners
+(116.7 ns and 0.46 ns at the typical corner). Global routing took one minute and ended without overflow (metal 1 at
+37 %, metal 2 at 41 %); detailed routing needed 18 iterations and three hours. The power measurement is running;
+results follow here.
 
 What the layouts before it showed, all with the first form of the configuration store (one clock gate per word, 360
 small clock trees, a one-hot read-out of the rows):
@@ -363,11 +369,11 @@ runs of this version passed that check.
 |---|---|---|---|
 | baseline of the organisers (official) | 0.7259 | 260 250 | 5.99 µW |
 | MASIHA, first entry (official) | 0.7383 | 162 388 | 3.61 µW |
-| J.d'Arc GamAM-MLP (official, the record on 6 December) | 0.7447 | 180 754 | 6.37 µW |
-| smallwave SNN-FB (their score; Akshobhya's layout and measurement) | 0.7614 | 280 977 | 8.69 µW |
+| J.d'Arc GamAM-MLP (official) | 0.7447 | 180 754 | 6.37 µW |
+| smallwave SNN-FB (official, the record on 7 December) | 0.7614 | 280 978 | 8.69 µW |
 | Akshobhya SNN-FB, lower power (their numbers) | 0.7614 | 271 643 | 7.56 µW |
-| our second entry (our layout, first 1000 test bins) | 0.7628 | 264 639 | 8.83 µW |
-| this version | 0.7625 | layout running | to be measured |
+| MASIHA, second entry (official) | 0.7628 | 265 819 | 8.63 µW |
+| this version (our layout) | 0.7625 | 239 692 | being measured |
 
 ## 7. Conclusion
 
@@ -377,8 +383,8 @@ filter-bank circuit, ours the spiking networks. The two filter-bank circuits com
 the more accurate network, which has one input matrix per session, could be moved to the leaner circuit without
 training it again, and the score stayed. On that circuit most of the remaining work was sending single-step changes
 of the fast features to the first layer; a dead-band of two steps removes two thirds of these updates and leaves
-the score where it was. What the combination saves in power is known from the netlists only; the
-layout and its measurement are the open part of this version.
+the score where it was. What the combination saves in power is known from the netlists only: the
+layout is done, and its power measurement is the open part of this version.
 
 ## Reproducing
 

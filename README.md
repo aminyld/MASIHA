@@ -39,11 +39,13 @@ The accuracy of our versions is that of their integer models, which the Verilog 
 "Official" marks the organisers' evaluations, published on 7 December; the numbers of Akshobhya's entry are those of
 their repository, its evaluation was not finished when this was written.
 
-![The routed core of the second entry](docs/masiha_v2_core_sky130.png)
+![The routed core of this version](docs/masiha_entry3_core_sky130.png)
 
-*The routed core of the second entry (commit `2c44744`), 2.96 mm x 2.98 mm, sky130. Metal 1 blue, metal 2
-violet, metal 3 teal, metal 4 orange, metal 5 yellow. The two spiking networks are on the left, the filter-bank
-network on the right and at the bottom.*
+*The routed core of this version (the third entry, commit `0829bdd`) in our layout, 2.82 mm x 2.83 mm, sky130.
+Metal 1 blue, metal 2 violet, metal 3 teal, metal 4 orange, metal 5 yellow. The two spiking networks are on the
+right. The filter-bank part fills the left and the bottom: its filter channels at the lower left, its two layers at
+the bottom and in the middle, and at the upper left the store of the input matrix, which has the most wiring on the
+upper layers.*
 
 **Status, 7 December 2026, 10:15.** This version is the team's third entry: commit `0829bdd`, received by the
 organisers on 7 December at 00:34 UTC and in evaluation. Our own layout of it at 20 % utilisation has 239 692
@@ -320,6 +322,11 @@ Inside the filter-bank part of indy_20160630_01 (5.62 µW): the neurons of the t
 distribution, control and broadcast 1.77 µW, the read-out 0.52 µW, the filter channels 0.35 µW, the store of the
 input matrix 0.18 µW. The spiking part (2.21 µW): the neurons 1.34 µW, the rest 0.88 µW.
 
+![The routed core of the second entry](docs/masiha_v2_core_sky130.png)
+
+*The routed core of the second entry (commit `2c44744`) in our layout, 2.96 mm x 2.98 mm, same colours. The two
+spiking networks are on the left, the filter-bank network on the right and at the bottom.*
+
 **This version: the netlists compared.** Before the layout we compared the synthesised netlists of the versions
 (Yosys, no wires): a gate-level simulation of the first 125 bins of the test block of indy_20160622_01, the power
 with OpenSTA and the challenge's correction for the stopped clock. For the second entry the layout draws 2.7
@@ -430,7 +437,7 @@ testbench (`tb/run_rtl.sh`) with the integer model, bin by bin.
 | `pipeline/hybrid_gen.py` | the generated files of a session: both parts' constants, the ROM columns of the filter-bank network, the image |
 | `pipeline/hybrid_model.py` | the integer reference of the whole decoder and the comparison with a simulation |
 | `models/` | the trained networks and integer models of this repository's `rtl/gen/` |
-| `docs/masiha_v2_core_sky130.png` | picture of the routed core of the second entry; not part of the circuit or the pipeline |
+| `docs/masiha_entry3_core_sky130.png`, `docs/masiha_v2_core_sky130.png` | pictures of the routed core of this version and of the second entry, from our layouts; not part of the circuit or the pipeline |
 | `docs/power_split.py` | the split of a power measurement by part (section 5.3); uses the challenge's `flow/tools` |
 
 ## Licence and credit

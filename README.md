@@ -22,7 +22,7 @@ thirds of the first layer's updates and costs 0.0001 of R².
 | test R², mean of the three sessions | 0.7614 (official) | 0.7614 (the same outputs) | 0.7628 (official) | **0.7625** |
 | cells after synthesis (Yosys, section 5.2) | 211 401 | | 189 139 | 162 027 |
 | cells after layout | 280 978 (official) | 271 643 (their layout) | 265 819 (official) | 239 692 (our layout) |
-| average power | 8.69 µW (official) | 7.56 µW (their measurement) | 8.63 µW (official) | being measured; 43 % less switching energy than our second entry in a comparison of the netlists (section 5.3) |
+| average power | 8.69 µW (official) | 7.56 µW (their measurement) | 8.63 µW (official) | **5.38 µW** (our layout, first 1000 test bins; our second entry: 8.83 µW on the same bins, 8.63 µW official); about 5.2 µW estimated for the official window (section 5.3) |
 
 **This repository** holds every design of the team. `main` is the newest, the fourth version of the hybrid. The
 others are kept as they were:
@@ -45,11 +45,12 @@ their repository, its evaluation was not finished when this was written.
 violet, metal 3 teal, metal 4 orange, metal 5 yellow. The two spiking networks are on the left, the filter-bank
 network on the right and at the bottom.*
 
-**Status, 7 December 2026, 05:30.** This version is the team's third entry: commit `0829bdd`, received by the
-organisers on 7 December at 00:34 UTC and in evaluation. Our own layout of it at 20 % utilisation is finished:
-239 692 cells, no routing violations, setup and hold met at all nine corners (section 5.3). Its power is being
-measured. Our second entry (commit `2c44744`, branch `entry-2`) was evaluated: R² 0.7628 at 8.63 µW, eligible, no
-record; the record is smallwave's SNN-FB, 0.7614 at 8.69 µW, which arrived earlier.
+**Status, 7 December 2026, 10:15.** This version is the team's third entry: commit `0829bdd`, received by the
+organisers on 7 December at 00:34 UTC and in evaluation. Our own layout of it at 20 % utilisation has 239 692
+cells, no routing violations, and meets setup and hold at all nine corners. In our measurement it draws 5.38 µW on
+the first 1000 test bins, about 5.2 µW estimated for the official window (section 5.3). Our second entry (commit
+`2c44744`, branch `entry-2`) was evaluated: R² 0.7628 at 8.63 µW, eligible, no record; the record is smallwave's
+SNN-FB, 0.7614 at 8.69 µW, which arrived earlier.
 
 **Versions.**
 
@@ -60,7 +61,7 @@ record; the record is smallwave's SNN-FB, 0.7614 at 8.69 µW, which arrived earl
 | cells after synthesis (Yosys) | 198 404 | 189 139 | 187 564 | 161 159 | 162 027 |
 | flip-flops | 39 485 | 35 645 | 35 645 | 30 899 | 30 948 |
 | clock cycles per bin (indy_20160622_01 / indy_20160630_01, first 5000 test bins) | 90 / 72 | 90 / 73 | 90 / 73 | 74 / 60 | 62 / 48 |
-| our layout | hold time failed | 264 639 cells, 8.83 µW on the first 1000 test bins | none | stopped for the fourth version | 239 692 cells, power being measured |
+| our layout | hold time failed | 264 639 cells, 8.83 µW on the first 1000 test bins | none | stopped for the fourth version | 239 692 cells, 5.38 µW on the first 1000 test bins |
 
 ## 1. Introduction
 
@@ -335,14 +336,30 @@ comparison only.
 
 The leakage of the netlist falls from 0.66 to 0.58 µW. This window starts at reset, where the filter bank is busier
 than later. If the layout scales the netlist of this version as it scaled that of the second entry, the power over the
-official window is 5.0 to 5.5 µW (6.2 to 6.5 µW for the third version). The layout decides.
+official window is 5.0 to 5.5 µW (6.2 to 6.5 µW for the third version). The layout of this version gave 5.2 µW
+(below).
 
 **This version: layout.** We declare 20 % utilisation. Our layout with the challenge's `flow/harden.sh`, session
 indy_20160630_01, five hours on a laptop: 239 692 cells (112 815 tap cells not counted), die 7.99 mm² (2.82 mm x
 2.83 mm), no routing violations. Setup slack is 113.4 ns or more and hold slack 0.21 ns or more at the nine corners
 (116.7 ns and 0.46 ns at the typical corner). Global routing took one minute and ended without overflow (metal 1 at
-37 %, metal 2 at 41 %); detailed routing needed 18 iterations and three hours. The power measurement is running;
-results follow here.
+37 %, metal 2 at 41 %); detailed routing needed 18 iterations and three hours.
+
+Power with `flow/measure.sh` on the first 1000 test bins of each session, as for the second entry:
+
+| session | events | clock cycles per bin | power | of it leakage | filter-bank part | spiking part | clock root |
+|---|---|---|---|---|---|---|---|
+| indy_20160622_01 | 10 670 | 67.3 | 6.35 µW | 0.91 µW | 3.37 µW | 2.78 µW | 0.21 µW |
+| indy_20160630_01 | 5 670 | 50.5 | 4.91 µW | 0.91 µW | 2.66 µW | 2.11 µW | 0.16 µW |
+| indy_20170131_02 | 3 704 | 49.1 | 4.89 µW | 0.91 µW | 2.70 µW | 2.06 µW | 0.15 µW |
+| **mean** | | | **5.38 µW** | 0.91 µW | 2.91 µW | 2.32 µW | 0.17 µW |
+
+Real time is met in every bin, the longest latency is 18 µs, and the routed circuit gives the outputs of the
+Verilog in the three sessions. Against the second entry on the same bins the filter-bank part draws half (2.91
+against 6.01 µW), the spiking part, which is the same circuit, about the same (2.32 against 2.44 µW), and the whole
+39 % less. The dynamic energy per clock cycle is 323, 317 and 325 pJ (379, 379 and 391 pJ in the second entry). With
+the cycle counts of the official window (62.1, 48.5 and 48.7 per bin) that gives 5.9, 4.7 and 4.9 µW, 5.2 µW in the
+mean. For the second entry the same estimate was 8.5 µW and the organisers measured 8.63 µW.
 
 What the layouts before it showed, all with the first form of the configuration store (one clock gate per word, 360
 small clock trees, a one-hot read-out of the rows):
@@ -373,7 +390,7 @@ runs of this version passed that check.
 | smallwave SNN-FB (official, the record on 7 December) | 0.7614 | 280 978 | 8.69 µW |
 | Akshobhya SNN-FB, lower power (their numbers) | 0.7614 | 271 643 | 7.56 µW |
 | MASIHA, second entry (official) | 0.7628 | 265 819 | 8.63 µW |
-| this version (our layout) | 0.7625 | 239 692 | being measured |
+| this version (our layout, first 1000 test bins) | 0.7625 | 239 692 | 5.38 µW |
 
 ## 7. Conclusion
 
@@ -383,8 +400,8 @@ filter-bank circuit, ours the spiking networks. The two filter-bank circuits com
 the more accurate network, which has one input matrix per session, could be moved to the leaner circuit without
 training it again, and the score stayed. On that circuit most of the remaining work was sending single-step changes
 of the fast features to the first layer; a dead-band of two steps removes two thirds of these updates and leaves
-the score where it was. What the combination saves in power is known from the netlists only: the
-layout is done, and its power measurement is the open part of this version.
+the score where it was. In our layout the circuit draws 5.4 µW on the first 1000 test bins, where the second entry
+drew 8.8 µW; the organisers' evaluation of it is the open part.
 
 ## Reproducing
 

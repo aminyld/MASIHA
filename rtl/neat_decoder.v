@@ -4,8 +4,11 @@
 // NEAT Open Hardware Challenge: hybrid decoder. Two decoders of different kinds see the same events, and their
 // read-outs, fitted together (pipeline/hybrid_export.py), add up to one output:
 //
-//   u_fb   rtl/neat_fb.v    filter bank and a two-layer network with power-of-two weights (J.d'Arc's GamAM-MLP entry,
-//                           Apache-2.0; the changes are listed at the top of that file)
+//   u_fb   rtl/neat_fb.v    filter bank and a two-layer network with power-of-two weights. The circuit is the one of
+//                           smallwave's entry SNN-FB (rtl/hyb_fb.v), with the neuron adder of Akshobhya's entry
+//                           "SNN-FB, lower power"; the network and its training are those of J.d'Arc's entry
+//                           GamAM-MLP (all three Apache-2.0). What is whose, and what is ours, is listed at the top
+//                           of that file.
 //   u_snn  rtl/neat_snn.v   sparse recurrent spiking networks with one clock gate per neuron (our first entry)
 //
 //   out_x = out_x(u_fb) + ((out_x(u_snn) <<< 2) >>> QX)        out_y = out_y(u_fb) + ((out_y(u_snn) <<< 2) >>> QY)

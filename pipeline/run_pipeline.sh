@@ -8,7 +8,8 @@
 #                                         session's configuration image) and the session's affine read-out into
 #                                         submission.json
 #   run_pipeline.sh all      <data_dir>   both, for the three sessions
-# Needs only Python with torch and numpy (NEAT_PYTHON, else python3). The test block is never used.
+# Needs only Python with torch and numpy (NEAT_PYTHON, else python3). The test block is not used for training or for the
+# fit of the read-out; hybrid_export.py reads it at the end, when it holds data, only to print the score.
 set -euo pipefail
 B="$(cd "$(dirname "$0")/.." && pwd)"
 PY="${NEAT_PYTHON:-python3}"

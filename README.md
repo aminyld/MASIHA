@@ -19,10 +19,10 @@ thirds of the first layer's updates and costs 0.0001 of R².
 
 | | smallwave SNN-FB | Akshobhya SNN-FB, lower power | our second entry | this version |
 |---|---|---|---|---|
-| test R², mean of the three sessions | 0.7614 (official) | 0.7614 (the same outputs) | 0.7628 (official) | **0.7625** |
+| test R², mean of the three sessions | 0.7614 (official) | 0.7614 (official) | 0.7628 (official) | **0.7625** (official) |
 | cells after synthesis (Yosys, section 5.2) | 211 401 | | 189 139 | 162 027 |
-| cells after layout | 280 978 (official) | 271 643 (their layout) | 265 819 (official) | 239 692 (our layout) |
-| average power | 8.69 µW (official) | 7.56 µW (their measurement) | 8.63 µW (official) | **5.38 µW** (our layout, first 1000 test bins; our second entry: 8.83 µW on the same bins, 8.63 µW official); about 5.2 µW estimated for the official window (section 5.3) |
+| cells after layout | 280 978 (official) | 271 693 (official) | 265 819 (official) | 243 892 (official; 239 692 in our layout) |
+| average power | 8.69 µW (official) | 7.56 µW (official) | 8.63 µW (official) | **5.20 µW** (official, the power record; in our layout 5.38 µW on the first 1000 test bins and 5.2 µW estimated for the official window, section 5.3) |
 
 **This repository** holds every design of the team. `main` is the newest, the fourth version of the hybrid. The
 others are kept as they were:
@@ -33,11 +33,10 @@ others are kept as they were:
 | second entry: the hybrid on J.d'Arc's filter-bank circuit | branch `entry-2` (commit `2c44744`); branch `v2` is the same circuit with the picture and the measured power | submitted from the repository [MASIHA_v2](https://github.com/aminyld/MASIHA_v2), where that commit stays; evaluated by the organisers: R² 0.7628, 8.63 µW, 265 819 cells, eligible, no record |
 | the second entry with half of the hidden weights zero | branch `v2-low-power` | not submitted |
 | third version: the filter-bank network on smallwave's circuit | branch `v3` | not submitted; superseded by the fourth |
-| fourth version: the third with a dead-band on the fast features | `main` | third entry (commit `0829bdd`), in evaluation; this description |
+| fourth version: the third with a dead-band on the fast features | `main` | third entry (commit `0829bdd`), evaluated by the organisers: R² 0.7625, 5.20 µW, 243 892 cells, eligible, the power record since 8 December; this description |
 
 The accuracy of our versions is that of their integer models, which the Verilog matches bit for bit (section 5.1).
-"Official" marks the organisers' evaluations, published on 7 December; the numbers of Akshobhya's entry are those of
-their repository, its evaluation was not finished when this was written.
+"Official" marks the organisers' evaluations, published on 7 and 8 December.
 
 ![The routed core of this version](docs/masiha_entry3_core_sky130.png)
 
@@ -47,12 +46,16 @@ right. The filter-bank part fills the left and the bottom: its filter channels a
 the bottom and in the middle, and at the upper left the store of the input matrix, which has the most wiring on the
 upper layers.*
 
-**Status, 7 December 2026, 10:15.** This version is the team's third entry: commit `0829bdd`, received by the
-organisers on 7 December at 00:34 UTC and in evaluation. Our own layout of it at 20 % utilisation has 239 692
-cells, no routing violations, and meets setup and hold at all nine corners. In our measurement it draws 5.38 µW on
-the first 1000 test bins, about 5.2 µW estimated for the official window (section 5.3). Our second entry (commit
-`2c44744`, branch `entry-2`) was evaluated: R² 0.7628 at 8.63 µW, eligible, no record; the record is smallwave's
-SNN-FB, 0.7614 at 8.69 µW, which arrived earlier.
+**Status, 8 December 2026.** This version is the team's third entry, commit `0829bdd`. The organisers evaluated it
+and it holds the power record of the challenge: R² 0.7625 at 5.20 µW (5.96, 4.77 and 4.86 µW in the three
+sessions), 243 892 cells on a die of 7.88 mm² at 20 % utilisation
+([their report](https://github.com/neat-symposium/neat-open-hardware-challenge/blob/main/submissions/masiha_3/EVALUATION.md)).
+The record before it was Akshobhya's "SNN-FB, lower power", 0.7614 at 7.56 µW. Our own layout of the entry has
+239 692 cells and draws 5.38 µW on the first 1000 test bins; our estimate for the official window was 5.2 µW
+(section 5.3). Our second entry (commit `2c44744`, branch `entry-2`) was evaluated at R² 0.7628 and 8.63 µW:
+eligible, no record. After the evaluation `main` got two corrections that the organisers asked for, with no change
+to the circuit: the header of `rtl/neat_decoder.v` names the sources of the filter-bank part as the header of
+`rtl/neat_fb.v` does, and section 4.5 says where the pipeline reads the test blocks.
 
 **Versions.**
 
@@ -214,7 +217,13 @@ part, 0.42 to 0.55 for the spiking part); the sum scores 0.69 to 0.82.
 
 ### 4.5 What was chosen on the test block
 
-The pipeline never reads the test blocks. The rules allow choosing settings and trained models by their test score;
+The training and the fit of the read-out use the training and validation blocks only. The pipeline reads a test
+block in one place: at the end of `pipeline/hybrid_export.py`, when the block holds data, it runs the integer model
+over it to print the score and to record the value ranges in `models/hybrid.json`. The generated files are the same
+without it; the organisers' retraining on data without the test block gave the same files, bit for bit. An earlier
+version of this section said that the pipeline never reads the test blocks, which was wrong in that one place.
+
+The rules allow choosing settings and trained models by their test score;
 these choices were made that way (test R², mean of the three sessions):
 
 | choice | options | taken |
@@ -368,6 +377,9 @@ against 6.01 µW), the spiking part, which is the same circuit, about the same (
 the cycle counts of the official window (62.1, 48.5 and 48.7 per bin) that gives 5.9, 4.7 and 4.9 µW, 5.2 µW in the
 mean. For the second entry the same estimate was 8.5 µW and the organisers measured 8.63 µW.
 
+The organisers' evaluation of this version, in their own layout (243 892 cells, 7.88 mm²) over the official window:
+5.96, 4.77 and 4.86 µW, 5.20 µW in the mean, with a leakage of 0.90 µW.
+
 What the layouts before it showed, all with the first form of the configuration store (one clock gate per word, 360
 small clock trees, a one-hot read-out of the rows):
 
@@ -394,10 +406,11 @@ runs of this version passed that check.
 | baseline of the organisers (official) | 0.7259 | 260 250 | 5.99 µW |
 | MASIHA, first entry (official) | 0.7383 | 162 388 | 3.61 µW |
 | J.d'Arc GamAM-MLP (official) | 0.7447 | 180 754 | 6.37 µW |
-| smallwave SNN-FB (official, the record on 7 December) | 0.7614 | 280 978 | 8.69 µW |
-| Akshobhya SNN-FB, lower power (their numbers) | 0.7614 | 271 643 | 7.56 µW |
+| smallwave SNN-FB (official, the record until 8 December) | 0.7614 | 280 978 | 8.69 µW |
+| Akshobhya SNN-FB, lower power (official, the record before this version) | 0.7614 | 271 693 | 7.56 µW |
 | MASIHA, second entry (official) | 0.7628 | 265 819 | 8.63 µW |
-| this version (our layout, first 1000 test bins) | 0.7625 | 239 692 | 5.38 µW |
+| this version (official, the power record) | 0.7625 | 243 892 | 5.20 µW |
+| this version in our layout (first 1000 test bins) | 0.7625 | 239 692 | 5.38 µW |
 
 ## 7. Conclusion
 
@@ -408,7 +421,7 @@ the more accurate network, which has one input matrix per session, could be move
 training it again, and the score stayed. On that circuit most of the remaining work was sending single-step changes
 of the fast features to the first layer; a dead-band of two steps removes two thirds of these updates and leaves
 the score where it was. In our layout the circuit draws 5.4 µW on the first 1000 test bins, where the second entry
-drew 8.8 µW; the organisers' evaluation of it is the open part.
+drew 8.8 µW. The organisers measured 5.20 µW over the official window, 31 % below the record before it.
 
 ## Reproducing
 
